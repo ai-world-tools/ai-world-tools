@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50+ Everyday ChatGPT Prompts & Practical Examples | AI.WORLD.TOOLS</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #050d26;
+      --surface: #0c1b47;
+      --surface-2: #11245b;
+      --border: #1e3b8a;
+      --yellow: #ffd60a;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --pink: #ff2e63;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .print-btn {
+      background: var(--yellow);
+      color: #050d26;
+      border: none;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #0d2159, #091538);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 20px;
+      margin-bottom: 24px;
+    }
+    .header-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      color: var(--yellow);
+      border: 1px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    h1 span { color: var(--yellow); }
+    header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--cyan); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--cyan);
+      color: #050d26;
+      border-color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+    .num { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .title { font-size: 1.02rem; font-weight: 700; margin-top: 6px; }
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre-wrap;
+    }
+    .example {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .example strong { color: var(--yellow); }
+    .copy-btn {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: var(--cyan); color: #050d26; }
+    .copy-btn.copied { background: var(--green); color: #050d26; border-color: var(--green); }
+
+    .formula {
+      margin-top: 32px;
+      background: linear-gradient(135deg, rgba(255, 214, 10, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--yellow);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .formula h2 { color: var(--yellow); font-size: 1.15rem; margin-bottom: 8px; }
+    .formula p { font-size: 0.92rem; color: #e2e8f0; }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--yellow); }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .topbar, .controls, .copy-btn { display: none !important; }
+      header, .card, .formula { background: #fff !important; border: 1px solid #ccc !important; color: #111 !important; break-inside: avoid; }
+      .prompt-box { background: #f3f4f6 !important; color: #111 !important; border-color: #d1d5db !important; }
+      .example, header p, .num { color: #374151 !important; }
+      h1 span, .example strong, .formula h2 { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="index.html">← All AI.WORLD.TOOLS Guides</a>
+      <button class="print-btn" onclick="window.print()">🖨️ Save / Print as PDF</button>
+    </div>
+
+    <header>
+      <img src="assets/logo.png" alt="AI.WORLD.TOOLS Logo" class="header-logo" />
+      <div class="badge">AI.WORLD.TOOLS • FREE PLAYBOOK</div>
+      <h1>50+ Everyday <span>ChatGPT Prompts</span></h1>
+      <p>Copy, paste, and replace the text in [brackets]. Use the search bar or category buttons below to find the exact prompt you need.</p>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search" class="search-input" placeholder="Search prompts (e.g., email, resume, python, study, Instagram)..." />
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="All">All (52)</button>
+        <button class="tab" data-cat="Writing & Content">1. Writing & Content</button>
+        <button class="tab" data-cat="Learning & Studying">2. Learning & Studying</button>
+        <button class="tab" data-cat="Coding & Fixing">3. Coding & Fixing</button>
+        <button class="tab" data-cat="Daily Ideas & Tasks">4. Daily Ideas & Tasks</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="formula">
+      <h2>Bonus: The R-C-T-F Prompt Formula</h2>
+      <p><strong>R (Role):</strong> "Act as a senior copywriter..." + <strong>C (Context):</strong> "I run an AI tools Instagram page..." + <strong>T (Task):</strong> "Write 5 carousel hooks..." + <strong>F (Format):</strong> "Give me a numbered list under 10 words each."</p>
+    </div>
+
+    <footer>
+      Follow <strong>@ai.world.tools</strong> for more AI tips, tools & free guides!
+    </footer>
+  </div>
+
+  <script>
+    const prompts = [
+      // 1. Writing & Content (1-13)
+      { cat: "Writing & Content", title: "Polite Follow-Up Email", p: "Write a short, polite follow-up email to [Name] about [topic/proposal]. Keep it under 90 words, friendly, and end with a clear question.", ex: "Following up with a client 4 days after sending a quote." },
+      { cat: "Writing & Content", title: "Instagram Hook Generator", p: "Write 10 scroll-stopping Instagram hooks (under 10 words each) for a post about [topic]. Target audience: [audience].", ex: "10 hooks for a carousel on free AI productivity tools." },
+      { cat: "Writing & Content", title: "Rewrite for Clarity", p: "Rewrite the text below so it sounds natural, clear, and confident. Remove fluff without changing the meaning:\n[paste text]", ex: "Turning a wordy rough draft into a crisp LinkedIn post." },
+      { cat: "Writing & Content", title: "Summarize Long Articles", p: "Summarize the text below into 5 bullet points, 1 key takeaway, and 1 action item:\n[paste text]", ex: "Condensing a 2,000-word blog post in 10 seconds." },
+      { cat: "Writing & Content", title: "YouTube Video Script", p: "Write a 60-second YouTube Shorts script about [topic]. Start with a strong hook, give 3 quick tips, and end with a CTA to follow.", ex: "A fast-paced video on 3 hidden ChatGPT settings." },
+      { cat: "Writing & Content", title: "Cold DM / Outreach Message", p: "Write a friendly, non-salesy DM to [target role] complimenting their work on [topic] and offering [value/idea] in under 4 sentences.", ex: "Reaching out to a creator for a collaboration." },
+      { cat: "Writing & Content", title: "Tone Switcher", p: "Rewrite this message in 3 tones: 1) Professional, 2) Casual & friendly, 3) Persuasive:\n[paste message]", ex: "Adjusting a reply before sending it to your manager." },
+      { cat: "Writing & Content", title: "Product Description", p: "Write a persuasive product description for [product]. Highlight 3 main benefits, solve 1 customer pain point, and add a short CTA.", ex: "Listing a digital Notion template or PDF guide." },
+      { cat: "Writing & Content", title: "Blog Post Outline", p: "Create an SEO-friendly blog outline for the title '[title]'. Include H2/H3 headings, key points to cover, and 3 FAQ questions.", ex: "Structuring a guide before writing the full article." },
+      { cat: "Writing & Content", title: "Storytelling Caption", p: "Turn this short idea into an engaging Instagram caption using the Hook → Story → Lesson → CTA structure: [idea]", ex: "Sharing a quick lesson learned from trying a new tool." },
+      { cat: "Writing & Content", title: "Meeting Notes to Action Items", p: "Turn these raw meeting notes into a clean summary with sections for Decisions Made, Action Items, Owners, and Deadlines:\n[paste notes]", ex: "Sending a crisp recap right after a team call." },
+      { cat: "Writing & Content", title: "Resume Bullet Upgrader", p: "Rewrite these resume bullet points using strong action verbs and measurable results:\n[paste bullets]", ex: "Making job experience sound sharp and impact-focused." },
+      { cat: "Writing & Content", title: "Proofread & Fix Grammar", p: "Proofread this text for grammar, spelling, and awkward phrasing. Show the corrected version and briefly list what you changed:\n[paste text]", ex: "Final check before publishing a post or newsletter." },
+
+      // 2. Learning & Studying (14-26)
+      { cat: "Learning & Studying", title: "Explain Like I'm 12", p: "Explain [complex topic] like I'm 12 years old, using one everyday real-life analogy and no jargon.", ex: "Understanding how APIs or blockchain actually work." },
+      { cat: "Learning & Studying", title: "30-Day Study Plan", p: "Create a 30-day beginner study plan to learn [skill] with 30 minutes a day. Break it down by week with practice tasks.", ex: "Learning Excel formulas, Python, or UI design." },
+      { cat: "Learning & Studying", title: "Quiz Me Active Recall", p: "Ask me 10 multiple-choice questions on [topic] one at a time. Wait for my answer before telling me if I'm right and explaining why.", ex: "Testing yourself before an exam or interview." },
+      { cat: "Learning & Studying", title: "Compare Two Concepts", p: "Compare [Concept A] vs [Concept B] in a simple Markdown table covering: Definition, Best Use Case, Pros, Cons, and Example.", ex: "Comparing SQL vs NoSQL, or Claude vs ChatGPT." },
+      { cat: "Learning & Studying", title: "Feynman Technique Coach", p: "I will explain [topic] in my own words. Point out any gaps, mistakes, or unclear parts, and help me fix them.", ex: "Making sure you truly understand a chapter." },
+      { cat: "Learning & Studying", title: "Key Takeaways from a Book", p: "Give me the 7 most practical lessons from the book '[Book Title]' by [Author], with one action step for each lesson.", ex: "Reviewing Atomic Habits or Deep Work." },
+      { cat: "Learning & Studying", title: "Flashcard Generator", p: "Turn the notes below into 15 Front/Back flashcards for quick memorization:\n[paste notes]", ex: "Creating fast revision cards for exam week." },
+      { cat: "Learning & Studying", title: "Step-by-Step Math/Logic Solver", p: "Solve this problem step by step and explain the reasoning behind each step so I can solve similar ones myself:\n[problem]", ex: "Learning how to solve percentage or algebra problems." },
+      { cat: "Learning & Studying", title: "Language Conversation Partner", p: "Let's practice [language] at a [beginner/intermediate] level. Reply in [language] and gently correct my grammar mistakes in English.", ex: "Practicing everyday Spanish or English conversation." },
+      { cat: "Learning & Studying", title: "ELI5 to Expert Ladder", p: "Explain [topic] at 3 levels: Level 1 (Complete Beginner), Level 2 (Intermediate), and Level 3 (Advanced).", ex: "Deep-diving into machine learning or investing." },
+      { cat: "Learning & Studying", title: "Mind Map Outline", p: "Create a hierarchical text mind map of [topic] showing the main pillar, subtopics, and key facts under each.", ex: "Seeing the big picture of a huge subject quickly." },
+      { cat: "Learning & Studying", title: "Common Mistakes Checklist", p: "What are the 10 most common mistakes beginners make when learning [skill], and how do I avoid each one?", ex: "Saving weeks of trial and error on a new skill." },
+      { cat: "Learning & Studying", title: "Memory Mnemonic Creator", p: "Create a catchy acronym or funny story to help me remember this list in order:\n[paste list]", ex: "Memorizing formulas, planets, or marketing frameworks." },
+
+      // 3. Coding & Fixing (27-39)
+      { cat: "Coding & Fixing", title: "Debug an Error Message", p: "I'm getting this error in [language/tool]:\n[paste error]\nHere is my code:\n[paste code]\nExplain why it happens and give the fixed code.", ex: "Fixing a Python TypeError or npm install issue." },
+      { cat: "Coding & Fixing", title: "Explain Code Line by Line", p: "Explain what this code does line by line in plain English, as if I'm a beginner:\n[paste code]", ex: "Understanding a snippet you copied from GitHub." },
+      { cat: "Coding & Fixing", title: "Excel / Sheets Formula Builder", p: "Write an Excel/Google Sheets formula to [describe goal] using data in columns [A, B, C]. Also explain how to use it.", ex: "Summing sales by month or removing duplicates." },
+      { cat: "Coding & Fixing", title: "Write a Single-File HTML Tool", p: "Build a clean, responsive single-file HTML/CSS/JS tool for [tool idea]. Include modern styling and clear comments.", ex: "Creating a quick calculator or checklist page." },
+      { cat: "Coding & Fixing", title: "Refactor & Clean Up Code", p: "Refactor this code to be cleaner, faster, and easier to read. Keep the exact same output and list your improvements:\n[paste code]", ex: "Polishing a messy working script." },
+      { cat: "Coding & Fixing", title: "Convert Code Languages", p: "Convert this code from [Language A] to [Language B] using modern best practices:\n[paste code]", ex: "Translating a Python helper into JavaScript." },
+      { cat: "Coding & Fixing", title: "Regex Pattern Helper", p: "Write a regular expression (regex) that matches [pattern description], plus 3 examples that match and 2 that don't.", ex: "Validating email addresses or extracting phone numbers." },
+      { cat: "Coding & Fixing", title: "Generate Test Cases", p: "Write 8 edge-case unit tests for this function using [test framework]:\n[paste function]", ex: "Catching bugs before deploying code." },
+      { cat: "Coding & Fixing", title: "SQL Query Writer", p: "Write a SQL query to [goal]. Tables: [table1(cols)], [table2(cols)]. Keep it readable and efficient.", ex: "Pulling top 10 customers from the last 30 days." },
+      { cat: "Coding & Fixing", title: "Terminal Command Helper", p: "Give me the exact [Windows PowerShell / Mac Terminal / Linux] command to [task]. Explain what each flag does.", ex: "Batch-renaming files or running an FFmpeg conversion." },
+      { cat: "Coding & Fixing", title: "Git Command Rescue", p: "I accidentally [describe Git mistake]. Give me the safest step-by-step Git commands to undo it without losing my work.", ex: "Undoing a bad commit or fixing a merge conflict." },
+      { cat: "Coding & Fixing", title: "JSON / CSV Data Formatter", p: "Convert the text below into clean [JSON / CSV / Markdown Table] format with columns [col1, col2, col3]:\n[paste data]", ex: "Structuring messy copy-pasted text for a spreadsheet." },
+      { cat: "Coding & Fixing", title: "Code Review Checklist", p: "Review this code for security bugs, performance bottlenecks, and edge cases. Rate severity (High/Med/Low):\n[paste code]", ex: "Catching hidden issues before pushing to GitHub." },
+
+      // 4. Daily Ideas & Tasks (40-52)
+      { cat: "Daily Ideas & Tasks", title: "Daily Time-Blocked Schedule", p: "Plan my day from [start time] to [end time] using time blocking. My top 3 priorities are: [1, 2, 3]. Include short breaks.", ex: "Turning a chaotic to-do list into a calm schedule." },
+      { cat: "Daily Ideas & Tasks", title: "7-Day Meal Plan + Grocery List", p: "Create a 7-day [veg/non-veg/high-protein] meal plan for [number] people under [budget/time limit]. Include a grouped grocery list.", ex: "Quick weeknight dinners with under 30 min prep." },
+      { cat: "Daily Ideas & Tasks", title: "Smart Decision Matrix", p: "Help me decide between [Option A] and [Option B]. Compare them on cost, effort, risk, and long-term upside, then give a clear recommendation.", ex: "Choosing between two laptops, jobs, or tools." },
+      { cat: "Daily Ideas & Tasks", title: "Travel Itinerary Planner", p: "Build a relaxed [number]-day itinerary for [city/destination]. Include morning, afternoon, evening ideas, and local food spots.", ex: "Planning a weekend trip without over-scheduling." },
+      { cat: "Daily Ideas & Tasks", title: "Gift Idea Brainstormer", p: "Suggest 10 thoughtful gift ideas for a [age]-year-old [relationship] who loves [hobbies]. Budget: [amount].", ex: "Finding a unique birthday gift fast." },
+      { cat: "Daily Ideas & Tasks", title: "Habit Building Plan", p: "Help me build the habit of [habit] using small 5-minute daily steps. Give me a trigger, a reward, and a plan for busy days.", ex: "Starting a daily reading or walking routine." },
+      { cat: "Daily Ideas & Tasks", title: "Weekly Content Calendar", p: "Create a 7-day social media content calendar for my page about [niche]. Include format (Reel/Carousel/Story), topic, and hook.", ex: "Batch-planning a full week of Instagram posts." },
+      { cat: "Daily Ideas & Tasks", title: "Mock Job Interview", p: "Act as an interviewer for a [job title] role. Ask me 5 realistic questions one at a time, then give feedback and a better sample answer.", ex: "Practicing before an upcoming interview." },
+      { cat: "Daily Ideas & Tasks", title: "Brainstorm 20 Side-Hustle Ideas", p: "Suggest 20 realistic digital product or side-hustle ideas based on my skills in [skills] with low startup cost.", ex: "Finding new PDF guides or template ideas to sell." },
+      { cat: "Daily Ideas & Tasks", title: "Difficult Conversation Script", p: "Help me write a calm, respectful script to tell [person] that [boundary/issue], without sounding confrontational.", ex: "Asking for a deadline extension or setting work boundaries." },
+      { cat: "Daily Ideas & Tasks", title: "Fridge Ingredients Recipe", p: "I have these ingredients at home: [list ingredients]. Suggest 3 quick recipes I can make in under 25 minutes.", ex: "Cooking dinner without ordering takeout." },
+      { cat: "Daily Ideas & Tasks", title: "Home Workout Generator", p: "Create a 20-minute [no-equipment / dumbbell] workout for [goal]. Include exercises, sets, reps, and rest time.", ex: "Quick morning workout right at home." },
+      { cat: "Daily Ideas & Tasks", title: "Weekly Review Template", p: "Give me 5 reflection questions to review my past week and plan next week's top 3 goals in 10 minutes.", ex: "A Sunday evening reset to stay consistent." }
+    ];
+
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const tabs = document.querySelectorAll(".tab");
+    let activeCat = "All";
+
+    function render() {
+      const q = search.value.toLowerCase().trim();
+      const filtered = prompts.filter(item => {
+        const matchCat = activeCat === "All" || item.cat === activeCat;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.p.toLowerCase().includes(q) || item.ex.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map((item) => {
+        const idx = prompts.indexOf(item) + 1;
+        return `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="cat-pill">${item.cat}</span>
+                <span class="num">#${idx}</span>
+              </div>
+              <div class="title">${item.title}</div>
+            </div>
+            <div class="prompt-box">${item.p.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+            <div class="example"><strong>Example:</strong> ${item.ex}</div>
+            <button class="copy-btn" onclick="copyPrompt(this, ${idx - 1})">📋 Copy Prompt</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyPrompt(btn, index) {
+      navigator.clipboard.writeText(prompts[index].p).then(() => {
+        btn.textContent = "✅ Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "📋 Copy Prompt";
+          btn.classList.remove("copied");
+        }, 1500);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCat = tab.dataset.cat;
+        render();
+      });
+    });
+
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

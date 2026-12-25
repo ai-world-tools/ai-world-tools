@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI.WORLD.TOOLS — Free AI Guides & Prompt Playbooks</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #050d26;
+      --card: #0c1b47;
+      --card-hover: #132863;
+      --border: #1e3b8a;
+      --yellow: #ffd60a;
+      --cyan: #38bdf8;
+      --pink: #ff2e63;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f2563 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .container { width: 100%; max-width: 640px; text-align: center; }
+    .logo-hero {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: none;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--yellow);
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 2.2rem; line-height: 1.15; margin-bottom: 12px; }
+    h1 span { color: var(--yellow); }
+    p.subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.5; }
+    .grid { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+    a.card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--cyan);
+    }
+    .card.disabled { opacity: 0.55; pointer-events: none; }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      background: rgba(255, 214, 10, 0.15);
+      color: var(--yellow);
+    }
+    .tag.soon { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .card h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+    .arrow { font-size: 1.4rem; color: var(--yellow); font-weight: bold; flex-shrink: 0; }
+    footer {
+      margin-top: 48px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer strong { color: var(--yellow); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="assets/logo.png" alt="AI.WORLD.TOOLS Logo" class="logo-hero" />
+    <div class="badge">AI.WORLD.TOOLS</div>
+    <h1>Free AI Guides & <span>Prompt Playbooks</span></h1>
+    <p class="subtitle">Practical, copy-paste AI prompts and workflows to help you write faster, learn smarter, and save hours every day.</p>
+
+    <div class="grid">
+      <!-- LIVE GUIDE -->
+      <a class="card" href="chatgpt-prompts.html">
+        <div>
+          <span class="tag">Free Guide • 52 Prompts</span>
+          <h2>50+ Everyday ChatGPT Prompts & Examples</h2>
+          <p>Writing, Studying, Coding & Daily Tasks with one-click copy buttons.</p>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+
+      <!-- FUTURE GUIDE PLACEHOLDERS (Uncomment/update href when ready) -->
+      <a class="card disabled" href="#">
+        <div>
+          <span class="tag soon">Coming Soon</span>
+          <h2>Perplexity AI Research Playbook</h2>
+          <p>How to replace endless Googling with fast, cited research prompts.</p>
+        </div>
+        <div class="arrow">•</div>
+      </a>
+
+      <a class="card disabled" href="#">
+        <div>
+          <span class="tag soon">Coming Soon</span>
+          <h2>Claude Deep-Thinking & Writing Prompts</h2>
+          <p>Long-form writing, analysis, and brainstorming workflows.</p>
+        </div>
+        <div class="arrow">•</div>
+      </a>
+    </div>
+
+    <footer>
+      Follow <strong>@ai.world.tools</strong> for more AI tips, tools & free guides!
+    </footer>
+  </div>
+</body>
+</html>
