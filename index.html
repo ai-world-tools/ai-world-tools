@@ -1,143 +1,799 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI.WORLD.TOOLS — Free AI Guides & Prompt Playbooks</title>
+  <title>AI.WORLD.TOOLS — Prompt Playbooks, Guides &amp; Interactive Hub</title>
+  <meta name="description" content="Categorized AI prompt playbooks, tailoring pattern generators, deployment guides, and interactive mini-tools by @ai.world.tools." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
     :root {
-      --bg: #050d26;
-      --card: #0c1b47;
-      --card-hover: #132863;
-      --border: #1e3b8a;
-      --yellow: #ffd60a;
-      --cyan: #38bdf8;
-      --pink: #ff2e63;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg-body: #060d1f;
+      --bg-surface: linear-gradient(180deg, rgba(14, 28, 62, 0.9) 0%, rgba(9, 19, 44, 0.96) 100%);
+      --border-card: rgba(0, 229, 255, 0.2);
+      --text-main: #e6eefc;
+      --text-muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html:not(.dark) {
+      --bg-body: #f1f5f9;
+      --bg-surface: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      --border-card: rgba(2, 132, 199, 0.22);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #0f2563 0%, var(--bg) 60%);
-      color: var(--text);
+      background-color: var(--bg-body);
+      color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 40px 20px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    .container { width: 100%; max-width: 640px; text-align: center; }
-    .logo-hero {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: none;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
-      margin: 0 auto 14px;
-      display: block;
+
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid var(--cyan);
-      color: var(--yellow);
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
+
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
-    h1 { font-size: 2.2rem; line-height: 1.15; margin-bottom: 12px; }
-    h1 span { color: var(--yellow); }
-    p.subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.5; }
-    .grid { display: flex; flex-direction: column; gap: 16px; text-align: left; }
-    a.card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+
+    html:not(.dark) .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
     }
-    a.card:hover {
+
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.2), inset 0 0 12px rgba(0, 229, 255, 0.06);
+    }
+
+    .card-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
       transform: translateY(-2px);
-      background: var(--card-hover);
-      border-color: var(--cyan);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28), 0 0 22px rgba(0, 229, 255, 0.14);
     }
-    .card.disabled { opacity: 0.55; pointer-events: none; }
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      background: rgba(255, 214, 10, 0.15);
-      color: var(--yellow);
+
+    .hub-input,
+    .hub-select,
+    .hub-textarea {
+      width: 100%;
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .tag.soon { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
-    .card h2 { font-size: 1.15rem; margin-bottom: 4px; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
-    .arrow { font-size: 1.4rem; color: var(--yellow); font-weight: bold; flex-shrink: 0; }
-    footer {
-      margin-top: 48px;
-      font-size: 0.88rem;
-      color: var(--muted);
+
+    html.dark .hub-input,
+    html.dark .hub-select,
+    html.dark .hub-textarea {
+      background-color: rgba(4, 9, 24, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      color: #e6eefc;
     }
-    footer strong { color: var(--yellow); }
+
+    html:not(.dark) .hub-input,
+    html:not(.dark) .hub-select,
+    html:not(.dark) .hub-textarea {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .hub-input:focus,
+    .hub-select:focus,
+    .hub-textarea:focus {
+      border-color: #00e5ff;
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(90deg, #00e5ff, #7c4dff);
+      color: #060d1f;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
   </style>
 </head>
-<body>
-  <div class="container">
-    <img src="assets/logo.png" alt="AI.WORLD.TOOLS Logo" class="logo-hero" />
-    <div class="badge">AI.WORLD.TOOLS</div>
-    <h1>Free AI Guides & <span>Prompt Playbooks</span></h1>
-    <p class="subtitle">Practical, copy-paste AI prompts and workflows to help you write faster, learn smarter, and save hours every day.</p>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
 
-    <div class="grid">
-      <!-- LIVE GUIDE -->
-      <a class="card" href="chatgpt-prompts.html">
-        <div>
-          <span class="tag">Free Guide • 52 Prompts</span>
-          <h2>50+ Everyday ChatGPT Prompts & Examples</h2>
-          <p>Writing, Studying, Coding & Daily Tasks with one-click copy buttons.</p>
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/88 dark:bg-[#060d1f]/88 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Badge (no 'Hub' word) -->
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- SVG Robot Fallback -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
         </div>
-        <div class="arrow">→</div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
       </a>
 
-      <!-- FUTURE GUIDE PLACEHOLDERS (Uncomment/update href when ready) -->
-      <a class="card disabled" href="#">
-        <div>
-          <span class="tag soon">Coming Soon</span>
-          <h2>Perplexity AI Research Playbook</h2>
-          <p>How to replace endless Googling with fast, cited research prompts.</p>
-        </div>
-        <div class="arrow">•</div>
-      </a>
+      <!-- Live Search (/) -->
+      <div class="relative flex-1 max-w-md mx-1 sm:mx-2">
+        <input
+          id="globalSearch"
+          type="search"
+          oninput="applyFilters()"
+          placeholder="Search playbooks, tools, tags... (press /)"
+          aria-label="Search guides and tools"
+          class="w-full pl-9 pr-10 py-2 rounded-xl text-xs sm:text-sm bg-[#040918]/90 text-white placeholder-slate-400 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/20 outline-none"
+        />
+        <svg class="w-4 h-4 text-cyan-400/80 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+        <kbd class="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-mono text-cyan-200 bg-white/10 border border-white/15 rounded absolute right-2.5 top-1/2 -translate-y-1/2">/</kbd>
+      </div>
 
-      <a class="card disabled" href="#">
-        <div>
-          <span class="tag soon">Coming Soon</span>
-          <h2>Claude Deep-Thinking & Writing Prompts</h2>
-          <p>Long-form writing, analysis, and brainstorming workflows.</p>
-        </div>
-        <div class="arrow">•</div>
-      </a>
+      <!-- Theme Toggle & Bookmarks Drawer Trigger -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="themeToggle"
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Toggle Light or Dark mode"
+          class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-cyan-400/25 text-[#ffd600] transition cursor-pointer"
+          title="Toggle Light / Dark mode"
+        >
+          <span id="themeIcon" class="text-base">☀️</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openBookmarksDrawer()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 transition cursor-pointer"
+        >
+          <span>🔖</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="bookmarkCount" class="px-1.5 py-0.5 text-[11px] font-mono rounded-md bg-[#060d1f] text-[#ffd600]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dismissible What's New Banner -->
+  <div id="whatsNewBanner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#18174b]/95 to-[#0d1c42]/95 px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-100">
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#ffd600] text-[#060d1f] shrink-0">What's New</span>
+        <span>
+          Added <strong>Blouse Design, Cutting Pattern &amp; PDF Generator</strong> (bilingual EN/HI + tiled A4 starter blocks) and categorized 9 playbooks with live filtering.
+        </span>
+      </div>
+      <button
+        type="button"
+        onclick="dismissBanner()"
+        aria-label="Dismiss What's New banner"
+        class="text-slate-300 hover:text-white px-2 py-1 rounded-lg hover:bg-white/10 transition cursor-pointer shrink-0"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
+
+    <!-- Hero & Category Filter Pills -->
+    <section class="text-center max-w-4xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        AI.WORLD.TOOLS • 9 PLAYBOOKS &amp; 6 MINI-TOOLS
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white dark:text-white leading-tight">
+        Practical AI Prompt Playbooks &amp; Workflows
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-300 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Browse structured guides by category, bookmark your favorites, and test prompts using built-in interactive utilities.
+      </p>
+
+      <!-- Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+        <button type="button" data-category="all" onclick="selectCategory('all')" class="filter-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 transition cursor-pointer">
+          All Guides (9)
+        </button>
+        <button type="button" data-category="chat" onclick="selectCategory('chat')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
+          AI Chat &amp; Research (3)
+        </button>
+        <button type="button" data-category="visuals" onclick="selectCategory('visuals')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
+          Visuals, Video &amp; Design (2)
+        </button>
+        <button type="button" data-category="fashion" onclick="selectCategory('fashion')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
+          Fashion &amp; Tailoring (1)
+        </button>
+        <button type="button" data-category="study" onclick="selectCategory('study')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
+          Study &amp; Data Automation (2)
+        </button>
+        <button type="button" data-category="hosting" onclick="selectCategory('hosting')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
+          Hosting &amp; Deployment (1)
+        </button>
+      </div>
+    </section>
+
+    <!-- Categorized Playbook Sections Container -->
+    <div id="categoriesContainer" class="space-y-10"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden card-surface rounded-3xl p-10 text-center space-y-3">
+      <p class="text-lg font-bold text-white">No matching playbooks found</p>
+      <p class="text-sm text-slate-400">Try clearing your search or switching back to All Guides.</p>
+      <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-[#060d1f] bg-[#00e5ff] cursor-pointer">
+        Reset Filters
+      </button>
     </div>
 
-    <footer>
-      Follow <strong>@ai.world.tools</strong> for more AI tips, tools & free guides!
-    </footer>
-  </div>
+    <!-- Interactive Mini-Tools Suite -->
+    <section class="space-y-6 pt-4 border-t border-cyan-400/20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Interactive Toolkit</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">Built-In AI Mini-Tools</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">6 utilities running locally in your browser</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- 1. Prompt Builder -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">1. Prompt Builder</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30">Role + Task + Format</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="pbRole" type="text" placeholder="Role (e.g. Senior Data Analyst)" class="hub-input" />
+            <input id="pbFormat" type="text" placeholder="Format (e.g. Markdown table)" class="hub-input" />
+          </div>
+          <input id="pbTask" type="text" placeholder="Task or goal..." class="hub-input" />
+          <textarea id="pbOutput" rows="3" readonly placeholder="Generated prompt appears here..." class="hub-textarea font-mono text-xs"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="buildPrompt()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-[#060d1f] bg-[#00e5ff] hover:brightness-110 cursor-pointer">Build Prompt</button>
+            <button type="button" onclick="copyText($('pbOutput').value)" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-white/15 border border-cyan-400/30 cursor-pointer">Copy</button>
+          </div>
+        </div>
+
+        <!-- 2. 3-Step AI Tool Finder Quiz -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">2. 3-Step AI Tool Finder Quiz</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/30">Matcher</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="quizGoal" class="hub-select">
+              <option value="research">Citations &amp; Research</option>
+              <option value="visuals">Images &amp; Video</option>
+              <option value="fashion">Blouse &amp; Tailoring</option>
+              <option value="study">Notes &amp; Sheets</option>
+              <option value="deploy">Deploy Website</option>
+            </select>
+            <select id="quizSpeed" class="hub-select">
+              <option value="fast">Fast Draft</option>
+              <option value="deep">Deep Analysis</option>
+            </select>
+            <select id="quizBudget" class="hub-select">
+              <option value="free">Free Tier</option>
+              <option value="paid">Pro / Paid</option>
+            </select>
+          </div>
+          <button type="button" onclick="runToolQuiz()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-[#060d1f] bg-[#ffd600] hover:brightness-110 cursor-pointer">Recommend Playbook</button>
+          <div id="quizResult" class="rounded-2xl bg-[#040918]/80 border border-cyan-400/20 p-3.5 text-xs sm:text-sm text-cyan-100">
+            Select your goal, speed, and budget to get a tailored recommendation.
+          </div>
+        </div>
+
+        <!-- 3. Weak vs. Pro Prompt Enhancer -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">3. Weak vs. Pro Prompt Enhancer</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Rewrite</span>
+          </div>
+          <input id="weakPrompt" type="text" placeholder="Enter a weak prompt (e.g. make a marketing plan)" class="hub-input" />
+          <textarea id="proPrompt" rows="3" readonly placeholder="Pro enhanced prompt appears here..." class="hub-textarea font-mono text-xs"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="enhancePrompt()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 cursor-pointer">Enhance Prompt</button>
+            <button type="button" onclick="copyText($('proPrompt').value)" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-white/10 hover:bg-white/15 border border-cyan-400/30 cursor-pointer">Copy</button>
+          </div>
+        </div>
+
+        <!-- 4. AI Tools Directory -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">4. AI Tools Directory</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30">Quick Index</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li class="flex items-center justify-between rounded-xl bg-[#040918]/75 border border-white/10 px-3.5 py-2">
+              <span class="font-bold text-white">ChatGPT</span><span class="text-slate-400">Reasoning, drafting &amp; canvas</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-[#040918]/75 border border-white/10 px-3.5 py-2">
+              <span class="font-bold text-white">Perplexity</span><span class="text-slate-400">Live web research &amp; citations</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-[#040918]/75 border border-white/10 px-3.5 py-2">
+              <span class="font-bold text-white">Claude</span><span class="text-slate-400">Long docs, coding &amp; nuance</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-[#040918]/75 border border-white/10 px-3.5 py-2">
+              <span class="font-bold text-white">NotebookLM</span><span class="text-slate-400">Grounded study &amp; audio briefs</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-[#040918]/75 border border-white/10 px-3.5 py-2">
+              <span class="font-bold text-white">Canva Magic Studio</span><span class="text-slate-400">Social templates &amp; quick edits</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 5. Free vs. Paid Cheat Sheet -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">5. Free vs. Paid Cheat Sheet</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-yellow-500/15 text-[#ffd600] border border-yellow-400/30">Comparison</span>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-[#040918] text-[#00e5ff]">
+                <tr>
+                  <th class="px-3 py-2.5">Feature</th>
+                  <th class="px-3 py-2.5">Free Tier</th>
+                  <th class="px-3 py-2.5">Paid Tier</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-slate-200">
+                <tr><td class="px-3 py-2 font-semibold">Daily prompts</td><td class="px-3 py-2">Capped / throttled</td><td class="px-3 py-2 text-emerald-300">Higher limits</td></tr>
+                <tr><td class="px-3 py-2 font-semibold">Deep research</td><td class="px-3 py-2">Limited</td><td class="px-3 py-2 text-emerald-300">Multi-step &amp; priority</td></tr>
+                <tr><td class="px-3 py-2 font-semibold">Media &amp; exports</td><td class="px-3 py-2">Basic</td><td class="px-3 py-2 text-emerald-300">HD / batch workflows</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Request a Guide Form -->
+        <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-white">6. Request a Guide</h3>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/30">Feedback</span>
+          </div>
+          <form onsubmit="submitGuideRequest(event)" class="space-y-3">
+            <input id="reqTopic" type="text" required placeholder="Topic (e.g. Excel macros, Midjourney specs)" class="hub-input" />
+            <input id="reqNotes" type="text" placeholder="Optional details or language preference..." class="hub-input" />
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#ffd600] hover:brightness-110 cursor-pointer">
+              Submit Request
+            </button>
+          </form>
+          <div id="reqList" class="space-y-1.5 text-xs text-slate-300"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-sm font-bold text-white">
+        <span class="text-[#00e5ff]">AI.WORLD.TOOLS</span>
+        <span class="text-slate-400 font-normal"> • @ai.world.tools</span>
+      </p>
+      <p class="text-xs text-slate-500">
+        Hosted at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400 hover:underline">ai-world-tools.pages.dev</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Saved Bookmarks Drawer -->
+  <div id="bookmarksBackdrop" onclick="closeBookmarksDrawer()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"></div>
+  <aside
+    id="bookmarksDrawer"
+    aria-label="Saved bookmarks"
+    class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-[#071129] border-l border-cyan-400/30 p-5 flex flex-col justify-between shadow-2xl"
+  >
+    <div class="space-y-4 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 class="text-lg font-black text-white">🔖 Saved Playbooks</h2>
+        <button type="button" onclick="closeBookmarksDrawer()" class="text-slate-300 hover:text-white px-2 py-1 rounded-lg hover:bg-white/10 cursor-pointer">✕</button>
+      </div>
+      <div id="bookmarksList" class="space-y-2.5 text-sm"></div>
+    </div>
+    <button type="button" onclick="clearBookmarks()" class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 cursor-pointer">
+      Clear All Bookmarks
+    </button>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl"
+  ></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const CATEGORIES = [
+      {
+        id: 'chat',
+        title: '1. AI Chat & Research Playbooks',
+        accent: 'text-[#00e5ff]',
+        badge: 'border-cyan-400/30 bg-cyan-500/10 text-[#00e5ff]',
+        items: [
+          { href: 'chatgpt-prompts.html', title: 'ChatGPT Prompt Playbook', desc: 'Structured prompts for reasoning, writing, coding, and canvas workflows.', tags: ['chatgpt', 'reasoning', 'canvas'] },
+          { href: 'perplexity-prompts.html', title: 'Perplexity Research Playbook', desc: 'Source-backed search prompts, comparisons, and citation workflows.', tags: ['perplexity', 'citations', 'search'] },
+          { href: 'claude-prompts.html', title: 'Claude Prompt Playbook', desc: 'Long-context analysis, technical drafting, and nuanced editing.', tags: ['claude', 'documents', 'analysis'] }
+        ]
+      },
+      {
+        id: 'visuals',
+        title: '2. Visuals, Video & Design',
+        accent: 'text-purple-300',
+        badge: 'border-purple-400/30 bg-purple-500/10 text-purple-300',
+        items: [
+          { href: 'image-video-prompts.html', title: 'Image & Video Prompts', desc: 'Lighting, camera framing, motion cues, and consistent character sheets.', tags: ['images', 'video', 'cinematic'] },
+          { href: 'canva-magic-studio-prompts.html', title: 'Canva Magic Studio Prompts', desc: 'Social carousels, thumbnails, brand kits, and rapid layout briefs.', tags: ['canva', 'design', 'social'] }
+        ]
+      },
+      {
+        id: 'fashion',
+        title: '3. Fashion & Tailoring Tools',
+        accent: 'text-[#ffd600]',
+        badge: 'border-yellow-400/30 bg-yellow-500/10 text-[#ffd600]',
+        items: [
+          {
+            href: 'blouse-design-prompt-generator.html',
+            title: 'Blouse Design, Cutting Pattern & PDF Generator',
+            desc: 'Bilingual EN/HI 3-stage workflow: design sheets, drafting prompts, and tiled A4 starter blocks.',
+            tags: ['blouse', 'tailoring', 'bilingual', 'pdf']
+          }
+        ]
+      },
+      {
+        id: 'study',
+        title: '4. Study & Data Automation',
+        accent: 'text-emerald-300',
+        badge: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300',
+        items: [
+          { href: 'notebooklm-study-workflows.html', title: 'NotebookLM Study Workflows', desc: 'Source-grounded study guides, Q&A prep, and audio review routines.', tags: ['notebooklm', 'study', 'notes'] },
+          { href: 'excel-sheets-ai-prompts.html', title: 'Excel & Sheets AI Prompts', desc: 'Formulas, pivots, data cleaning, and automated reporting prompts.', tags: ['excel', 'sheets', 'data'] }
+        ]
+      },
+      {
+        id: 'hosting',
+        title: '5. Hosting & Deployment',
+        accent: 'text-sky-300',
+        badge: 'border-sky-400/30 bg-sky-500/10 text-sky-300',
+        items: [
+          { href: 'deploy-static-site-guide.html', title: 'Deploy Static Site Guide', desc: 'Publish HTML/JS hubs to Cloudflare Pages, GitHub Pages, or Netlify.', tags: ['deploy', 'cloudflare', 'hosting'] }
+        ]
+      }
+    ];
+
+    const BOOKMARK_KEY = 'aiwt_bookmarks_v1';
+    const BANNER_KEY = 'aiwt_banner_dismissed_v1';
+    const THEME_KEY = 'aiwt_theme_v1';
+    const REQ_KEY = 'aiwt_guide_requests_v1';
+
+    let activeCategory = 'all';
+    let bookmarks = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]');
+    let toastTimer = null;
+
+    function showToast(msg, warn = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl ${warn ? 'bg-amber-500 text-[#060d1f]' : 'bg-emerald-500 text-white'} font-bold text-sm shadow-2xl toast-show`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      $('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+        $('themeIcon').textContent = '🌙';
+      } else {
+        document.documentElement.classList.add('dark');
+        $('themeIcon').textContent = '☀️';
+      }
+    }
+
+    function dismissBanner() {
+      $('whatsNewBanner').classList.add('hidden');
+      localStorage.setItem(BANNER_KEY, '1');
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bookmarks));
+      $('bookmarkCount').textContent = bookmarks.length;
+      renderBookmarksDrawer();
+    }
+
+    function toggleBookmark(href, title) {
+      const idx = bookmarks.findIndex(b => b.href === href);
+      if (idx >= 0) {
+        bookmarks.splice(idx, 1);
+        showToast(`Removed "${title}" from Saved`);
+      } else {
+        bookmarks.push({ href, title });
+        showToast(`Bookmarked "${title}"`);
+      }
+      saveBookmarks();
+      applyFilters();
+    }
+
+    function clearBookmarks() {
+      bookmarks = [];
+      saveBookmarks();
+      applyFilters();
+      showToast('Cleared all bookmarks');
+    }
+
+    function openBookmarksDrawer() {
+      renderBookmarksDrawer();
+      $('bookmarksBackdrop').classList.remove('hidden');
+      $('bookmarksDrawer').classList.remove('hidden');
+    }
+
+    function closeBookmarksDrawer() {
+      $('bookmarksBackdrop').classList.add('hidden');
+      $('bookmarksDrawer').classList.add('hidden');
+    }
+
+    function renderBookmarksDrawer() {
+      const list = $('bookmarksList');
+      if (!bookmarks.length) {
+        list.innerHTML = '<p class="text-slate-400 text-xs">No saved playbooks yet. Click 🔖 on any card.</p>';
+        return;
+      }
+      list.innerHTML = bookmarks.map(b => `
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-3">
+          <a href="${b.href}" class="font-bold text-cyan-200 hover:text-white truncate">${b.title}</a>
+          <button type="button" onclick="toggleBookmark('${b.href}', '${b.title.replace(/'/g, "\\'")}')" class="text-xs text-slate-400 hover:text-rose-300 cursor-pointer">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('#filterPills .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === cat);
+      });
+      applyFilters();
+    }
+
+    function resetFilters() {
+      $('globalSearch').value = '';
+      selectCategory('all');
+    }
+
+    function applyFilters() {
+      const q = ($('globalSearch').value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      const html = CATEGORIES.filter(cat => activeCategory === 'all' || cat.id === activeCategory)
+        .map(cat => {
+          const matches = cat.items.filter(item =>
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.tags.some(t => t.includes(q))
+          );
+          if (!matches.length) return '';
+          visibleCount += matches.length;
+
+          const cards = matches.map(item => {
+            const isSaved = bookmarks.some(b => b.href === item.href);
+            return `
+              <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <a href="${item.href}" class="text-base sm:text-lg font-extrabold text-white hover:text-[#00e5ff] transition leading-snug">
+                      ${item.title}
+                    </a>
+                    <button
+                      type="button"
+                      onclick="toggleBookmark('${item.href}', '${item.title.replace(/'/g, "\\'")}')"
+                      aria-label="Bookmark ${item.title}"
+                      class="px-2 py-1 rounded-lg text-xs border transition cursor-pointer shrink-0 ${isSaved ? 'bg-[#ffd600]/20 border-[#ffd600] text-[#ffd600]' : 'bg-white/5 border-white/15 text-slate-300 hover:border-cyan-400/40'}"
+                    >
+                      ${isSaved ? '🔖 Saved' : '🔖'}
+                    </button>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${item.desc}</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.tags.map(t => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">#${t}</span>`).join('')}
+                  </div>
+                  <a href="${item.href}" class="text-xs font-extrabold text-[#00e5ff] hover:underline whitespace-nowrap">Open →</a>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <section class="space-y-4">
+              <div class="flex items-center justify-between border-b border-cyan-400/20 pb-2.5">
+                <h2 class="text-lg sm:text-2xl font-black ${cat.accent}">${cat.title}</h2>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-lg border ${cat.badge}">${matches.length}</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${cards}
+              </div>
+            </section>
+          `;
+        }).join('');
+
+      $('categoriesContainer').innerHTML = html;
+      $('emptyState').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function buildPrompt() {
+      const role = $('pbRole').value.trim() || 'Expert Specialist';
+      const task = $('pbTask').value.trim() || 'Deliver a clear, actionable plan';
+      const fmt = $('pbFormat').value.trim() || 'Structured bullet points';
+      $('pbOutput').value = `Act as a ${role}.\nTask: ${task}.\nInclude assumptions, step-by-step execution, and edge cases.\nOutput format: ${fmt}.`;
+    }
+
+    function runToolQuiz() {
+      const goal = $('quizGoal').value;
+      const map = {
+        research: { title: 'Perplexity Research Playbook', href: 'perplexity-prompts.html' },
+        visuals: { title: 'Image & Video Prompts', href: 'image-video-prompts.html' },
+        fashion: { title: 'Blouse Design, Cutting Pattern & PDF Generator', href: 'blouse-design-prompt-generator.html' },
+        study: { title: 'NotebookLM Study Workflows', href: 'notebooklm-study-workflows.html' },
+        deploy: { title: 'Deploy Static Site Guide', href: 'deploy-static-site-guide.html' }
+      };
+      const pick = map[goal];
+      $('quizResult').innerHTML = `Recommended: <a href="${pick.href}" class="font-extrabold text-[#ffd600] underline">${pick.title}</a> (${$('quizSpeed').value} • ${$('quizBudget').value})`;
+    }
+
+    function enhancePrompt() {
+      const weak = $('weakPrompt').value.trim() || 'Help me with this task';
+      $('proPrompt').value = `Role: Senior Domain Strategist.\nObjective: ${weak}.\nConstraints: Ask clarifying questions if inputs are missing; provide concrete examples, trade-offs, and a verification checklist.`;
+    }
+
+    async function copyText(text) {
+      if (!text) return showToast('Nothing to copy yet.', true);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied to clipboard!');
+      } catch {
+        showToast('Copy failed in this browser.', true);
+      }
+    }
+
+    function renderRequests() {
+      const reqs = JSON.parse(localStorage.getItem(REQ_KEY) || '[]');
+      $('reqList').innerHTML = reqs.slice(-4).reverse().map(r =>
+        `<div class="rounded-lg bg-[#040918]/75 border border-white/10 px-3 py-1.5">• <strong>${r.topic}</strong>${r.notes ? ` — ${r.notes}` : ''}</div>`
+      ).join('');
+    }
+
+    function submitGuideRequest(e) {
+      e.preventDefault();
+      const topic = $('reqTopic').value.trim();
+      const notes = $('reqNotes').value.trim();
+      if (!topic) return;
+      const reqs = JSON.parse(localStorage.getItem(REQ_KEY) || '[]');
+      reqs.push({ topic, notes, at: Date.now() });
+      localStorage.setItem(REQ_KEY, JSON.stringify(reqs));
+      e.target.reset();
+      renderRequests();
+      showToast('Guide request saved locally!');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        $('globalSearch').focus();
+      } else if (e.key === 'Escape') {
+        closeBookmarksDrawer();
+      }
+    });
+
+    initTheme();
+    if (localStorage.getItem(BANNER_KEY) === '1') $('whatsNewBanner').classList.add('hidden');
+    $('bookmarkCount').textContent = bookmarks.length;
+    applyFilters();
+    renderRequests();
+  </script>
 </body>
 </html>

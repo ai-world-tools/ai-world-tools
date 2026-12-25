@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blouse Design, Cutting Pattern &amp; PDF Generator | @ai.world.tools</title>
+  <meta name="description" content="Three-stage bilingual blouse design, measurement-based cutting pattern prompt generator, and tiled A4 printable tailoring worksheet by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.12);
+    }
+
+    /* Dark form inputs & selects styling */
+    .dark-input,
+    .dark-select,
+    .dark-textarea {
+      width: 100%;
+      background-color: rgba(4, 9, 24, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      color: #e6eefc;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dark-select option {
+      background-color: #091532;
+      color: #e6eefc;
+    }
+
+    .dark-input:focus,
+    .dark-select:focus,
+    .dark-textarea:focus {
+      border-color: #00e5ff;
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
+    }
+
+    .dark-input::placeholder,
+    .dark-textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .dark-input,
+      .dark-select,
+      .dark-textarea {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      h1, h2, h3, label {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Inline SVG Robot Fallback -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons + Bilingual Switcher -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <label for="languageSelect" class="hidden md:inline text-xs font-bold text-cyan-200 whitespace-nowrap">Language / भाषा</label>
+          <select
+            id="languageSelect"
+            aria-label="Language / भाषा"
+            onchange="setLanguage(this.value)"
+            class="px-2.5 py-2 rounded-xl text-xs font-bold bg-[#091532] text-cyan-100 border border-cyan-400/35 focus:border-[#00e5ff] outline-none cursor-pointer"
+          >
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bi">English + हिन्दी</option>
+          </select>
+        </div>
+
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">Blouse Design &amp; Cutting Pattern Prompt Generator</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-4xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        THREE-STAGE TAILORING &amp; AI PROMPT GENERATOR
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        Blouse Design &amp; Cutting Pattern Prompt Generator
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed max-w-3xl mx-auto">
+        Create a three-stage blouse workflow: approve the design, prepare a measurement-based drafting reference, and print a tiled A4 tailoring worksheet. Choose styles, add tailoring instructions, and load sample size measurements.
+      </p>
+    </section>
+
+    <!-- 3-Stage Workflow Banner -->
+    <section class="mb-8 sm:mb-10">
+      <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              ✂️
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                Three-Stage Tailoring Workflow
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">Visual concept → Measurement drafting sheet → Tiled A4 starter blocks</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">[Stage 1: Design Sheet]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/35">[Stage 2: Drafting Pattern]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">[Stage 3: Tiled A4 PDF Pack]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Interactive Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: 8 Configuration Sections -->
+      <section class="lg:col-span-7 card-surface rounded-3xl p-5 sm:p-7 space-y-6">
+        <div class="flex items-center justify-between border-b border-cyan-400/20 pb-4">
+          <h2 class="text-xl sm:text-2xl font-black text-white">Blouse design configuration</h2>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30">8 Sections</span>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="space-y-4">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-[#ffd600] flex items-center gap-2">
+            <span>1 · Design style</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="blouse" class="block text-xs font-bold text-slate-200 mb-1.5">Blouse type</label>
+              <select id="blouse" class="dark-select">
+                <option>Traditional saree blouse</option>
+                <option>Princess-cut blouse</option>
+                <option>Crop-top blouse</option>
+                <option>Corset-style blouse</option>
+                <option>Peplum blouse</option>
+                <option>Jacket-style blouse</option>
+                <option>Angrakha blouse</option>
+                <option>High-neck blouse</option>
+                <option>Katori blouse</option>
+                <option>Padded blouse</option>
+                <option>Non-padded blouse</option>
+                <option>Princess panel blouse</option>
+                <option>Contemporary designer blouse</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="neck" class="block text-xs font-bold text-slate-200 mb-1.5">Front neckline</label>
+              <select id="neck" class="dark-select">
+                <option>Round neck</option>
+                <option>V-neck</option>
+                <option>Deep V-neck</option>
+                <option>Square neck</option>
+                <option>Boat neck</option>
+                <option>Sweetheart neck</option>
+                <option>Scoop neck</option>
+                <option>High neck</option>
+                <option>Collar neck</option>
+                <option>Keyhole neck</option>
+                <option>Custom / coordinated with design</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="back" class="block text-xs font-bold text-slate-200 mb-1.5">Back design</label>
+              <select id="back" class="dark-select">
+                <option>U-shaped back</option>
+                <option>Deep U-back</option>
+                <option>V-shaped back</option>
+                <option>Deep round back</option>
+                <option>Square back</option>
+                <option>Keyhole back</option>
+                <option>Dori / tie-up back</option>
+                <option>Potli-button back</option>
+                <option>Criss-cross strap back</option>
+                <option>Covered back</option>
+                <option>Backless style</option>
+                <option>Pot neck back</option>
+                <option>Round keyhole back</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sleeve" class="block text-xs font-bold text-slate-200 mb-1.5">Sleeve style</label>
+              <select id="sleeve" class="dark-select">
+                <option>Short sleeves</option>
+                <option>Sleeveless</option>
+                <option>Cap sleeves</option>
+                <option>Puff sleeves</option>
+                <option>Elbow-length sleeves</option>
+                <option>Three-quarter sleeves</option>
+                <option>Full sleeves</option>
+                <option>Bell sleeves</option>
+                <option>Ruffle sleeves</option>
+                <option>Butterfly sleeves</option>
+                <option>Bishop sleeves</option>
+                <option>Raglan sleeves</option>
+                <option>Ruffle sleeves</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fabric" class="block text-xs font-bold text-slate-200 mb-1.5">Fabric</label>
+              <select id="fabric" class="dark-select">
+                <option>Raw silk</option>
+                <option>Silk</option>
+                <option>Cotton</option>
+                <option>Velvet</option>
+                <option>Brocade</option>
+                <option>Satin</option>
+                <option>Georgette</option>
+                <option>Net</option>
+                <option>Organza</option>
+                <option>Chiffon</option>
+                <option>Stretch fabric</option>
+                <option>Other / specify below</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="work" class="block text-xs font-bold text-slate-200 mb-1.5">Surface work</label>
+              <select id="work" class="dark-select">
+                <option>Plain / minimal</option>
+                <option>Zari work</option>
+                <option>Mirror work</option>
+                <option>Thread embroidery</option>
+                <option>Sequin work</option>
+                <option>Bead work</option>
+                <option>Stone work</option>
+                <option>Cutwork</option>
+                <option>Printed design</option>
+                <option>Combination embroidery</option>
+                <option>Maggam work</option>
+                <option>Traditional hand embroidery</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fit" class="block text-xs font-bold text-slate-200 mb-1.5">Fit preference</label>
+              <select id="fit" class="dark-select">
+                <option>Comfortable regular fit</option>
+                <option>Close fitted</option>
+                <option>Relaxed fit</option>
+                <option>Structured fit</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="occasion" class="block text-xs font-bold text-slate-200 mb-1.5">Occasion</label>
+              <select id="occasion" class="dark-select">
+                <option>Daily wear</option>
+                <option>Office / casual</option>
+                <option>Festive</option>
+                <option>Wedding</option>
+                <option>Party wear</option>
+                <option>Traditional ceremony</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sleeveLengthStyle" class="block text-xs font-bold text-slate-200 mb-1.5">Sleeve length category</label>
+              <select id="sleeveLengthStyle" class="dark-select">
+                <option>Cap length</option>
+                <option>Short</option>
+                <option>Elbow</option>
+                <option>Three-quarter</option>
+                <option>Full length</option>
+                <option>Sleeveless</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="waistFinish" class="block text-xs font-bold text-slate-200 mb-1.5">Waist / bottom shape</label>
+              <select id="waistFinish" class="dark-select">
+                <option>Straight hem</option>
+                <option>Curved hem</option>
+                <option>Pointed hem</option>
+                <option>V-shaped hem</option>
+                <option>Peplum flare</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="space-y-4 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-[#00e5ff]">
+            2 · Size and body measurements
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="unit" class="block text-xs font-bold text-slate-200 mb-1.5">Measurement unit</label>
+              <select id="unit" class="dark-select" onchange="renderSizeTable()">
+                <option value="in">Inches</option>
+                <option value="cm">Centimetres</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="size" class="block text-xs font-bold text-slate-200 mb-1.5">Selected size</label>
+              <select id="size" class="dark-select">
+                <option>Custom measurements</option>
+                <option>XS</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+                <option>XXL</option>
+                <option>3XL</option>
+                <option>4XL</option>
+                <option>5XL</option>
+              </select>
+              <p class="hint text-[11px] text-slate-400 mt-1.5 leading-relaxed">Select a sample size below to fill its example measurements, then adjust as needed.</p>
+            </div>
+          </div>
+
+          <!-- All 22 Body Measurements -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+            <div><label for="bust" class="block text-[11px] font-bold text-slate-300 mb-1">Full bust</label><input id="bust" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 36" /></div>
+            <div><label for="underbust" class="block text-[11px] font-bold text-slate-300 mb-1">Under bust</label><input id="underbust" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 31" /></div>
+            <div><label for="waist" class="block text-[11px] font-bold text-slate-300 mb-1">Blouse waist</label><input id="waist" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 32" /></div>
+            <div><label for="shoulder" class="block text-[11px] font-bold text-slate-300 mb-1">Shoulder width</label><input id="shoulder" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 14" /></div>
+            <div><label for="frontLength" class="block text-[11px] font-bold text-slate-300 mb-1">Front length</label><input id="frontLength" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 14" /></div>
+            <div><label for="backLength" class="block text-[11px] font-bold text-slate-300 mb-1">Back length</label><input id="backLength" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 13.5" /></div>
+            <div><label for="armhole" class="block text-[11px] font-bold text-slate-300 mb-1">Armhole round</label><input id="armhole" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 16" /></div>
+            <div><label for="sleeveLength" class="block text-[11px] font-bold text-slate-300 mb-1">Sleeve length</label><input id="sleeveLength" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 5" /></div>
+            <div><label for="sleeveRound" class="block text-[11px] font-bold text-slate-300 mb-1">Sleeve round</label><input id="sleeveRound" class="dark-input" type="number" min="0" step="0.25" placeholder="e.g. 11" /></div>
+            <div><label for="neckRound" class="block text-[11px] font-bold text-slate-300 mb-1">Neck round</label><input id="neckRound" class="dark-input" type="number" min="0" step="0.25" placeholder="Neck round" /></div>
+            <div><label for="acrossChest" class="block text-[11px] font-bold text-slate-300 mb-1">Across chest</label><input id="acrossChest" class="dark-input" type="number" min="0" step="0.25" placeholder="Across chest" /></div>
+            <div><label for="acrossBack" class="block text-[11px] font-bold text-slate-300 mb-1">Across back</label><input id="acrossBack" class="dark-input" type="number" min="0" step="0.25" placeholder="Across back" /></div>
+            <div><label for="shoulderLength" class="block text-[11px] font-bold text-slate-300 mb-1">Shoulder length</label><input id="shoulderLength" class="dark-input" type="number" min="0" step="0.25" placeholder="Shoulder length" /></div>
+            <div><label for="shoulderSlope" class="block text-[11px] font-bold text-slate-300 mb-1">Shoulder slope / drop</label><input id="shoulderSlope" class="dark-input" type="number" min="0" step="0.25" placeholder="Shoulder drop" /></div>
+            <div><label for="frontNeckDepth" class="block text-[11px] font-bold text-slate-300 mb-1">Front neck depth</label><input id="frontNeckDepth" class="dark-input" type="number" min="0" step="0.25" placeholder="Front neck depth" /></div>
+            <div><label for="backNeckDepth" class="block text-[11px] font-bold text-slate-300 mb-1">Back neck depth</label><input id="backNeckDepth" class="dark-input" type="number" min="0" step="0.25" placeholder="Back neck depth" /></div>
+            <div><label for="bustPointDistance" class="block text-[11px] font-bold text-slate-300 mb-1">Bust point distance</label><input id="bustPointDistance" class="dark-input" type="number" min="0" step="0.25" placeholder="Bust point to point" /></div>
+            <div><label for="shoulderToBust" class="block text-[11px] font-bold text-slate-300 mb-1">Shoulder to bust point</label><input id="shoulderToBust" class="dark-input" type="number" min="0" step="0.25" placeholder="Shoulder to bust point" /></div>
+            <div><label for="frontWaistLength" class="block text-[11px] font-bold text-slate-300 mb-1">Front waist length</label><input id="frontWaistLength" class="dark-input" type="number" min="0" step="0.25" placeholder="Front waist length" /></div>
+            <div><label for="backWaistLength" class="block text-[11px] font-bold text-slate-300 mb-1">Back waist length</label><input id="backWaistLength" class="dark-input" type="number" min="0" step="0.25" placeholder="Back waist length" /></div>
+            <div><label for="upperArm" class="block text-[11px] font-bold text-slate-300 mb-1">Upper arm circumference</label><input id="upperArm" class="dark-input" type="number" min="0" step="0.25" placeholder="Upper arm" /></div>
+            <div><label for="elbowRound" class="block text-[11px] font-bold text-slate-300 mb-1">Elbow circumference</label><input id="elbowRound" class="dark-input" type="number" min="0" step="0.25" placeholder="Elbow round" /></div>
+          </div>
+
+          <p class="small-note text-xs text-slate-400 leading-relaxed bg-[#040918]/70 border border-white/10 rounded-xl p-3">
+            Measurement guide: use a soft tape, keep it level and comfortably snug, measure over the intended undergarments, and record the wearer's natural posture. Ask a tailor to demonstrate shoulder slope, bust-point and across-body measurements. Do not estimate these values.
+          </p>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="space-y-3 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-purple-300">
+            3 · Sample size chart
+          </div>
+          <p class="small-note text-xs text-slate-400 leading-relaxed">
+            Illustrative sample body-measurement chart only. Sizing differs by region, brand, body shape and preferred ease. These are not universal blouse sizes or cutting measurements. Click “Use sample” to load a starting point into the measurement fields, then measure the wearer and correct every value.
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-cyan-400/25 bg-[#040918]/90">
+            <table id="sizeTable" class="w-full text-left border-collapse min-w-[740px] text-xs">
+              <thead>
+                <tr class="bg-[#091532] text-[#00e5ff] uppercase tracking-wider text-[11px]">
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Size</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Bust</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Under bust</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Waist</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Shoulder</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Front length</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Back length</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Armhole</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Sleeve length</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Sleeve round</th>
+                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="space-y-4 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">
+            4 · Cutting diagram options
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="allowance" class="block text-xs font-bold text-slate-200 mb-1.5">Seam allowance</label>
+              <select id="allowance" class="dark-select">
+                <option>1 cm / ⅜ inch</option>
+                <option>1.5 cm / ⅝ inch</option>
+                <option>2 cm / ¾ inch</option>
+                <option>Custom / clearly label allowance</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="format" class="block text-xs font-bold text-slate-200 mb-1.5">Diagram layout</label>
+              <select id="format" class="dark-select">
+                <option>One technical sheet: front, back, sleeves and pattern pieces</option>
+                <option>Separate sheets: construction views and cutting pattern</option>
+                <option>Pattern drafting sheet only</option>
+                <option>Fashion design sheet only</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="scale" class="block text-xs font-bold text-slate-200 mb-1.5">Pattern scale</label>
+              <select id="scale" class="dark-select">
+                <option>Full-size 1:1 printable pattern, tiled across pages</option>
+                <option>1:2 half scale reference</option>
+                <option>1:4 miniature reference</option>
+                <option>Not to scale; dimensioned drafting diagram</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="view" class="block text-xs font-bold text-slate-200 mb-1.5">Presentation style</label>
+              <select id="view" class="dark-select">
+                <option>Clean black-and-white technical drafting sheet</option>
+                <option>Tailoring instruction manual style</option>
+                <option>Professional fashion technical flat</option>
+                <option>Colour fashion illustration plus technical pattern</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="space-y-4 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-[#00e5ff]">
+            5 · Extra tailoring instructions
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="collarStyle" class="block text-xs font-bold text-slate-200 mb-1.5">Collar style</label>
+              <select id="collarStyle" class="dark-select">
+                <option>Not applicable / no collar</option>
+                <option>Shirt collar</option>
+                <option>Chinese / Mandarin collar</option>
+                <option>Peter Pan collar</option>
+                <option>Stand collar</option>
+                <option>Band collar</option>
+                <option>High collar</option>
+                <option>Notched collar</option>
+                <option>Detachable collar</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="closure" class="block text-xs font-bold text-slate-200 mb-1.5">Front / back closure</label>
+              <select id="closure" class="dark-select">
+                <option>No closure specified</option>
+                <option>Front hook-and-eye closure</option>
+                <option>Back hook-and-eye closure</option>
+                <option>Back potli buttons and loops</option>
+                <option>Concealed side zipper</option>
+                <option>Back zipper</option>
+                <option>Front button placket</option>
+                <option>Dori tie-up closure</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="padding" class="block text-xs font-bold text-slate-200 mb-1.5">Padding / support</label>
+              <select id="padding" class="dark-select">
+                <option>No padding</option>
+                <option>Light removable cups</option>
+                <option>Built-in cups</option>
+                <option>Light bust padding</option>
+                <option>Tailor to wearer preference</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="lining" class="block text-xs font-bold text-slate-200 mb-1.5">Lining</label>
+              <select id="lining" class="dark-select">
+                <option>Same-fabric lining</option>
+                <option>Soft cotton lining</option>
+                <option>Contrast lining</option>
+                <option>No lining</option>
+                <option>Suitable lining as recommended</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="hem" class="block text-xs font-bold text-slate-200 mb-1.5">Bottom hem finish</label>
+              <select id="hem" class="dark-select">
+                <option>Standard turned hem</option>
+                <option>Contrast piping</option>
+                <option>Facing finish</option>
+                <option>Decorative border</option>
+                <option>Scalloped edge</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="piping" class="block text-xs font-bold text-slate-200 mb-1.5">Neckline / edge finish</label>
+              <select id="piping" class="dark-select">
+                <option>No piping</option>
+                <option>Self-fabric piping</option>
+                <option>Contrast piping</option>
+                <option>Zari piping</option>
+                <option>Bias binding</option>
+                <option>Embroidered border</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="armholeFinish" class="block text-xs font-bold text-slate-200 mb-1.5">Armhole finish</label>
+              <select id="armholeFinish" class="dark-select">
+                <option>Set-in sleeve with finished seam</option>
+                <option>Sleeveless finished armhole facing</option>
+                <option>Bias-bound armhole</option>
+                <option>Decorative piping</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="darts" class="block text-xs font-bold text-slate-200 mb-1.5">Dart / shaping method</label>
+              <select id="darts" class="dark-select">
+                <option>Standard bust darts</option>
+                <option>Princess panel seams</option>
+                <option>Shoulder darts</option>
+                <option>Waist darts</option>
+                <option>Combination shaping</option>
+                <option>As appropriate for selected design</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ease" class="block text-xs font-bold text-slate-200 mb-1.5">Wearing ease</label>
+              <select id="ease" class="dark-select">
+                <option>Close fit with tailor-verified ease</option>
+                <option>Comfort fit</option>
+                <option>Relaxed fit</option>
+                <option>Specify ease during fitting</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="dartStyle" class="block text-xs font-bold text-slate-200 mb-1.5">Dart style</label>
+              <select id="dartStyle" class="dark-select">
+                <option>Single bust dart</option>
+                <option>Double dart</option>
+                <option>Princess seam</option>
+                <option>Katori / cup panels</option>
+                <option>No visible dart; tailor to shape</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="bustShaping" class="block text-xs font-bold text-slate-200 mb-1.5">Bust shaping</label>
+              <select id="bustShaping" class="dark-select">
+                <option>Side dart</option>
+                <option>Shoulder dart</option>
+                <option>Waist dart</option>
+                <option>Katori panels</option>
+                <option>Princess panels</option>
+                <option>Combination shaping</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fabricStretch" class="block text-xs font-bold text-slate-200 mb-1.5">Fabric stretch</label>
+              <select id="fabricStretch" class="dark-select">
+                <option>Non-stretch</option>
+                <option>Slight stretch</option>
+                <option>Stretch</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="fabricTexture" class="block text-xs font-bold text-slate-200 mb-1.5">Fabric weight / drape</label>
+              <select id="fabricTexture" class="dark-select">
+                <option>Lightweight / fluid</option>
+                <option>Medium weight</option>
+                <option>Heavy / structured</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="extra" class="block text-xs font-bold text-slate-200 mb-1.5">Additional custom instructions</label>
+              <input id="extra" class="dark-input" type="text" placeholder="e.g. contrast piping, tassels, hidden hooks, embroidery placement, fabric border..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="space-y-4 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-emerald-300">
+            6 · Printable pattern pack
+          </div>
+          <p class="small-note text-xs text-slate-400 leading-relaxed">
+            Stage 3 creates a print-ready A4 PDF pack with measurement-scaled starter blocks, cutting/stitching notes, a measurement chart and a fabric estimate worksheet. The starter blocks are not a finished production pattern; a tailor must shape and verify them.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fabricWidth" class="block text-xs font-bold text-slate-200 mb-1.5">Fabric width</label>
+              <select id="fabricWidth" class="dark-select">
+                <option value="44">44 inches / 112 cm</option>
+                <option value="58">58 inches / 147 cm</option>
+                <option value="custom">Other / tailor to calculate</option>
+              </select>
+            </div>
+            <div>
+              <label for="printScale" class="block text-xs font-bold text-slate-200 mb-1.5">PDF pattern scale</label>
+              <select id="printScale" class="dark-select">
+                <option value="1">Actual-size starter blocks (1:1)</option>
+                <option value="0.5">Half scale (1:2)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 7 -->
+        <div class="space-y-4 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">
+            7 · Fabric calculator
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fabricWidthCalc" class="block text-xs font-bold text-slate-200 mb-1.5">Fabric width for estimate</label>
+              <select id="fabricWidthCalc" class="dark-select">
+                <option value="44">44 inches / 112 cm</option>
+                <option value="58">58 inches / 147 cm</option>
+                <option value="custom">Other / tailor to calculate</option>
+              </select>
+            </div>
+            <div>
+              <label for="liningNeeded" class="block text-xs font-bold text-slate-200 mb-1.5">Lining required?</label>
+              <select id="liningNeeded" class="dark-select">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" onclick="calculateFabric()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#00e5ff] bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 transition cursor-pointer">
+              Estimate fabric requirement
+            </button>
+          </div>
+          <div id="fabricEstimate" class="small-note text-xs text-cyan-100/90 bg-[#040918]/80 border border-cyan-400/20 rounded-xl p-3 leading-relaxed" aria-live="polite">
+            Fabric estimate will appear here. This is a planning range, not a cutting marker.
+          </div>
+        </div>
+
+        <!-- SECTION 8 -->
+        <div class="space-y-4 pt-3 border-t border-white/10">
+          <div class="section-title text-xs font-extrabold uppercase tracking-widest text-purple-300">
+            8 · Reference image &amp; AI tailoring tools
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label for="referenceImage" class="block text-xs font-bold text-slate-200 mb-1.5">Upload blouse reference image</label>
+              <input id="referenceImage" type="file" accept="image/*" onchange="previewReferenceImage(event)" class="dark-input file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#00e5ff] file:text-[#060d1f] cursor-pointer" />
+              <p class="hint text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                The image stays in this browser. Use the generated prompt with an image-capable AI tool; this standalone page does not send images to an AI service.
+              </p>
+              <img id="referencePreview" alt="Reference preview" class="hidden max-w-full max-h-56 mt-3 rounded-xl border border-cyan-400/30" />
+            </div>
+
+            <div>
+              <label for="aiQuestion" class="block text-xs font-bold text-slate-200 mb-1.5">Question for AI tailoring assistant</label>
+              <input id="aiQuestion" class="dark-input" type="text" placeholder="e.g. How should I draft this collar for this neckline?" />
+            </div>
+          </div>
+
+          <div class="actions flex flex-wrap gap-2.5">
+            <button type="button" onclick="generateImageAnalysisPrompt()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 transition cursor-pointer">
+              Create image-analysis prompt
+            </button>
+            <button type="button" onclick="generateVariationsPrompt()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 transition cursor-pointer">
+              Generate 3 design variations
+            </button>
+            <button type="button" onclick="generateTailorAssistantPrompt()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 transition cursor-pointer">
+              Ask tailoring assistant
+            </button>
+          </div>
+
+          <div class="actions flex flex-wrap gap-2.5 pt-3 border-t border-white/10">
+            <button type="button" onclick="generateStage1()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer">
+              Generate Stage 1 prompt
+            </button>
+            <button type="button" onclick="generateStage2()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/25 transition cursor-pointer">
+              Generate Stage 2 prompt
+            </button>
+            <button type="button" onclick="generateStage3PDF()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-md shadow-yellow-500/20 transition cursor-pointer">
+              Create Stage 3 A4 PDF
+            </button>
+            <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+              Reset all
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Sticky 3-Stage Output & Controls -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-20 card-surface rounded-3xl p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-purple-500/15 text-purple-300 border border-purple-400/35 mb-2">
+            THREE-STAGE TAILORING WORKFLOW
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black text-white">Generated AI prompt</h2>
+        </div>
+
+        <!-- Stage 1 Card -->
+        <div class="stage rounded-2xl bg-[#040918]/85 border border-cyan-400/20 p-4 space-y-2.5">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">Stage 1 · Blouse design sheet</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Creates a coordinated visual design with front, back and sleeve views. Use this to approve the appearance and construction details.
+          </p>
+          <button type="button" onclick="generateStage1()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 transition cursor-pointer">
+            Generate Stage 1
+          </button>
+        </div>
+
+        <!-- Stage 2 Card -->
+        <div class="stage rounded-2xl bg-[#040918]/85 border border-emerald-400/20 p-4 space-y-2.5">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">Stage 2 · Technical cutting pattern</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Creates a measurement-led drafting reference with pattern pieces, dimensions and tailoring marks. Use verified wearer measurements.
+          </p>
+          <button type="button" onclick="generateStage2()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 transition cursor-pointer">
+            Generate Stage 2
+          </button>
+        </div>
+
+        <!-- Stage 3 Card -->
+        <div class="stage rounded-2xl bg-[#040918]/85 border border-yellow-400/25 p-4 space-y-2.5">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">Stage 3 · Printable A4 PDF pack</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Creates tiled A4 pages with measurement-scaled starter blocks, cutting and stitching notes, measurements and a fabric-planning estimate.
+          </p>
+          <button type="button" onclick="generateStage3PDF()" class="px-4 py-2 rounded-xl text-xs font-extrabold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 transition cursor-pointer">
+            Create printable PDF
+          </button>
+        </div>
+
+        <!-- Prompt Output Textarea -->
+        <div class="space-y-2">
+          <label for="result" class="block text-xs font-extrabold uppercase tracking-wider text-[#00e5ff]">Prompt output</label>
+          <textarea
+            id="result"
+            class="dark-textarea font-mono text-xs sm:text-[13px] leading-relaxed h-80 sm:h-96 resize-y"
+            placeholder="Choose Stage 1 or Stage 2 to generate your prompt, or create the Stage 3 PDF."
+            aria-label="Generated prompt"
+          ></textarea>
+        </div>
+
+        <div class="actions flex flex-wrap gap-2.5">
+          <button type="button" onclick="copyPrompt()" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer">
+            <span>Copy prompt</span>
+          </button>
+          <button type="button" onclick="downloadPrompt()" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/15 border border-cyan-400/30 transition cursor-pointer">
+            <span>Download .txt</span>
+          </button>
+        </div>
+
+        <!-- Important Notice -->
+        <div class="notice rounded-2xl bg-amber-500/10 border border-amber-400/35 p-4 text-xs text-amber-100/95 leading-relaxed">
+          <strong>Important:</strong> Stage 1 is a visual design concept. Stage 2 is an AI drafting reference. Stage 3 is a printable measurement-scaled starter-block worksheet—not a complete, verified blouse pattern. The available body measurements do not include every measurement needed for accurate neckline, shoulder slope, bust-point, dart and armhole shaping. A qualified tailor must complete the draft, add/verify seam allowances, make a toile and test-fit before cutting final fabric.
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Complete Application Logic -->
+  <script>
+    const $ = id => document.getElementById(id);
+
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const toastEl = $('copyToast');
+      const msgEl = $('toastMessage');
+      msgEl.textContent = message;
+      toastEl.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl ${isError ? 'bg-amber-500 text-[#060d1f]' : 'bg-emerald-500 text-white'} font-bold text-sm shadow-2xl flex items-center gap-2 no-print toast-show`;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('toast-show');
+      }, 2600);
+    }
+
+    const sizeData = [
+      { size: 'XS', bust: 32, underbust: 27, waist: 28, shoulder: 12.5, frontLength: 13, backLength: 12.5, armhole: 14, sleeveLength: 5, sleeveRound: 9.5 },
+      { size: 'S', bust: 34, underbust: 29, waist: 30, shoulder: 13, frontLength: 13.5, backLength: 13, armhole: 15, sleeveLength: 5.5, sleeveRound: 10 },
+      { size: 'M', bust: 36, underbust: 31, waist: 32, shoulder: 13.5, frontLength: 14, backLength: 13.5, armhole: 16, sleeveLength: 6, sleeveRound: 10.5 },
+      { size: 'L', bust: 38, underbust: 33, waist: 34, shoulder: 14, frontLength: 14.5, backLength: 14, armhole: 17, sleeveLength: 6, sleeveRound: 11 },
+      { size: 'XL', bust: 40, underbust: 35, waist: 36, shoulder: 14.5, frontLength: 15, backLength: 14.5, armhole: 18, sleeveLength: 6.5, sleeveRound: 11.5 },
+      { size: 'XXL', bust: 42, underbust: 37, waist: 38, shoulder: 15, frontLength: 15.5, backLength: 15, armhole: 19, sleeveLength: 7, sleeveRound: 12 },
+      { size: '3XL', bust: 44, underbust: 39, waist: 40, shoulder: 15.5, frontLength: 16, backLength: 15.5, armhole: 20, sleeveLength: 7, sleeveRound: 12.5 },
+      { size: '4XL', bust: 46, underbust: 41, waist: 42, shoulder: 16, frontLength: 16.5, backLength: 16, armhole: 21, sleeveLength: 7.5, sleeveRound: 13 },
+      { size: '5XL', bust: 48, underbust: 43, waist: 44, shoulder: 16.5, frontLength: 17, backLength: 16.5, armhole: 22, sleeveLength: 7.5, sleeveRound: 13.5 }
+    ];
+
+    const measurementIds = ['bust', 'underbust', 'waist', 'shoulder', 'frontLength', 'backLength', 'armhole', 'sleeveLength', 'sleeveRound'];
+
+    function renderSizeTable() {
+      const unit = $('unit').value, factor = unit === 'cm' ? 2.54 : 1, suffix = unit === 'cm' ? 'cm' : 'in';
+      const btnText = currentLanguage === 'en' ? 'Use sample' : currentLanguage === 'hi' ? 'नमूना उपयोग करें' : 'Use sample / नमूना उपयोग करें';
+      $('sizeTable').querySelector('tbody').innerHTML = sizeData.map(row => {
+        const vals = measurementIds.map(k => (row[k] * factor).toFixed(1));
+        return `<tr class="hover:bg-cyan-400/5 transition">
+          <td class="px-3 py-2 text-center font-extrabold text-[#ffd600]">${row.size}</td>
+          ${vals.map(v => `<td class="px-3 py-2 text-center font-mono text-xs">${v} ${suffix}</td>`).join('')}
+          <td class="px-3 py-2 text-center">
+            <button type="button" onclick="loadSample('${row.size}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#00e5ff] bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 transition cursor-pointer whitespace-nowrap">${btnText}</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function loadSample(size) {
+      const row = sizeData.find(x => x.size === size), unit = $('unit').value, factor = unit === 'cm' ? 2.54 : 1;
+      measurementIds.forEach(k => $(k).value = (row[k] * factor).toFixed(1));
+      $('size').value = size;
+      showToast(`Loaded ${size} sample measurements`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getDetails() {
+      const unit = $('unit').value === 'cm' ? 'cm' : 'inches';
+      const labels = [
+        ['Full bust', 'bust'], ['Under bust', 'underbust'], ['Blouse waist', 'waist'],
+        ['Shoulder width', 'shoulder'], ['Front length', 'frontLength'], ['Back length', 'backLength'],
+        ['Armhole round', 'armhole'], ['Sleeve length', 'sleeveLength'], ['Sleeve round', 'sleeveRound'],
+        ['Neck round', 'neckRound'], ['Across chest', 'acrossChest'], ['Across back', 'acrossBack'],
+        ['Shoulder length', 'shoulderLength'], ['Shoulder slope/drop', 'shoulderSlope'],
+        ['Front neck depth', 'frontNeckDepth'], ['Back neck depth', 'backNeckDepth'],
+        ['Bust point distance', 'bustPointDistance'], ['Shoulder to bust point', 'shoulderToBust'],
+        ['Front waist length', 'frontWaistLength'], ['Back waist length', 'backWaistLength'],
+        ['Upper arm circumference', 'upperArm'], ['Elbow circumference', 'elbowRound']
+      ];
+      const vals = labels.filter(x => $(x[1]).value.trim()).map(x => `${x[0]}: ${$(x[1]).value} ${unit}`);
+      return {
+        unit,
+        measurements: vals.length ? vals.join('; ') : 'Not supplied. Do not invent; request actual wearer measurements before drafting.',
+        size: $('size').value
+      };
+    }
+
+    function common() {
+      const d = getDetails();
+      return `BLOUSE DESIGN DETAILS
+Blouse type: ${$('blouse').value}
+Front neckline: ${$('neck').value}
+Back design: ${$('back').value}
+Sleeve style: ${$('sleeve').value}
+Sleeve length category: ${$('sleeveLengthStyle').value}
+Waist finish: ${$('waistFinish').value}
+Fabric: ${$('fabric').value}
+Surface work: ${$('work').value}
+Fit: ${$('fit').value}
+Occasion: ${$('occasion').value}
+Selected sample/custom size: ${d.size}
+Measurement unit: ${d.unit}
+Wearer measurements: ${d.measurements}
+
+TAILORING PREFERENCES
+Collar style: ${$('collarStyle').value}
+Closure: ${$('closure').value}
+Padding/support: ${$('padding').value}
+Lining: ${$('lining').value}
+Bottom hem: ${$('hem').value}
+Neckline/edge finish: ${$('piping').value}
+Armhole finish: ${$('armholeFinish').value}
+Dart/shaping method: ${$('darts').value}
+Dart style: ${$('dartStyle').value}
+Bust shaping: ${$('bustShaping').value}
+Fabric stretch: ${$('fabricStretch').value}
+Fabric weight/drape: ${$('fabricTexture').value}
+Wearing ease: ${$('ease').value}
+Seam allowance: ${$('allowance').value}
+Additional instructions: ${$('extra').value.trim() || 'None'}
+`;
+    }
+
+    function generateStage1() {
+      $('result').value = `STAGE 1 — INDIAN SAREE BLOUSE DESIGN CONCEPT SHEET
+
+Create a professional fashion design and technical-flat presentation for the following blouse. The goal is to approve the visual design and ensure front, back and sleeve details are coordinated.
+
+${common()}
+
+REQUIRED VIEWS
+1. FRONT VIEW: straight-on, flat technical illustration showing neckline, front shaping, darts/panel seams, closure if visible, sleeve attachment and hem finish.
+2. BACK VIEW: straight-on, flat technical illustration showing the selected back neckline, straps/dori/buttons/zip/closure and all back details.
+3. SLEEVE VIEW: separate enlarged view of the selected sleeve shape, length, cuff/edge finish and attachment.
+4. DETAIL CALLOUTS: show close-up details for embroidery, piping, buttons, dori, tassels, borders or other selected features.
+5. FABRIC AND TRIM NOTES: identify the chosen fabric, lining, surface work and finishing choices.
+
+VISUAL RULES
+Use a clean professional fashion technical-flat sheet on a white background. Show front and back separately at matching proportions, with the sleeve clearly visible. Keep the selected design identical across all views. Use clear labels and neat linework. No model, no mannequin, no photographic pose, no perspective distortion, no clutter and no cropped details. This stage is a design concept—not a cutting pattern. Do not invent body measurements or claim pattern accuracy.`;
+    }
+
+    function generateStage2() {
+      const d = getDetails();
+      $('result').value = `STAGE 2 — MEASUREMENT-BASED BLOUSE TECHNICAL DRAFTING / CUTTING PATTERN REFERENCE
+
+Using the approved Stage 1 blouse design, create a professional tailoring pattern-drafting sheet. Preserve the selected front neckline, back design, sleeve style, closures and construction details exactly. This stage is for technical pattern planning based on the actual wearer's measurements below.
+
+${common()}
+
+PATTERN AND DRAFTING REQUIREMENTS
+1. Show separate labelled pattern pieces: front bodice, back bodice, left/right sleeve as appropriate, and any required neckline facing, collar, placket, cuff, lining, pocket, strap or other components. Selected collar style: ${$('collarStyle').value}. If a collar is selected, draw its upper collar, under-collar/undercollar, collar stand (if applicable), interfacing and attachment seam as separate labelled pieces; specify cut quantities, fold/grain direction, seam allowances, notches and construction order. If no collar is selected, do not add collar pieces.
+2. Identify cut-on-fold pieces, number of pieces to cut, fabric side, lining pieces and interfacing pieces.
+3. Clearly distinguish stitching/seam line from cutting line. Label the seam allowance as: ${$('allowance').value}.
+4. Mark grainlines, centre front, centre back, fold lines, darts, notches, balance marks, matching points and construction labels.
+5. Add dimension arrows and label each supplied measurement in ${d.unit}. Do not silently convert body circumference into flat pattern width without explaining the drafting method, shaping, ease and seam allowance.
+6. Include a measurement summary and a pattern-piece inventory.
+7. Explain any missing measurements that are required for accurate drafting. Do not guess missing values.
+8. Provide a step-by-step drafting sequence and a fitting/checklist note for a tailor.
+9. Requested layout: ${$('format').value}.
+10. Requested scale: ${$('scale').value}. If the image model cannot guarantee true physical scale, label the output "NOT TO SCALE — DRAFTING REFERENCE ONLY" and never imply that it is ready for direct fabric cutting.
+
+PRESENTATION
+${$('view').value}. Use a clean white drafting sheet, precise 2D orthographic pattern outlines, legible dimension labels, a ruler/grid and a clear title block. Keep pattern pieces separate, complete and not overlapping. No fashion model, no 3D render, no decorative background and no photorealistic garment photograph.
+
+SAFETY / ACCURACY CHECK
+This is an AI-generated drafting reference, not a verified production pattern. Clearly flag all assumptions. A qualified tailor must verify the wearer's measurements, add the correct construction ease and seam allowances, check fabric stretch/drape, draft or correct the pattern in pattern-making software, make a muslin/toile and test-fit it before cutting the final fabric. Include a measurement validation report: flag missing, inconsistent or unusually proportioned entries and request remeasurement rather than inventing values.`;
+    }
+
+    async function copyPrompt() {
+      if (!$('result').value) {
+        showToast('Generate Stage 1 or Stage 2 prompt first.', true);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText($('result').value);
+        showToast('Prompt copied to clipboard!');
+      } catch (e) {
+        $('result').select();
+        document.execCommand('copy');
+        showToast('Prompt copied!');
+      }
+    }
+
+    function downloadPrompt() {
+      if (!$('result').value) {
+        showToast('Generate a prompt first.', true);
+        return;
+      }
+      const blob = new Blob([$('result').value], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'blouse-stage-prompt.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Downloaded blouse-stage-prompt.txt');
+    }
+
+    function resetForm() {
+      document.querySelectorAll('select').forEach(s => {
+        if (s.id !== 'languageSelect') s.selectedIndex = 0;
+      });
+      document.querySelectorAll('input[type=number],input[type=text]').forEach(i => i.value = '');
+      $('result').value = '';
+      renderSizeTable();
+      showToast('All fields reset');
+    }
+
+    function generateStage3PDF() {
+      const unit = $('unit').value, factor = unit === 'cm' ? 1 / 2.54 : 1;
+      const required = ['bust', 'waist', 'shoulder', 'frontLength', 'backLength', 'armhole', 'sleeveLength', 'sleeveRound'];
+      const missing = required.filter(id => !$(id).value || Number($(id).value) <= 0);
+      if (missing.length) {
+        showToast('Enter required measurements: ' + missing.join(', '), true);
+        return;
+      }
+      const v = id => Number($(id).value) * factor;
+      const scale = Number($('printScale').value || 1), mm = n => n * 25.4 * scale;
+      const seam = $('allowance').value;
+      const bust = v('bust'), waist = v('waist'), shoulder = v('shoulder'), front = v('frontLength'), back = v('backLength'), arm = v('armhole'), sl = v('sleeveLength'), sr = v('sleeveRound');
+      const easeIn = $('ease').value.includes('Comfort') ? 1.5 : $('ease').value.includes('Relaxed') ? 2.5 : 0.75;
+      const bw = mm((bust / 4) + (easeIn / 4)), ww = mm((waist / 4) + (easeIn / 4));
+      const fh = mm(front), bh = mm(back), sh = mm(sl), sw = mm((sr / 2) + (easeIn / 2));
+      const margin = 18, gap = 24;
+      const pieces = [
+        { name: 'FRONT BODICE STARTER BLOCK', w: bw, h: fh, fold: true, sub: 'Half-front reference • place centre front on fold only if closure/design allows' },
+        { name: 'BACK BODICE STARTER BLOCK', w: bw, h: bh, fold: true, sub: 'Half-back reference • verify back opening/closure before cutting' },
+        { name: 'SLEEVE STARTER BLOCK', w: sw, h: sh, fold: false, sub: 'Sleeve rectangle reference • sleeve cap and underarm shaping required' },
+        { name: 'WAIST WIDTH CHECK', w: ww, h: Math.max(mm(3), mm(1.5)), fold: false, sub: 'Reference width guide only; not a separate cut piece' }
+      ];
+      let x = margin, y = margin, rowH = 0, maxX = margin;
+      pieces.forEach(pc => {
+        if (x + pc.w > 160) { x = margin; y += rowH + gap; rowH = 0; }
+        pc.x = x; pc.y = y; x += pc.w + gap;
+        rowH = Math.max(rowH, pc.h);
+        maxX = Math.max(maxX, pc.x + pc.w);
+      });
+      const sheetW = Math.max(210, maxX + margin), sheetH = Math.max(297, y + Math.max(...pieces.map(p => p.h)) + margin);
+      const svgEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let drawing = `<g font-family="Arial,sans-serif" fill="#111" stroke="#111">`;
+      pieces.forEach(pc => {
+        const w = pc.w, h = pc.h;
+        drawing += `<g transform="translate(${pc.x},${pc.y})"><rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke-width="0.65" stroke-dasharray="3 1.5"/><path d="M0 0 L${w} 0 M0 ${h} L${w} ${h}" stroke-width="0.35"/><path d="M${w / 2} 4 L${w / 2} ${h - 4}" stroke-width="0.25" stroke-dasharray="2 2"/><text x="4" y="9" font-size="3.2" stroke="none">${svgEsc(pc.name)}</text><text x="4" y="14" font-size="2.5" stroke="none">${svgEsc(pc.sub)}</text><text x="4" y="${Math.max(20, h - 5)}" font-size="2.8" stroke="none">W ${(w / 25.4 / scale).toFixed(2)} in × H ${(h / 25.4 / scale).toFixed(2)} in</text>${pc.fold ? `<text x="${w / 2}" y="${h / 2}" font-size="3" text-anchor="middle" stroke="none" transform="rotate(-90 ${w / 2} ${h / 2})">CENTRE / FOLD GUIDE</text>` : ''}</g>`;
+      });
+      drawing += '</g>';
+      const cols = Math.ceil(sheetW / 190), rows = Math.ceil(sheetH / 277), pages = [];
+      const pageHeader = `<text x="10" y="8" font-family="Arial" font-size="3.5">BLOUSE STARTER-BLOCK WORKSHEET • ${svgEsc($('size').value)} • ${unit.toUpperCase()} INPUTS • NOT A VERIFIED PRODUCTION PATTERN</text>`;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const ox = c * 190, oy = r * 277;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297"><rect width="210" height="297" fill="white"/>${pageHeader}<g transform="translate(${10 - ox},${15 - oy})">${drawing}</g><g font-family="Arial" fill="#111" stroke="#111"><rect x="10" y="270" width="25.4" height="25.4" fill="none" stroke-width="0.4"/><text x="10" y="267" font-size="3">1 inch CHECK SQUARE</text><text x="42" y="278" font-size="3">Tile ${r * cols + c + 1} of ${rows * cols} • Print at 100% / Actual size</text><text x="42" y="284" font-size="2.7">Join pages using edge alignment; do not use “Fit to page”.</text><path d="M5 15h10 M10 10v10 M195 15h10 M200 10v10 M5 260h10 M10 255v10 M195 260h10 M200 255v10" fill="none" stroke-width="0.35"/></g></svg>`;
+        pages.push(`<section class="page"><div class="page-svg">${svg}</div><div class="page-meta">${r + 1}/${rows} row · ${c + 1}/${cols} column</div></section>`);
+      }
+      const measurementRows = [['Full bust', bust], ['Under bust', v('underbust') || 0], ['Blouse waist', waist], ['Shoulder width', shoulder], ['Front length', front], ['Back length', back], ['Armhole round', arm], ['Sleeve length', sl], ['Sleeve round', sr]];
+      const printable = `<!doctype html><html><head><meta charset="utf-8"><title>Blouse Stage 3 A4 Pattern Pack</title><style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#111}.page{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page-svg svg{display:block;width:210mm;height:297mm}.page-meta{position:absolute;bottom:2mm;right:5mm;font-size:7pt;color:#555}.intro{padding:14mm;page-break-after:always}.intro h1{font-size:22pt}.intro h2{font-size:13pt;margin-top:8mm}.intro p,.intro li{font-size:10pt;line-height:1.45}.intro table{border-collapse:collapse;width:100%;font-size:9pt}.intro td,.intro th{border:1px solid #777;padding:5px;text-align:left}.warn{border:1px solid #a66b00;background:#fff7e6;padding:8px;margin:8px 0}.screenbar{position:sticky;top:0;background:#060d1f;color:white;padding:10px;text-align:center;z-index:5}.screenbar button{padding:9px 14px;background:#ffd600;color:#060d1f;border:0;border-radius:8px;font-weight:bold;cursor:pointer}@media print{.screenbar{display:none}}</style></head><body><div class="screenbar">Stage 3 PDF pack ready — use Print → Save as PDF, paper A4, scale 100%, margins none, headers/footers off. <button onclick="window.print()">Print / Save PDF</button></div><section class="intro"><h1>Indian Blouse · Stage 3 Printable Tailoring Pack</h1><p><b>Design:</b> ${svgEsc($('blouse').value)} · ${svgEsc($('neck').value)} front · ${svgEsc($('back').value)} back · ${svgEsc($('sleeve').value)} · ${svgEsc($('fabric').value)}</p><div class="warn"><b>Critical accuracy notice:</b> These are measurement-scaled starter blocks and drafting guides, not a completed blouse pattern. Accurate shaping needs additional wearer measurements (neck, across-chest, across-back, shoulder length/slope, bust-point spacing and bust-point position), a chosen drafting system, fitting corrections and tailor verification. Do not cut final fabric from these blocks.</div><h2>Measurement chart (entered values converted to inches)</h2><table><tr><th>Measurement</th><th>Value</th></tr>${measurementRows.map(([n, val]) => `<tr><td>${n}</td><td>${val.toFixed(2)} in</td></tr>`).join('')}</table><h2>हिंदी निर्देश / Hindi Instructions</h2><p><b>माप चार्ट:</b> ऊपर दिए गए सभी नाप पहनने वाले व्यक्ति के वास्तविक नाप हैं। पैटर्न बनाने से पहले हर नाप दोबारा जाँचें।</p><p><b>कटिंग निर्देश:</b> कपड़े का सीधा धागा, सही/गलत तरफ, प्रिंट की दिशा और फोल्ड जाँचें। सेंटर लाइन, डार्ट और नॉच टेलर द्वारा सही स्थान पर चिह्नित करें। चुना गया सिलाई मार्जिन: ${svgEsc(seam)}।</p><p><b>सिलाई क्रम:</b> पहले पेपर पैटर्न और टेस्ट फिटिंग करें। डार्ट या पैनल सिलें, कंधे और साइड जोड़ें, अस्तर लगाएँ, नेकलाइन व आर्महोल की फिनिशिंग करें, आस्तीन जोड़ें और हेम पूरा करें।</p><p><b>कपड़े की आवश्यकता:</b> कपड़े की चौड़ाई, डिज़ाइन, प्रिंट मिलान और आस्तीन के अनुसार खपत बदलती है। खरीदने से पहले टेलर से लेआउट बनवाएँ।</p><div class="warn"><b>महत्वपूर्ण:</b> ये केवल नाप के अनुसार बनाए गए शुरुआती ब्लॉक हैं, पूरी तरह तैयार और जाँचा हुआ ब्लाउज़ पैटर्न नहीं। अतिरिक्त नाप, सही शेपिंग और टेलर की जाँच आवश्यक है। अंतिम कपड़ा सीधे इन ब्लॉक्स से न काटें।</div><h2>Collar construction</h2><p>Selected collar: ${svgEsc($('collarStyle').value)}. If applicable, prepare separate upper collar, under-collar and collar-stand pieces (as required by the selected style), apply suitable fusible interfacing, transfer centre/notch marks, stitch and turn the collar, press accurately, then attach it evenly to the neckline. Confirm collar height, finished width, neckline compatibility and seam allowance with the tailor before cutting. If no collar is selected, omit collar components. <br><b>हिंदी:</b> चुने गए कॉलर के अनुसार अपर कॉलर, अंडर कॉलर और आवश्यक होने पर कॉलर स्टैंड के अलग पीस बनाएँ। उचित फ्यूज़िबल इंटरफेसिंग लगाएँ, सेंटर और नॉच के निशान मिलाएँ, कॉलर सिलकर पलटें, प्रेस करें और नेकलाइन पर समान रूप से जोड़ें। कटिंग से पहले कॉलर की ऊँचाई, तैयार चौड़ाई, नेकलाइन से मेल और सिलाई मार्जिन टेलर से जाँचें। कॉलर नहीं चुना है तो कॉलर के पीस न बनाएँ।</p><h2>Cutting checklist</h2><ul><li>Confirm fabric grain, right/wrong side, nap and print direction.</li><li>Confirm whether front/back are cut on fold or need a closure opening.</li><li>Mark centre lines, balance marks and notches before cutting.</li><li>Transfer darts/panel shaping only after tailor completes the draft.</li><li>Seam allowance selected in configurator: ${svgEsc(seam)}. The starter-block outlines do not automatically include a production seam allowance.</li><li>Cut a test toile in inexpensive fabric and check bust, waist, shoulder, armhole and movement.</li></ul><h2>Stitching sequence (general guide)</h2><ol><li>Complete and test-fit the paper/toile pattern.</li><li>Transfer darts or panel markings and stitch shaping.</li><li>Join shoulder seams and side seams; press as directed.</li><li>Prepare and attach lining, if selected: ${svgEsc($('lining').value)}.</li><li>Finish neckline with ${svgEsc($('piping').value)} and armhole with ${svgEsc($('armholeFinish').value)}.</li><li>Set sleeves, finish sleeve edges and bottom hem.</li><li>Install closure: ${svgEsc($('closure').value)}; add padding/support as selected: ${svgEsc($('padding').value)}.</li><li>Final press and fitting check.</li></ol><h2>Fabric planning</h2><p>Fabric: ${svgEsc($('fabric').value)} · Width: ${$('fabricWidth').value === 'custom' ? 'Confirm actual width' : $('fabricWidth').value + ' inches'} · Lining: ${svgEsc($('lining').value)}. Fabric consumption cannot be responsibly finalized from the current measurements alone: layout depends on fabric width, print direction, sleeve/panel design, matching, shrinkage and tailor’s cutting layout. Ask the tailor to make a marker/layout estimate before purchase.</p><p><b>Ease setting:</b> ${svgEsc($('ease').value)} · <b>Surface work:</b> ${svgEsc($('work').value)} · <b>Custom notes:</b> ${svgEsc($('extra').value || 'None')}</p><p><b>Print instructions:</b> A4, 100% / Actual size, no fit-to-page. Verify the 1 inch calibration square with a ruler. Join tiles in page order using registration marks.</p></section>${pages.join('')}</body></html>`;
+      const win = window.open('', '_blank');
+      if (!win) {
+        showToast('Pop-up blocked! Allow pop-ups for this page and try again.', true);
+        return;
+      }
+      win.document.open();
+      win.document.write(printable);
+      win.document.close();
+    }
+
+    // Bilingual interface and bilingual generated guidance
+    const translations = {
+      'Blouse Design & Cutting Pattern Prompt Generator': 'ब्लाउज़ डिज़ाइन और कटिंग पैटर्न प्रॉम्प्ट जनरेटर',
+      'Create a three-stage blouse workflow: approve the design, prepare a measurement-based drafting reference, and print a tiled A4 tailoring worksheet. Choose styles, add tailoring instructions, and load sample size measurements.': 'तीन चरणों में ब्लाउज़ तैयार करें: डिज़ाइन चुनें, नाप के आधार पर ड्राफ्टिंग संदर्भ बनाएँ और A4 टाइल वाला टेलरिंग वर्कशीट प्रिंट करें। स्टाइल चुनें, सिलाई संबंधी निर्देश जोड़ें और नमूना नाप लोड करें।',
+      'Select a sample size below to fill its example measurements, then adjust as needed.': 'नीचे दिए गए नमूना साइज़ में से एक चुनें। उसके उदाहरण वाले नाप अपने-आप भर जाएँगे। इसके बाद आवश्यकता के अनुसार सभी नाप बदलें।',
+      'Blouse design configuration': 'ब्लाउज़ डिज़ाइन सेटिंग',
+      '1 · Design style': '1 · डिज़ाइन स्टाइल',
+      '2 · Size and body measurements': '2 · साइज़ और शरीर का नाप',
+      '3 · Sample size chart': '3 · नमूना साइज़ चार्ट',
+      '4 · Cutting diagram options': '4 · कटिंग डायग्राम विकल्प',
+      '5 · Extra tailoring instructions': '5 · अतिरिक्त सिलाई निर्देश',
+      '6 · Printable pattern pack': '6 · प्रिंट करने योग्य पैटर्न पैक',
+      'Blouse type': 'ब्लाउज़ का प्रकार',
+      'Front neckline': 'आगे की नेकलाइन',
+      'Back design': 'पीछे का डिज़ाइन',
+      'Sleeve style': 'आस्तीन का स्टाइल',
+      'Fabric': 'कपड़ा',
+      'Surface work': 'कढ़ाई / सजावट',
+      'Fit preference': 'फिटिंग',
+      'Occasion': 'अवसर',
+      'Measurement unit': 'नाप की इकाई',
+      'Selected size': 'चुना हुआ साइज़',
+      'Full bust': 'छाती का पूरा नाप',
+      'Under bust': 'छाती के नीचे का नाप',
+      'Blouse waist': 'ब्लाउज़ कमर का नाप',
+      'Shoulder width': 'कंधे की चौड़ाई',
+      'Front length': 'आगे की लंबाई',
+      'Back length': 'पीछे की लंबाई',
+      'Armhole round': 'आर्महोल का घेरा',
+      'Sleeve length': 'आस्तीन की लंबाई',
+      'Sleeve round': 'आस्तीन का घेरा',
+      'Use sample': 'नमूना उपयोग करें',
+      'Generate Stage 1': 'चरण 1 बनाएँ',
+      'Generate Stage 2': 'चरण 2 बनाएँ',
+      'Create printable PDF': 'प्रिंट करने योग्य PDF बनाएँ',
+      'Prompt output': 'प्रॉम्प्ट आउटपुट',
+      'Copy prompt': 'प्रॉम्प्ट कॉपी करें',
+      'Download .txt': '.txt डाउनलोड करें',
+      'Front / back closure': 'आगे / पीछे बंद करने का तरीका',
+      'Padding / support': 'पैडिंग / सपोर्ट',
+      'Lining': 'अस्तर',
+      'Bottom hem finish': 'नीचे का हेम',
+      'Neckline / edge finish': 'नेकलाइन / किनारे की फिनिशिंग',
+      'Armhole finish': 'आर्महोल की फिनिशिंग',
+      'Dart / shaping method': 'डार्ट / शेपिंग का तरीका',
+      'Wearing ease': 'पहनने की अतिरिक्त ढील',
+      'Seam allowance': 'सिलाई मार्जिन',
+      'Diagram layout': 'डायग्राम लेआउट',
+      'Pattern scale': 'पैटर्न का स्केल',
+      'Presentation style': 'प्रस्तुति शैली',
+      'Daily wear': 'दैनिक उपयोग',
+      'Traditional saree blouse': 'पारंपरिक साड़ी ब्लाउज़',
+      'Round neck': 'गोल गला',
+      'U-shaped back': 'U आकार की बैक',
+      'Short sleeves': 'छोटी आस्तीन',
+      'Raw silk': 'रॉ सिल्क',
+      'Plain / minimal': 'सादा / न्यूनतम',
+      'Comfortable regular fit': 'आरामदायक सामान्य फिट',
+      'Princess-cut blouse': 'प्रिंसेस कट ब्लाउज़',
+      'Crop-top blouse': 'क्रॉप टॉप ब्लाउज़',
+      'Corset-style blouse': 'कॉर्सेट स्टाइल ब्लाउज़',
+      'Peplum blouse': 'पेप्लम ब्लाउज़',
+      'Jacket-style blouse': 'जैकेट स्टाइल ब्लाउज़',
+      'Angrakha blouse': 'अंगरखा ब्लाउज़',
+      'High-neck blouse': 'हाई नेक ब्लाउज़',
+      'Contemporary designer blouse': 'आधुनिक डिज़ाइनर ब्लाउज़',
+      'V-neck': 'V आकार का गला',
+      'Deep V-neck': 'गहरा V आकार का गला',
+      'Square neck': 'चौकोर गला',
+      'Boat neck': 'बोट नेक',
+      'Sweetheart neck': 'हार्ट शेप गला',
+      'Scoop neck': 'गोल गहरा गला',
+      'High neck': 'बंद / हाई नेक',
+      'Collar neck': 'कॉलर वाला गला',
+      'Keyhole neck': 'कीहोल गला',
+      'Collar style': 'कॉलर का प्रकार',
+      'Not applicable / no collar': 'लागू नहीं / कॉलर नहीं',
+      'Shirt collar': 'शर्ट कॉलर',
+      'Chinese / Mandarin collar': 'चाइनीज़ / मैंडरिन कॉलर',
+      'Peter Pan collar': 'पीटर पैन कॉलर',
+      'Stand collar': 'स्टैंड कॉलर',
+      'Band collar': 'बैंड कॉलर',
+      'High collar': 'हाई कॉलर',
+      'Notched collar': 'नॉच्ड कॉलर',
+      'Detachable collar': 'अलग से लगाने वाला कॉलर',
+      'Custom / coordinated with design': 'कस्टम / डिज़ाइन के अनुसार',
+      'Deep U-back': 'गहरी U आकार की बैक',
+      'V-shaped back': 'V आकार की बैक',
+      'Deep round back': 'गोल गहरी बैक',
+      'Square back': 'चौकोर बैक',
+      'Keyhole back': 'कीहोल बैक',
+      'Dori / tie-up back': 'डोरी / बाँधने वाली बैक',
+      'Potli-button back': 'पोटली बटन वाली बैक',
+      'Criss-cross strap back': 'क्रिस-क्रॉस पट्टी वाली बैक',
+      'Covered back': 'पूरी ढकी हुई बैक',
+      'Backless style': 'बैकलेस स्टाइल',
+      'Sleeveless': 'बिना आस्तीन',
+      'Cap sleeves': 'कैप आस्तीन',
+      'Puff sleeves': 'पफ आस्तीन',
+      'Elbow-length sleeves': 'कोहनी तक आस्तीन',
+      'Three-quarter sleeves': 'तीन-चौथाई आस्तीन',
+      'Full sleeves': 'पूरी आस्तीन',
+      'Bell sleeves': 'बेल शेप आस्तीन',
+      'Ruffle sleeves': 'रफल आस्तीन',
+      'Butterfly sleeves': 'बटरफ्लाई आस्तीन',
+      'Silk': 'रेशम',
+      'Cotton': 'सूती कपड़ा',
+      'Velvet': 'मखमल',
+      'Brocade': 'ब्रोकेड',
+      'Satin': 'सैटिन',
+      'Georgette': 'जॉर्जेट',
+      'Net': 'नेट',
+      'Organza': 'ऑर्गेंज़ा',
+      'Chiffon': 'शिफॉन',
+      'Stretch fabric': 'स्ट्रेचेबल कपड़ा',
+      'Other / specify below': 'अन्य / नीचे लिखें',
+      'Zari work': 'ज़री का काम',
+      'Mirror work': 'शीशे का काम',
+      'Thread embroidery': 'धागे की कढ़ाई',
+      'Sequin work': 'सीक्विन का काम',
+      'Bead work': 'मोती का काम',
+      'Stone work': 'स्टोन वर्क',
+      'Cutwork': 'कटवर्क',
+      'Printed design': 'प्रिंटेड डिज़ाइन',
+      'Combination embroidery': 'मिक्स कढ़ाई',
+      'Close fitted': 'शरीर से सटा हुआ फिट',
+      'Relaxed fit': 'ढीली आरामदायक फिटिंग',
+      'Structured fit': 'स्ट्रक्चर्ड फिटिंग',
+      'Office / casual': 'ऑफिस / कैज़ुअल',
+      'Festive': 'त्योहार के लिए',
+      'Wedding': 'शादी के लिए',
+      'Party wear': 'पार्टी वियर',
+      'Traditional ceremony': 'पारंपरिक समारोह',
+      'Inches': 'इंच',
+      'Centimetres': 'सेंटीमीटर',
+      'Custom measurements': 'कस्टम नाप',
+      '1 cm / ⅜ inch': '1 सेमी / ⅜ इंच',
+      '1.5 cm / ⅝ inch': '1.5 सेमी / ⅝ इंच',
+      '2 cm / ¾ inch': '2 सेमी / ¾ इंच',
+      'Custom / clearly label allowance': 'कस्टम / मार्जिन स्पष्ट लिखें',
+      'One technical sheet: front, back, sleeves and pattern pieces': 'एक टेक्निकल शीट: आगे, पीछे, आस्तीन और पैटर्न पीस',
+      'Separate sheets: construction views and cutting pattern': 'अलग शीट: निर्माण दृश्य और कटिंग पैटर्न',
+      'Pattern drafting sheet only': 'केवल पैटर्न ड्राफ्टिंग शीट',
+      'Fashion design sheet only': 'केवल फैशन डिज़ाइन शीट',
+      'Full-size 1:1 printable pattern, tiled across pages': 'पूरा आकार 1:1 प्रिंट पैटर्न, कई पेज में',
+      '1:2 half scale reference': '1:2 आधे आकार का संदर्भ',
+      '1:4 miniature reference': '1:4 छोटा संदर्भ',
+      'Not to scale; dimensioned drafting diagram': 'स्केल के अनुसार नहीं; माप सहित ड्राफ्टिंग डायग्राम',
+      'Clean black-and-white technical drafting sheet': 'साफ़ ब्लैक-एंड-व्हाइट टेक्निकल ड्राफ्टिंग शीट',
+      'Tailoring instruction manual style': 'टेलरिंग निर्देश पुस्तिका स्टाइल',
+      'Professional fashion technical flat': 'प्रोफेशनल फैशन टेक्निकल फ्लैट',
+      'Colour fashion illustration plus technical pattern': 'रंगीन फैशन चित्र और टेक्निकल पैटर्न',
+      'No closure specified': 'बंद करने का तरीका निर्दिष्ट नहीं',
+      'Front hook-and-eye closure': 'आगे हुक और आई क्लोज़र',
+      'Back hook-and-eye closure': 'पीछे हुक और आई क्लोज़र',
+      'Back potli buttons and loops': 'पीछे पोटली बटन और लूप',
+      'Concealed side zipper': 'छिपी हुई साइड ज़िप',
+      'Back zipper': 'पीछे ज़िप',
+      'Front button placket': 'आगे बटन पट्टी',
+      'Dori tie-up closure': 'डोरी से बाँधने वाला क्लोज़र',
+      'No padding': 'बिना पैडिंग',
+      'Light removable cups': 'हल्के निकालने योग्य कप',
+      'Built-in cups': 'इन-बिल्ट कप',
+      'Light bust padding': 'हल्की बस्ट पैडिंग',
+      'Tailor to wearer preference': 'पहनने वाले की पसंद के अनुसार',
+      'Same-fabric lining': 'उसी कपड़े का अस्तर',
+      'Soft cotton lining': 'मुलायम सूती अस्तर',
+      'Contrast lining': 'कॉन्ट्रास्ट अस्तर',
+      'No lining': 'बिना अस्तर',
+      'Suitable lining as recommended': 'उचित अस्तर की सलाह अनुसार',
+      'Standard turned hem': 'सामान्य मोड़कर हेम',
+      'Facing finish': 'फेसिंग फिनिश',
+      'Decorative border': 'सजावटी बॉर्डर',
+      'Scalloped edge': 'स्कैलप किनारा',
+      'No piping': 'बिना पाइपिंग',
+      'Self-fabric piping': 'उसी कपड़े की पाइपिंग',
+      'Contrast piping': 'कॉन्ट्रास्ट पाइपिंग',
+      'Zari piping': 'ज़री पाइपिंग',
+      'Bias binding': 'बायस बाइंडिंग',
+      'Embroidered border': 'कढ़ाई वाला बॉर्डर',
+      'Set-in sleeve with finished seam': 'सेट-इन आस्तीन और फिनिश सीम',
+      'Sleeveless finished armhole facing': 'बिना आस्तीन के आर्महोल पर फेसिंग',
+      'Bias-bound armhole': 'बायस बाइंडिंग वाला आर्महोल',
+      'Decorative piping': 'सजावटी पाइपिंग',
+      'Standard bust darts': 'सामान्य बस्ट डार्ट',
+      'Princess panel seams': 'प्रिंसेस पैनल सीम',
+      'Shoulder darts': 'कंधे के डार्ट',
+      'Waist darts': 'कमर के डार्ट',
+      'Combination shaping': 'मिश्रित शेपिंग',
+      'As appropriate for selected design': 'चुने गए डिज़ाइन के अनुसार',
+      'Close fit with tailor-verified ease': 'टेलर द्वारा जाँची गई ढील के साथ फिट',
+      'Comfort fit': 'आरामदायक फिट',
+      'Specify ease during fitting': 'फिटिंग के समय ढील तय करें',
+      '44 inches / 112 cm': '44 इंच / 112 सेमी',
+      '58 inches / 147 cm': '58 इंच / 147 सेमी',
+      'Other / tailor to calculate': 'अन्य / टेलर गणना करे',
+      'Actual-size starter blocks (1:1)': 'वास्तविक आकार के शुरुआती ब्लॉक (1:1)',
+      'Half scale (1:2)': 'आधा स्केल (1:2)',
+      'Illustrative sample body-measurement chart only. Sizing differs by region, brand, body shape and preferred ease. These are not universal blouse sizes or cutting measurements. Click “Use sample” to load a starting point into the measurement fields, then measure the wearer and correct every value.': 'यह केवल शरीर के नाप का उदाहरण चार्ट है। साइज़ क्षेत्र, ब्रांड, शरीर की बनावट और पसंदीदा ढील के अनुसार बदलता है। ये सभी के लिए मानक ब्लाउज़ साइज़ या कटिंग के नाप नहीं हैं। “नमूना उपयोग करें” पर क्लिक करके शुरुआती नाप भरें। इसके बाद पहनने वाले का वास्तविक नाप लें और हर मान को सही करें।',
+      'Stage 3 creates a print-ready A4 PDF pack with measurement-scaled starter blocks, cutting/stitching notes, a measurement chart and a fabric estimate worksheet. The starter blocks are not a finished production pattern; a tailor must shape and verify them.': 'चरण 3 में प्रिंट के लिए तैयार A4 PDF पैक बनेगा। इसमें नाप के अनुसार शुरुआती पैटर्न ब्लॉक, कटिंग और सिलाई के निर्देश, नाप चार्ट तथा कपड़े की अनुमानित आवश्यकता की वर्कशीट होगी। ये शुरुआती ब्लॉक तैयार उत्पादन पैटर्न नहीं हैं; टेलर को इनकी सही शेपिंग और जाँच करनी होगी।',
+      'Fabric width': 'कपड़े की चौड़ाई',
+      'PDF pattern scale': 'PDF पैटर्न का स्केल',
+      'THREE-STAGE TAILORING WORKFLOW': 'तीन चरणों वाली सिलाई प्रक्रिया',
+      'Stage 1 · Blouse design sheet': 'चरण 1 · ब्लाउज़ डिज़ाइन शीट',
+      'Creates a coordinated visual design with front, back and sleeve views. Use this to approve the appearance and construction details.': 'सामने, पीछे और आस्तीन के दृश्यों सहित एक समान डिज़ाइन तैयार करता है। डिज़ाइन और निर्माण की जानकारी को स्वीकृति देने के लिए इसका उपयोग करें।',
+      'Stage 2 · Technical cutting pattern': 'चरण 2 · तकनीकी कटिंग पैटर्न',
+      'Creates a measurement-led drafting reference with pattern pieces, dimensions and tailoring marks. Use verified wearer measurements.': 'नाप के आधार पर पैटर्न पीस, माप और टेलरिंग निशानों वाला ड्राफ्टिंग संदर्भ तैयार करता है। पहनने वाले के सही नाप ही उपयोग करें।',
+      'Stage 3 · Printable A4 PDF pack': 'चरण 3 · प्रिंट करने योग्य A4 PDF पैक',
+      'Creates tiled A4 pages with measurement-scaled starter blocks, cutting and stitching notes, measurements and a fabric-planning estimate.': 'नाप के अनुसार शुरुआती ब्लॉक, कटिंग-सिलाई निर्देश, नाप और कपड़े की योजना सहित कई A4 पेज तैयार करता है।',
+      'Generate Stage 1 prompt': 'चरण 1 का प्रॉम्प्ट बनाएँ',
+      'Generate Stage 2 prompt': 'चरण 2 का प्रॉम्प्ट बनाएँ',
+      'Create Stage 3 A4 PDF': 'चरण 3 का A4 PDF बनाएँ',
+      'Reset all': 'सभी जानकारी रीसेट करें',
+      'Additional custom instructions': 'अन्य विशेष निर्देश',
+      '7 · Fabric calculator': '7 · कपड़े की गणना',
+      '8 · Reference image & AI tailoring tools': '8 · रेफरेंस इमेज और AI टेलरिंग टूल्स',
+      'Fabric estimate will appear here. This is a planning range, not a cutting marker.': 'कपड़े का अनुमान यहाँ दिखाई देगा। यह केवल योजना के लिए है, कटिंग मार्कर नहीं।',
+      'Katori blouse': 'कटोरी ब्लाउज़',
+      'Padded blouse': 'पैडेड ब्लाउज़',
+      'Non-padded blouse': 'बिना पैडिंग वाला ब्लाउज़',
+      'Princess panel blouse': 'प्रिंसेस पैनल ब्लाउज़',
+      'Bishop sleeves': 'बिशप आस्तीन',
+      'Raglan sleeves': 'रैगलन आस्तीन',
+      'Maggam work': 'मग्गम वर्क',
+      'Traditional hand embroidery': 'पारंपरिक हाथ की कढ़ाई',
+      'Pot neck back': 'पॉट नेक बैक',
+      'Round keyhole back': 'गोल कीहोल बैक',
+      'Sleeve length category': 'आस्तीन की लंबाई',
+      'Waist / bottom shape': 'कमर / निचले किनारे का आकार',
+      'Neck round': 'गले का घेरा',
+      'Across chest': 'छाती की चौड़ाई',
+      'Across back': 'पीठ की चौड़ाई',
+      'Shoulder length': 'कंधे की लंबाई',
+      'Shoulder slope / drop': 'कंधे की ढलान',
+      'Front neck depth': 'आगे गले की गहराई',
+      'Back neck depth': 'पीछे गले की गहराई',
+      'Bust point distance': 'बस्ट पॉइंट के बीच की दूरी',
+      'Shoulder to bust point': 'कंधे से बस्ट पॉइंट तक',
+      'Front waist length': 'आगे कमर तक की लंबाई',
+      'Back waist length': 'पीछे कमर तक की लंबाई',
+      'Upper arm circumference': 'ऊपरी बाँह का घेरा',
+      'Elbow circumference': 'कोहनी का घेरा',
+      "Measurement guide: use a soft tape, keep it level and comfortably snug, measure over the intended undergarments, and record the wearer's natural posture. Ask a tailor to demonstrate shoulder slope, bust-point and across-body measurements. Do not estimate these values.": 'माप गाइड: मुलायम टेप का उपयोग करें, उसे सीधा और आराम से फिट रखें, पहनने वाले के सामान्य इनरवियर के ऊपर माप लें और स्वाभाविक मुद्रा में माप दर्ज करें। कंधे की ढलान, बस्ट पॉइंट और छाती/पीठ की चौड़ाई का माप टेलर से सीखें। इन मानों का अनुमान न लगाएँ।',
+      'Dart style': 'डार्ट का प्रकार',
+      'Bust shaping': 'बस्ट की शेपिंग',
+      'Fabric stretch': 'कपड़े में खिंचाव',
+      'Fabric weight / drape': 'कपड़े का वजन / गिरावट',
+      'Single bust dart': 'सिंगल बस्ट डार्ट',
+      'Double dart': 'डबल डार्ट',
+      'Katori / cup panels': 'कटोरी / कप पैनल',
+      'No visible dart; tailor to shape': 'बिना दिखने वाले डार्ट; टेलर शेपिंग करे',
+      'Side dart': 'साइड डार्ट',
+      'Shoulder dart': 'कंधे का डार्ट',
+      'Katori panels': 'कटोरी पैनल',
+      'Princess panels': 'प्रिंसेस पैनल',
+      'Non-stretch': 'बिना खिंचाव',
+      'Slight stretch': 'हल्का खिंचाव',
+      'Stretch': 'खिंचाव वाला',
+      'Lightweight / fluid': 'हल्का / मुलायम गिरावट वाला',
+      'Medium weight': 'मध्यम वजन',
+      'Heavy / structured': 'भारी / मजबूत बनावट',
+      'Fabric width for estimate': 'अनुमान के लिए कपड़े की चौड़ाई',
+      'Lining required?': 'अस्तर चाहिए?',
+      'Estimate fabric requirement': 'कपड़े की आवश्यकता का अनुमान',
+      'Upload blouse reference image': 'ब्लाउज़ की रेफरेंस इमेज अपलोड करें',
+      'The image stays in this browser. Use the generated prompt with an image-capable AI tool; this standalone page does not send images to an AI service.': 'इमेज इसी ब्राउज़र में रहती है। तैयार प्रॉम्प्ट को इमेज समझने वाले AI टूल में उपयोग करें; यह स्टैंडअलोन पेज इमेज किसी AI सेवा को नहीं भेजता।',
+      'Question for AI tailoring assistant': 'AI टेलरिंग असिस्टेंट के लिए प्रश्न',
+      'Create image-analysis prompt': 'इमेज विश्लेषण प्रॉम्प्ट बनाएँ',
+      'Generate 3 design variations': 'डिज़ाइन के 3 विकल्प बनाएँ',
+      'Ask tailoring assistant': 'टेलरिंग असिस्टेंट से पूछें',
+      'Yes': 'हाँ',
+      'No': 'नहीं',
+      'Cap length': 'कैप लंबाई',
+      'Elbow': 'कोहनी तक',
+      'Straight hem': 'सीधा हेम',
+      'Curved hem': 'घुमावदार हेम',
+      'Pointed hem': 'नुकीला हेम',
+      'V-shaped hem': 'V आकार का हेम',
+      'Peplum flare': 'पेप्लम फ्लेयर'
+    };
+
+    const noticeEnglish = 'Stage 1 is a visual design concept. Stage 2 is an AI drafting reference. Stage 3 is a printable measurement-scaled starter-block worksheet—not a complete, verified blouse pattern. The available body measurements do not include every measurement needed for accurate neckline, shoulder slope, bust-point, dart and armhole shaping. A qualified tailor must complete the draft, add/verify seam allowances, make a toile and test-fit before cutting final fabric.';
+    const noticeHindi = 'चरण 1 केवल डिज़ाइन का दृश्य प्रारूप है। चरण 2 AI द्वारा तैयार ड्राफ्टिंग संदर्भ है। चरण 3 नाप के अनुसार शुरुआती पैटर्न ब्लॉक वाली प्रिंट करने योग्य वर्कशीट है—यह पूरी तरह तैयार और जाँचा हुआ ब्लाउज़ पैटर्न नहीं है। उपलब्ध शरीर के नाप में सही नेकलाइन, कंधे की ढलान, बस्ट पॉइंट, डार्ट और आर्महोल की शेपिंग के लिए आवश्यक सभी नाप शामिल नहीं हैं। अंतिम कपड़ा काटने से पहले योग्य टेलर को ड्राफ्ट पूरा करना, सिलाई मार्जिन जोड़ना और जाँचना, टेस्ट नमूना बनाना तथा फिटिंग करना आवश्यक है।';
+
+    let currentLanguage = 'en';
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+      document.querySelectorAll('label,main h1,main h2,main h3,.section-title,main p,.stage p,.stage h3,.stage button,.actions button,.small-note,.hint').forEach(el => {
+        if (el.id === 'fabricEstimate') return;
+        if (!el.dataset.enText) el.dataset.enText = el.textContent.trim();
+        const en = el.dataset.enText;
+        if (lang === 'en') el.textContent = en;
+        else if (translations[en]) el.textContent = lang === 'bi' ? en + ' / ' + translations[en] : translations[en];
+        else if (lang === 'hi') el.textContent = en;
+      });
+      document.querySelectorAll('select:not(#languageSelect) option').forEach(o => {
+        if (!o.dataset.enText) o.dataset.enText = o.textContent;
+        const en = o.dataset.enText;
+        if (lang === 'en') o.textContent = en;
+        else if (translations[en]) o.textContent = lang === 'bi' ? en + ' / ' + translations[en] : translations[en];
+      });
+      const el = document.querySelector('.notice');
+      if (el) {
+        const en = '<strong>Important:</strong> ' + noticeEnglish;
+        const hi = '<strong>महत्वपूर्ण:</strong> ' + noticeHindi;
+        el.innerHTML = lang === 'en' ? en : lang === 'hi' ? hi : en + '<br><br>' + hi;
+      }
+      renderSizeTable();
+      document.querySelectorAll('input[placeholder]').forEach(i => {
+        if (!i.dataset.enPlaceholder) i.dataset.enPlaceholder = i.placeholder;
+        i.placeholder = lang === 'en' ? i.dataset.enPlaceholder : (lang === 'bi' ? i.dataset.enPlaceholder + ' / उदाहरण' : 'उदाहरण');
+      });
+    }
+
+    const originalStage1 = generateStage1, originalStage2 = generateStage2;
+    generateStage1 = function () {
+      originalStage1();
+      $('result').value += '\n\nHINDI VERSION / हिंदी अनुवाद\n\nचरण 1 — भारतीय साड़ी ब्लाउज़ डिज़ाइन कॉन्सेप्ट शीट\nदिए गए विकल्पों और नाप के अनुसार ब्लाउज़ का साफ़, पेशेवर टेक्निकल डिज़ाइन तैयार करें। सामने का दृश्य, पीछे का दृश्य, आस्तीन का अलग दृश्य और ज़रूरी डिटेल कॉलआउट दिखाएँ। सभी दृश्यों में डिज़ाइन एक जैसा रखें। सफेद बैकग्राउंड, स्पष्ट लाइनवर्क और पढ़ने योग्य लेबल रखें। मॉडल, मैनिकिन, फोटो जैसा दृश्य, टेढ़ा परिप्रेक्ष्य या कटा हुआ डिज़ाइन न दिखाएँ। यह केवल डिज़ाइन कॉन्सेप्ट है, वास्तविक कटिंग पैटर्न नहीं। नाप या पैटर्न की सटीकता का अनुमान न लगाएँ।\n\nऊपर दिए गए BLOUSE DESIGN DETAILS और TAILORING PREFERENCES को ज्यों का त्यों लागू करें। यदि कॉलर चुना गया है, तो उसके आकार, ऊँचाई, चौड़ाई, सामने के ओपनिंग और ब्लाउज़ की नेकलाइन से जुड़ने का तरीका सभी दृश्यों में समान रखें।';
+    };
+    generateStage2 = function () {
+      originalStage2();
+      $('result').value += '\n\nHINDI VERSION / हिंदी अनुवाद\n\nचरण 2 — नाप के आधार पर ब्लाउज़ ड्राफ्टिंग / कटिंग पैटर्न संदर्भ\nचरण 1 में स्वीकृत डिज़ाइन के अनुसार सामने, पीछे, आस्तीन और आवश्यक फेसिंग/अस्तर के अलग-अलग पैटर्न पीस दिखाएँ। कपड़े की दिशा, सेंटर फ्रंट, सेंटर बैक, फोल्ड लाइन, डार्ट, नॉच, मिलान के निशान, कटिंग लाइन और सिलाई लाइन स्पष्ट दिखाएँ। दिए गए वास्तविक नाप ही उपयोग करें। जो नाप उपलब्ध नहीं हैं, उन्हें स्वयं न गढ़ें; दर्ज करें कि टेलर को उन्हें लेना होगा। सिलाई मार्जिन, पहनने की ढील और शेपिंग का तरीका स्पष्ट लिखें। यदि वास्तविक आकार की गारंटी संभव न हो तो “स्केल के अनुसार नहीं — केवल ड्राफ्टिंग संदर्भ” लिखें। चुने गए कॉलर के अनुसार अपर कॉलर, अंडर कॉलर, कॉलर स्टैंड (जहाँ आवश्यक हो), इंटरफेसिंग और जोड़ने की सीम के अलग-अलग पीस, कटिंग की संख्या, धागे की दिशा, नॉच और सिलाई क्रम स्पष्ट दिखाएँ।\n\nमहत्वपूर्ण: यह AI द्वारा बनाया गया संदर्भ है, प्रमाणित तैयार पैटर्न नहीं। अंतिम कपड़ा काटने से पहले अनुभवी टेलर नाप, शेपिंग और सिलाई मार्जिन जाँचे, टेस्ट कपड़े में नमूना बनाए और फिटिंग करे।';
+    };
+
+    function calculateFabric() {
+      const unit = $('unit').value, val = id => Number($(id).value || 0) * (unit === 'cm' ? 1 / 2.54 : 1);
+      const length = Math.max(val('frontLength'), val('backLength'), val('sleeveLength'));
+      if (!val('bust') || !length) {
+        $('fabricEstimate').textContent = currentLanguage === 'hi' ? 'कृपया बस्ट और ब्लाउज़ की लंबाई के नाप भरें।' : 'Enter bust and blouse-length measurements for a rough estimate.';
+        return;
+      }
+      const width = $('fabricWidthCalc').value;
+      if (width === 'custom') {
+        $('fabricEstimate').textContent = currentLanguage === 'hi' ? 'कपड़े की वास्तविक चौड़ाई टेलर से जाँचें।' : 'Confirm the actual fabric width with your tailor before estimating.';
+        return;
+      }
+      const base = width === '58' ? 0.85 : 1.0, sleeveFactor = $('sleeve').value.toLowerCase().includes('sleeveless') ? 0 : ($('sleeve').value.toLowerCase().includes('full') ? 0.35 : 0.2);
+      let metres = base + Math.max(0, length - 14) * 0.025 + sleeveFactor + ($('collarStyle').value.includes('no collar') ? 0 : 0.08);
+      if ($('fabricStretch').value === 'Non-stretch') metres += 0.08;
+      const mainLow = Math.max(0.75, metres - 0.15), mainHigh = metres + 0.25, lining = $('liningNeeded').value === 'yes' ? `${(mainLow * 0.85).toFixed(2)}–${(mainHigh * 0.95).toFixed(2)} m` : 'Not required';
+      $('fabricEstimate').textContent = `Indicative main fabric: ${mainLow.toFixed(2)}–${mainHigh.toFixed(2)} m. Lining: ${lining}. Add extra for matching prints, checks, borders, nap, shrinkage, large sleeves or design changes. This is a rough planning range only; ask a tailor to prepare a fabric layout/marker before purchase.`;
+    }
+
+    function previewReferenceImage(event) {
+      const f = event.target.files && event.target.files[0];
+      if (!f) return;
+      const img = $('referencePreview');
+      img.src = URL.createObjectURL(f);
+      img.classList.remove('hidden');
+    }
+
+    function generateImageAnalysisPrompt() {
+      $('result').value = `REFERENCE-IMAGE BLOUSE ANALYSIS PROMPT\nAnalyze the uploaded blouse reference image. Describe only visible details and distinguish observation from uncertainty. Identify front/back visibility, neckline, back shape, collar, sleeves and length, closure, darts/panels, hem, fabric appearance, embroidery/embellishment placement, piping and construction clues. Do not infer hidden details or body measurements. List additional views or measurements needed. Then convert the visible design into a tailor-friendly specification and a Stage 1 technical-flat prompt.\n\nMY SELECTED CONFIGURATION\n${common()}\n\nIf the image does not show a feature, write “not visible / confirm with user”; do not guess.`;
+    }
+
+    function generateVariationsPrompt() {
+      $('result').value = `CREATE THREE DISTINCT BLOUSE DESIGN VARIATIONS\nUsing the same wearer measurements and core requirements, propose three clearly differentiated but practical blouse designs: (1) traditional/elegant, (2) contemporary/designer, (3) minimal/easy-to-stitch. Preserve fit, fabric suitability and wearer comfort. For each variation, provide front/back/sleeve technical-flat description, neckline, collar, closure, shaping, embellishment placement, required pattern pieces, construction complexity and tailor notes. Do not alter measurements or claim a verified pattern.\n\n${common()}`;
+    }
+
+    function generateTailorAssistantPrompt() {
+      const q = $('aiQuestion').value.trim() || 'Review this blouse design and explain the tailoring steps, missing measurements and fitting checks.';
+      $('result').value = `AI TAILORING ASSISTANT REQUEST\nAct as an experienced blouse pattern-drafting and tailoring educator. Answer in simple English and Hindi. Explain assumptions, required measurements, pattern-piece implications, fabric behavior, construction order and fitting checks. If information is missing, ask for it rather than guessing. Do not claim a production pattern is verified.\n\nQuestion: ${q}\n\nCurrent design and measurement details:\n${common()}`;
+    }
+
+    renderSizeTable();
+    setLanguage('en');
+  </script>
+</body>
+</html>

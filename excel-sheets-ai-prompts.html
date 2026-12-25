@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel &amp; Google Sheets + AI Formulas | @ai.world.tools</title>
+  <meta name="description" content="24 everyday office automation prompts using ChatGPT & Claude to clean messy data, write complex Excel and Google Sheets formulas, and build dashboards. Free interactive guide by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.14);
+    }
+
+    /* Highlighted [placeholder] tokens inside prompt text */
+    .placeholder-token {
+      color: #ffd600;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.28);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      .placeholder-token {
+        color: #b45309 !important;
+        background: #fef3c7 !important;
+        border-color: #f59e0b !important;
+      }
+      h1, h2, h3 {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful SVG Robot Fallback -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">Excel &amp; Google Sheets + AI Formulas</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        FREE INTERACTIVE PROMPT GUIDE
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        Excel &amp; Google Sheets +
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          AI Formulas
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed">
+        Everyday office automation prompts using <strong class="text-white">ChatGPT &amp; Claude</strong> to clean messy data, write complex formulas, and build dashboards — 24 copy-paste prompts with one-click copy.
+      </p>
+    </section>
+
+    <!-- 4-Part Spreadsheet Prompt Formula Banner -->
+    <section class="mb-8 sm:mb-10">
+      <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              📊
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                The 4-Part Spreadsheet Prompt Formula
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">Include these 4 details so AI writes error-free formulas on the first try.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">[Tool: Excel / Sheets]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/35">[Exact Column Ranges]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">[Goal / Logic Condition]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">[Error Handling &amp; Output]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Counter Controls -->
+    <section class="mb-8 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search prompts (e.g., XLOOKUP, SUMIFS, QUERY, TRIM, REGEX, VBA, #N/A, NETWORKDAYS)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-[#091532]/90 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/25 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="shrink-0 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="promptCounter">Showing 24 of 24 prompts</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Prompt Cards Grid -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-cyan-400/30 bg-[#091532]/60 mt-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-xl font-bold text-white mb-2">No matching prompts found</h3>
+      <p class="text-slate-400 text-sm mb-5">Try a broader keyword or switch back to the <strong>All</strong> category.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="px-5 py-2.5 rounded-xl font-bold text-sm text-[#060d1f] bg-[#00e5ff] hover:brightness-110 transition cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Categories for filter pills
+    const CATEGORIES = [
+      'All',
+      'Data Cleaning',
+      'Lookup & Matching',
+      'Conditional & Stats',
+      'Dates & Text',
+      'Automation & Macros',
+      'Debugging & Audits'
+    ];
+
+    // Badge color styles per category
+    const CATEGORY_STYLES = {
+      'Data Cleaning': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35',
+      'Lookup & Matching': 'bg-purple-500/15 text-purple-300 border-purple-400/35',
+      'Conditional & Stats': 'bg-amber-500/15 text-[#ffd600] border-amber-400/35',
+      'Dates & Text': 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+      'Automation & Macros': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+      'Debugging & Audits': 'bg-pink-500/15 text-pink-300 border-pink-400/35'
+    };
+
+    // 24 curated Excel & Google Sheets + AI Formula Prompts (4 per category)
+    const PROMPTS = [
+      // --- Data Cleaning (4) ---
+      {
+        id: 1,
+        category: 'Data Cleaning',
+        title: 'One-Formula Whitespace & Garbage Cleaner',
+        tip: 'Fixes invisible line breaks, trailing spaces, and inconsistent casing from CSV imports.',
+        tags: ['#TRIM', '#CLEAN', '#DataCleaning'],
+        prompt: 'In [Excel / Google Sheets], write a single formula for cell [B2] that cleans raw names in [A2:A500] by removing extra spaces (TRIM), hidden non-printable characters (CLEAN), and converting text to Proper Case. Return blank if [A2] is empty and explain briefly how to apply it down the column.'
+      },
+      {
+        id: 2,
+        category: 'Data Cleaning',
+        title: 'Extract Emails & Phone Numbers with REGEX',
+        tip: 'Huge time-saver when contact info is buried inside messy CRM notes.',
+        tags: ['#REGEX', '#Extract', '#Sheets'],
+        prompt: 'Using [Google Sheets REGEXEXTRACT / Excel 365], write a formula that extracts only the email address from messy text inside cell [C2]. If no valid email exists, return "Missing Email" cleanly without errors. Also provide a second version to extract a 10-digit phone number.'
+      },
+      {
+        id: 3,
+        category: 'Data Cleaning',
+        title: 'Spot & Flag Duplicate Records Safely',
+        tip: 'Checks multi-column duplicates (like Name + Email) instead of single columns.',
+        tags: ['#Duplicates', '#UNIQUE', '#Audit'],
+        prompt: 'In [Excel / Google Sheets], give me a formula for helper column [D2] that flags rows as "Duplicate" or "Unique" based on the combination of Email in [B2:B1000] AND Order Date in [C2:C1000]. Also show a dynamic UNIQUE formula to output a clean deduplicated list.'
+      },
+      {
+        id: 4,
+        category: 'Data Cleaning',
+        title: 'Fix Numbers Stored as Text (Currency & Commas)',
+        tip: 'Resolves broken SUM totals caused by pasted symbols or weird spacing.',
+        tags: ['#VALUE', '#CleanNumbers', '#Substitute'],
+        prompt: 'My numeric column [E2:E300] in [Excel / Google Sheets] contains values like "$ 1,250.50" or "INR 4,900" stored as text, so SUM returns 0. Write a formula to strip currency symbols, spaces, and commas and convert them cleanly to real numbers. Wrap in IFERROR returning 0.'
+      },
+
+      // --- Lookup & Matching (4) ---
+      {
+        id: 5,
+        category: 'Lookup & Matching',
+        title: 'Bulletproof XLOOKUP (With Fallback)',
+        tip: 'Safer and faster than VLOOKUP because inserting columns won’t break it.',
+        tags: ['#XLOOKUP', '#Lookup', '#Excel365'],
+        prompt: 'In [Excel / Google Sheets], write an XLOOKUP formula that finds the ID in [A2] inside lookup column [Sheet2!A2:A1000] and returns the corresponding Price from [Sheet2!D2:D1000]. If not found, return "Not Found" instead of #N/A. Include an INDEX/MATCH fallback for older Excel.'
+      },
+      {
+        id: 6,
+        category: 'Lookup & Matching',
+        title: 'Multi-Criteria Lookup (2+ Conditions)',
+        tip: 'Matches rows where both Region AND Product SKU must match at once.',
+        tags: ['#MultiCriteria', '#INDEXMATCH', '#XLOOKUP'],
+        prompt: 'Write a [Excel 365 / Google Sheets] formula that looks up the Commission Rate in [Rates!D2:D200] where BOTH Region in [Rates!A2:A200] equals [A2] AND Product Tier in [Rates!B2:B200] equals [B2]. Handle missing matches cleanly with "Check Tier".'
+      },
+      {
+        id: 7,
+        category: 'Lookup & Matching',
+        title: 'Dynamic FILTER Table for Live Dashboards',
+        tip: 'Spills a live-updating subset of rows automatically whenever source data changes.',
+        tags: ['#FILTER', '#DynamicArray', '#Dashboard'],
+        prompt: 'In [Excel 365 / Google Sheets], write a FILTER formula that pulls all rows from [Sales!A2:F1000] where Status ([Sales!E2:E1000]) is "Closed Won" AND Revenue ([Sales!D2:D1000]) is greater than [10000]. Sort descending by Revenue and return "No Matching Deals" if empty.'
+      },
+      {
+        id: 8,
+        category: 'Lookup & Matching',
+        title: 'Google Sheets QUERY Master Report',
+        tip: 'One SQL-style formula can filter, group, sum, and sort an entire tab.',
+        tags: ['#QUERY', '#GoogleSheets', '#Reports'],
+        prompt: 'Write a Google Sheets QUERY formula using source data [Data!A1:F500] that selects Column A (Rep), sums Column D (Revenue), and counts Column B (Deals) where Column E = "Active". Group by Rep, sort by total Revenue descending, and rename column headers cleanly.'
+      },
+
+      // --- Conditional & Stats (4) ---
+      {
+        id: 9,
+        category: 'Conditional & Stats',
+        title: 'SUMIFS Revenue by Month & Category',
+        tip: 'The backbone of almost every executive sales and expense tracker.',
+        tags: ['#SUMIFS', '#KPIs', '#Finance'],
+        prompt: 'In [Excel / Google Sheets], write a SUMIFS formula that totals Revenue in [Data!D2:D1000] for Category "[SaaS]" in [Data!B2:B1000], occurring between Start Date [G1] and End Date [G2] inside [Data!A2:A1000]. Ensure blank cells do not cause errors.'
+      },
+      {
+        id: 10,
+        category: 'Conditional & Stats',
+        title: 'COUNTIFS Unique & Conditional Pipeline Count',
+        tip: 'Counts leads meeting multiple thresholds without creating a Pivot Table.',
+        tags: ['#COUNTIFS', '#Pipeline', '#Metrics'],
+        prompt: 'Write a COUNTIFS formula in [Excel / Google Sheets] to count how many deals in [CRM!A2:E1000] are in Stage "[Proposal]" ([CRM!C2:C1000]), assigned to Rep "[Name]" ([CRM!B2:B1000]), and have Deal Value >= [5000] ([CRM!D2:D1000]).'
+      },
+      {
+        id: 11,
+        category: 'Conditional & Stats',
+        title: 'Tiered Commission / Grading with IFS',
+        tip: 'Cleaner and easier to read than deeply nested IF statements.',
+        tags: ['#IFS', '#Logic', '#Grading'],
+        prompt: 'In [Excel / Google Sheets], replace a messy nested IF with a clean IFS formula for cell [C2] based on Sales in [B2]: >=100,000 returns "Platinum (12%)", >=50,000 returns "Gold (8%)", >=20,000 returns "Silver (5%)", and anything below returns "Standard (2%)".'
+      },
+      {
+        id: 12,
+        category: 'Conditional & Stats',
+        title: 'Month-over-Month Growth % (Safe Div)',
+        tip: 'Eliminates ugly #DIV/0! errors when comparing against zero or new rows.',
+        tags: ['#GrowthRate', '#IFERROR', '#KPI'],
+        prompt: 'Write a formula in [Excel / Google Sheets] to calculate percentage change between Last Month ([B2]) and This Month ([C2]). Format guidance as percentage with 1 decimal place. If [B2] is 0 or blank, return "N/A" instead of #DIV/0!.'
+      },
+
+      // --- Dates & Text (4) ---
+      {
+        id: 13,
+        category: 'Dates & Text',
+        title: 'Business Days & SLA Tracker (NETWORKDAYS)',
+        tip: 'Excludes weekends and company holidays automatically.',
+        tags: ['#NETWORKDAYS', '#SLA', '#Dates'],
+        prompt: 'In [Excel / Google Sheets], write a formula calculating the exact number of working days between Start Date [A2] and End Date [B2], excluding weekends and a holiday list located in [Holidays!A2:A20]. If [B2] is blank, calculate up to TODAY().'
+      },
+      {
+        id: 14,
+        category: 'Dates & Text',
+        title: 'Exact Age / Tenure Calculator (DATEDIF)',
+        tip: 'Turns raw hire or birth dates into crisp "2 yrs, 5 mos" strings.',
+        tags: ['#DATEDIF', '#Tenure', '#HR'],
+        prompt: 'Write a [Excel / Google Sheets] formula using DATEDIF that converts a Start Date in [A2] to a readable tenure string up to TODAY() like "3 years, 4 months". Return blank if [A2] is empty or in the future.'
+      },
+      {
+        id: 15,
+        category: 'Dates & Text',
+        title: 'Split Full Name into First & Last Name',
+        tip: 'Handles middle names and single-word names without breaking.',
+        tags: ['#TEXTSPLIT', '#Names', '#Text'],
+        prompt: 'In [Excel 365 / Google Sheets], write two clean formulas to split Full Name in [A2] into First Name ([B2]) and Last Name ([C2]). Handle extra spaces and single-word names safely without returning #VALUE! errors.'
+      },
+      {
+        id: 16,
+        category: 'Dates & Text',
+        title: 'Dynamic Text Summary & Invoice Label',
+        tip: 'Creates readable status sentences or automated filenames in one cell.',
+        tags: ['#TEXTJOIN', '#Concat', '#Labels'],
+        prompt: 'Write a formula in [Excel / Google Sheets] that combines Client Name ([A2]), formatted Date ([B2] as MMM-YYYY), and Currency Amount ([C2] as $#,##0) into a clean label like "Acme Corp | Dec-2026 | $4,500". Ignore blank parts cleanly.'
+      },
+
+      // --- Automation & Macros (4) ---
+      {
+        id: 17,
+        category: 'Automation & Macros',
+        title: 'Google Apps Script: Auto-Email Alerts',
+        tip: 'Sends an automated Gmail alert whenever a row hits a deadline or threshold.',
+        tags: ['#AppsScript', '#Gmail', '#Automation'],
+        prompt: 'Write a Google Apps Script for my Google Sheet tab "[SheetName]" that checks every row: if Status in Column [D] equals "Overdue" AND Email Sent flag in Column [F] is blank, send a polite reminder email to the address in Column [B] mentioning the Task in Column [A], then mark "Sent" with timestamp in Column [F]. Include setup instructions.'
+      },
+      {
+        id: 18,
+        category: 'Automation & Macros',
+        title: 'Excel VBA: One-Click Clean & Format Report',
+        tip: 'Turn a boring 20-minute Monday formatting chore into one button click.',
+        tags: ['#VBA', '#Macro', '#Excel'],
+        prompt: 'Write a clean, well-commented Excel VBA macro that formats the active worksheet: auto-fits all columns, bolds and freezes Row 1 with dark navy fill and white text, applies currency format to Column [D], removes blank rows, and saves a timestamped copy. Explain how to paste it into the VBA editor.'
+      },
+      {
+        id: 19,
+        category: 'Automation & Macros',
+        title: 'Auto-Timestamp When Status Changes',
+        tip: 'Tracks exact completion times without manual typing.',
+        tags: ['#AppsScript', '#Timestamp', '#Workflow'],
+        prompt: 'Write a simple Google Apps Script `onEdit(e)` trigger that watches Column [C] (Status) on tab "[Tasks]". Whenever a user changes a cell in Column [C] to "Completed", automatically insert the current date and time into the adjacent cell in Column [D] without overwriting existing timestamps.'
+      },
+      {
+        id: 20,
+        category: 'Automation & Macros',
+        title: 'Consolidate Multiple Tabs into One Master',
+        tip: 'Stops copy-pasting monthly sheets together manually.',
+        tags: ['#PowerQuery', '#VSTACK', '#Consolidate'],
+        prompt: 'In [Excel 365 using VSTACK / Google Sheets using curly braces {}], give me the exact formula to combine data rows from 3 identical tabs ([Jan!A2:E200], [Feb!A2:E200], [Mar!A2:E200]) into one clean master table while automatically filtering out empty rows.'
+      },
+
+      // --- Debugging & Audits (4) ---
+      {
+        id: 21,
+        category: 'Debugging & Audits',
+        title: 'Fix #N/A, #VALUE!, #REF!, or #NAME? Errors',
+        tip: 'Always paste both the broken formula AND 2 sample rows of data.',
+        tags: ['#Debug', '#NAError', '#Fix'],
+        prompt: 'My [Excel / Google Sheets] formula below is returning [#N/A / #VALUE! / #REF! / #NAME?]. Explain in plain English why it broke, give me the fixed formula, and show how to prevent it using IFERROR or IFNA.\n\nBroken Formula: [Paste Formula]\nSample Data in Referenced Cells: [Paste 2 Rows]'
+      },
+      {
+        id: 22,
+        category: 'Debugging & Audits',
+        title: 'Plain-English Formula Explainer',
+        tip: 'Lifesaver when you inherit a giant legacy spreadsheet from a coworker.',
+        tags: ['#Explain', '#Legacy', '#Audit'],
+        prompt: 'Break down this complex [Excel / Google Sheets] formula step by step in plain English as if explaining it to a beginner. List what each function does, what inputs it depends on, and flag any hidden risks or hardcoded numbers:\n\nFormula: [Paste Formula]'
+      },
+      {
+        id: 23,
+        category: 'Debugging & Audits',
+        title: 'Speed Up a Slow, Lagging Workbook',
+        tip: 'Replacing volatile functions like INDIRECT or full-column SUMIFS boosts speed.',
+        tags: ['#Performance', '#Audit', '#Volatile'],
+        prompt: 'My [Excel / Google Sheets] file is freezing when I edit cells. Audit these formulas for performance bottlenecks (e.g., volatile functions, full A:A references, repeated lookups) and rewrite each one into a faster, cleaner alternative:\n\n[Paste Formulas]'
+      },
+      {
+        id: 24,
+        category: 'Debugging & Audits',
+        title: 'Convert Excel Formula → Google Sheets (or Back)',
+        tip: 'Quickly migrate formulas across platforms without syntax surprises.',
+        tags: ['#Convert', '#Compatibility', '#CrossPlatform'],
+        prompt: 'Convert this [Excel formula] into a 100% compatible [Google Sheets formula] (or vice versa). Flag any function differences, array formula requirements, or formatting quirks I need to watch out for:\n\nFormula: [Paste Formula]'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterPillsEl = document.getElementById('filterPills');
+    const promptsGridEl = document.getElementById('promptsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const promptCounterEl = document.getElementById('promptCounter');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyToastEl = document.getElementById('copyToast');
+
+    // Escape HTML entities safely
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Highlight [bracketed placeholders] in amber/yellow
+    function formatPromptHtml(promptText) {
+      const safe = escapeHtml(promptText);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="placeholder-token">[$1]</span>');
+    }
+
+    // Reliable iFrame/mobile-safe clipboard copy with execCommand fallback
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(fallbackCopy(text));
+          });
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Show toast notification
+    function showToast(message) {
+      copyToastEl.querySelector('span').textContent = message;
+      copyToastEl.classList.remove('hidden');
+      copyToastEl.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToastEl.classList.add('hidden');
+        copyToastEl.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    // Render category filter pills with dynamic counts
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === 'All'
+          ? PROMPTS.length
+          : PROMPTS.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#00e5ff] text-[#060d1f] shadow-lg shadow-cyan-400/25 transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/45 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="${isActive ? 'bg-[#060d1f]/15 text-[#060d1f]' : 'bg-white/10 text-slate-400'} px-1.5 py-0.5 rounded-md text-[11px]">${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilterPills();
+          renderPrompts();
+        });
+
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Filter prompts by active category and search query
+    function getFilteredPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROMPTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.tip,
+          item.prompt,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // Render prompt cards
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      promptCounterEl.textContent = `Showing ${filtered.length} of ${PROMPTS.length} prompts`;
+
+      if (filtered.length === 0) {
+        promptsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      promptsGridEl.innerHTML = filtered.map((item) => {
+        const badgeStyle = CATEGORY_STYLES[item.category] || 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35';
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs font-mono text-slate-400 print-muted">#${String(item.id).padStart(2, '0')}</span>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white leading-snug mb-1.5">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 print-muted leading-relaxed mb-4">
+                💡 ${escapeHtml(item.tip)}
+              </p>
+
+              <div class="prompt-box rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-xs sm:text-[13px] text-cyan-50/95 leading-relaxed whitespace-pre-wrap break-words">${formatPromptHtml(item.prompt)}</div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1 no-print">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `<span class="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded-md font-mono">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <button
+                type="button"
+                data-copy-id="${item.id}"
+                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Wire one-click copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.getAttribute('data-copy-id'));
+          const found = PROMPTS.find(p => p.id === id);
+          if (!found) return;
+
+          await copyTextToClipboard(found.prompt);
+          showToast('Prompt copied to clipboard!');
+
+          const originalHtml = btn.innerHTML;
+          const originalClass = btn.className;
+          btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+          btn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copied!</span>
+          `;
+
+          setTimeout(() => {
+            btn.className = originalClass;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderPrompts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInputEl.focus();
+      renderPrompts();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilterPills();
+      renderPrompts();
+    });
+
+    // Initialize
+    renderFilterPills();
+    renderPrompts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Deploy Any Static Website Using GitHub &amp; Cloudflare Pages | @ai.world.tools</title>
+  <meta name="description" content="A beginner-friendly, step-by-step interactive guide to deploying any static website for free using GitHub and Cloudflare Pages." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(0, 229, 255, 0.08), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      border-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.12);
+    }
+
+    /* Active folder tree item */
+    .tree-item.active {
+      background-color: rgba(0, 229, 255, 0.14);
+      border-color: rgba(0, 229, 255, 0.55);
+      color: #ffffff;
+    }
+
+    /* Active upload tab */
+    .tab-btn.active {
+      background: linear-gradient(90deg, #00e5ff 0%, #38bdf8 100%);
+      color: #060d1f;
+      border-color: #00e5ff;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.22);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px;
+      }
+      .code-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      h1, h2, h3, h4 {
+        color: #0f172a !important;
+      }
+      p, li, td, th, span, label {
+        color: #334155 !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+      svg {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header (Exact Match to perplexity-prompts.html) -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful SVG Robot Fallback for Preview -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16 space-y-8 sm:space-y-10">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • @ai.world.tools</div>
+      <h1 class="text-3xl font-extrabold mt-1">How to Deploy Any Static Website Using GitHub &amp; Cloudflare Pages</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        Free Step-by-Step Guide
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        How to Deploy Any
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          Static Website
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed mb-6">
+        Deploy HTML, CSS, and JavaScript sites for free with automatic SSL and global CDN hosting using
+        <span class="text-[#00e5ff] font-semibold">GitHub</span> &amp;
+        <span class="text-[#ffd600] font-semibold">Cloudflare Pages</span>.
+      </p>
+
+      <!-- Quick Step Navigation -->
+      <nav class="flex flex-wrap items-center justify-center gap-2 no-print" aria-label="Jump to step">
+        <a href="#step-1" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-200 border border-cyan-400/20 hover:border-[#00e5ff] hover:text-white transition">1. Folder</a>
+        <a href="#step-2" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-200 border border-cyan-400/20 hover:border-[#00e5ff] hover:text-white transition">2. GitHub</a>
+        <a href="#step-3" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-200 border border-purple-400/25 hover:border-purple-400 hover:text-white transition">3. Connect</a>
+        <a href="#step-4" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-200 border border-yellow-400/25 hover:border-[#ffd600] hover:text-white transition">4. Settings</a>
+        <a href="#step-5" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-slate-200 border border-emerald-400/25 hover:border-emerald-400 hover:text-white transition">5. Go Live</a>
+      </nav>
+    </section>
+
+    <!-- Persistent 6-Item Deployment Progress Checklist -->
+    <section class="card-surface rounded-2xl p-5 sm:p-6 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">✓</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">Deployment Progress Checklist</h2>
+            <p class="text-xs text-slate-300">Progress is automatically saved in your browser.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="progressBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">0 / 6 Completed</span>
+          <button id="resetChecklistBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-white underline cursor-pointer">Reset</button>
+        </div>
+      </div>
+
+      <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden mb-4">
+        <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-[#00e5ff] via-[#7c4dff] to-[#10b981] transition-all duration-300"></div>
+      </div>
+
+      <div id="checklistGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <!-- Checkboxes populated by JS -->
+      </div>
+    </section>
+
+    <!-- STEP 1: Organize Your Local Project Folder -->
+    <section id="step-1" class="card-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[#00e5ff] font-black text-lg flex items-center justify-center shrink-0">1</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Organize Your Local Project Folder</h2>
+            <p class="text-xs sm:text-sm text-slate-300 print-muted">Put all HTML pages, stylesheets, scripts, and assets inside one clean root folder.</p>
+          </div>
+        </div>
+        <span class="font-mono text-xs px-3 py-1 rounded-lg bg-[#040918] text-[#ffd600] border border-yellow-400/30">my-awesome-site/</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Interactive Clickable Folder Tree -->
+        <div class="lg:col-span-5 rounded-2xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-sm space-y-1">
+          <div class="text-[11px] text-slate-400 pb-2 mb-2 border-b border-white/10 flex items-center justify-between">
+            <span>Click a file to inspect its role</span>
+            <span class="text-[#00e5ff]">Interactive</span>
+          </div>
+
+          <button type="button" data-file="root" class="tree-item active w-full text-left px-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>📁</span> <span class="font-bold text-[#ffd600]">my-awesome-site/</span>
+          </button>
+          <button type="button" data-file="index" class="tree-item w-full text-left pl-8 pr-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>🌐</span> <span>index.html</span>
+          </button>
+          <button type="button" data-file="about" class="tree-item w-full text-left pl-8 pr-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>📄</span> <span>about.html</span>
+          </button>
+          <button type="button" data-file="style" class="tree-item w-full text-left pl-8 pr-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>🎨</span> <span>style.css</span>
+          </button>
+          <button type="button" data-file="script" class="tree-item w-full text-left pl-8 pr-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>⚡</span> <span>script.js</span>
+          </button>
+          <button type="button" data-file="assets" class="tree-item w-full text-left pl-8 pr-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>📁</span> <span class="text-purple-300">assets/</span>
+          </button>
+          <button type="button" data-file="logo" class="tree-item w-full text-left pl-14 pr-3 py-2 rounded-lg border border-transparent hover:bg-white/5 flex items-center gap-2 cursor-pointer transition">
+            <span>🖼️</span> <span>logo.png</span>
+          </button>
+        </div>
+
+        <!-- File Inspector Details Panel -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#040918]/80 border border-purple-400/30 p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="fileTitle" class="text-lg font-extrabold text-white font-mono">my-awesome-site/</h3>
+            <span id="fileType" class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-md bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">Root Folder</span>
+          </div>
+          <p id="filePurpose" class="text-sm text-slate-300 print-muted leading-relaxed">
+            The main project folder containing your entire static website. Always place <code class="font-mono text-[#ffd600]">index.html</code> directly inside this root folder—never inside a nested subfolder.
+          </p>
+          <div class="rounded-xl bg-[#091532] border border-cyan-400/20 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="font-mono text-xs sm:text-sm text-cyan-200 break-all">
+              <span class="text-slate-400">Example URL: </span><span id="fileUrl">https://my-awesome-site.pages.dev/</span>
+            </div>
+            <button
+              type="button"
+              id="copyFileUrlBtn"
+              data-copy-text="https://my-awesome-site.pages.dev/"
+              class="copy-btn no-print shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 transition cursor-pointer"
+            >
+              <span>Copy</span>
+            </button>
+          </div>
+          <p class="text-xs text-slate-400">
+            💡 <strong class="text-white">Clean URLs Tip:</strong> Cloudflare Pages automatically serves <code class="font-mono text-cyan-300">about.html</code> at both <code class="font-mono">/about.html</code> and <code class="font-mono">/about</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Upload to GitHub -->
+    <section id="step-2" class="card-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 font-black text-lg flex items-center justify-center shrink-0">2</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Upload to GitHub</h2>
+            <p class="text-xs sm:text-sm text-slate-300 print-muted">Create a repository named <code class="font-mono text-[#ffd600]">username/my-awesome-site</code> and upload your files.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline SVG Mockup: GitHub Repository UI -->
+      <div class="rounded-2xl border border-cyan-400/20 bg-[#0d1117] p-3 sm:p-4">
+        <div class="text-[11px] font-semibold text-slate-400 mb-2 flex items-center justify-between">
+          <span>UI Reference Mockup — GitHub Repository</span>
+          <span class="font-mono text-[#00e5ff]">github.com/username/my-awesome-site</span>
+        </div>
+        <svg viewBox="0 0 820 265" class="w-full h-auto rounded-xl" role="img" aria-label="Mockup of GitHub Repository UI showing uploaded files for my-awesome-site">
+          <rect width="820" height="265" rx="12" fill="#0d1117"/>
+          <rect width="820" height="44" rx="12" fill="#161b22"/>
+          <circle cx="28" cy="22" r="10" fill="#e6edf3"/>
+          <text x="48" y="27" fill="#e6edf3" font-family="Inter, sans-serif" font-size="13" font-weight="700">username /</text>
+          <text x="122" y="27" fill="#58a6ff" font-family="Inter, sans-serif" font-size="13" font-weight="700">my-awesome-site</text>
+          <rect x="245" y="13" width="52" height="18" rx="9" fill="none" stroke="#30363d"/>
+          <text x="258" y="26" fill="#8b949e" font-family="Inter, sans-serif" font-size="10">Public</text>
+
+          <rect x="20" y="58" width="90" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
+          <text x="36" y="77" fill="#c9d1d9" font-family="JetBrains Mono, monospace" font-size="11">main ▾</text>
+
+          <rect x="615" y="58" width="95" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
+          <text x="628" y="77" fill="#c9d1d9" font-family="Inter, sans-serif" font-size="11" font-weight="600">Add file ▾</text>
+
+          <rect x="720" y="58" width="80" height="28" rx="6" fill="#238636"/>
+          <text x="735" y="77" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700">&lt;&gt; Code</text>
+
+          <!-- File list -->
+          <rect x="20" y="100" width="780" height="148" rx="8" fill="#0d1117" stroke="#30363d"/>
+          <rect x="20" y="100" width="780" height="30" rx="8" fill="#161b22"/>
+          <text x="36" y="120" fill="#8b949e" font-family="Inter, sans-serif" font-size="11">Initial commit • just now</text>
+
+          <g font-family="JetBrains Mono, monospace" font-size="12">
+            <text x="36" y="152" fill="#58a6ff">📁 assets/logo.png</text>
+            <text x="320" y="152" fill="#8b949e">Initial commit</text>
+            <line x1="20" y1="162" x2="800" y2="162" stroke="#21262d"/>
+
+            <text x="36" y="182" fill="#c9d1d9">📄 about.html</text>
+            <text x="320" y="182" fill="#8b949e">Initial commit</text>
+            <line x1="20" y1="192" x2="800" y2="192" stroke="#21262d"/>
+
+            <text x="36" y="212" fill="#ffd600" font-weight="700">📄 index.html</text>
+            <text x="320" y="212" fill="#8b949e">Initial commit</text>
+            <line x1="20" y1="222" x2="800" y2="222" stroke="#21262d"/>
+
+            <text x="36" y="240" fill="#c9d1d9">🎨 style.css  •  ⚡ script.js</text>
+            <text x="320" y="240" fill="#8b949e">Initial commit</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Tabbed Upload Instructions -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap gap-2 no-print" role="tablist">
+          <button type="button" data-tab="web" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-cyan-400/25 bg-white/5 text-slate-200 hover:text-white transition cursor-pointer">
+            Web Upload (No Code)
+          </button>
+          <button type="button" data-tab="cli" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-cyan-400/25 bg-white/5 text-slate-200 hover:text-white transition cursor-pointer">
+            Git CLI (Terminal)
+          </button>
+        </div>
+
+        <!-- Tab 1: Web Upload -->
+        <div id="tab-web" class="tab-panel rounded-2xl bg-[#040918]/90 border border-cyan-400/20 p-5 space-y-3">
+          <h3 class="font-extrabold text-white text-sm sm:text-base">Upload directly from your browser</h3>
+          <ol class="list-decimal list-inside text-sm text-slate-300 space-y-2 leading-relaxed">
+            <li>Go to <strong class="text-white">github.com/new</strong> and create a repository named <code class="font-mono text-[#ffd600]">my-awesome-site</code>.</li>
+            <li>On the new repository screen, click <strong class="text-[#00e5ff]">uploading an existing file</strong>.</li>
+            <li>Drag and drop <code class="font-mono text-cyan-200">index.html</code>, <code class="font-mono text-cyan-200">about.html</code>, <code class="font-mono text-cyan-200">style.css</code>, <code class="font-mono text-cyan-200">script.js</code>, and the <code class="font-mono text-cyan-200">assets/</code> folder.</li>
+            <li>Type <code class="font-mono text-emerald-300">Initial commit</code> and click <strong class="text-emerald-400">Commit changes</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Tab 2: Git CLI -->
+        <div id="tab-cli" class="tab-panel hidden rounded-2xl bg-[#040918]/90 border border-cyan-400/20 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-extrabold text-white text-sm sm:text-base">Run inside your <code class="font-mono text-[#ffd600]">my-awesome-site/</code> folder</h3>
+            <button type="button" data-copy-target="gitCliCommands" class="copy-btn no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 transition cursor-pointer">
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre id="gitCliCommands" class="code-box rounded-xl bg-[#020612] border border-white/10 p-4 font-mono text-xs sm:text-[13px] text-cyan-100 overflow-x-auto leading-relaxed">git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/username/my-awesome-site.git
+git push -u origin main</pre>
+          <p class="text-xs text-slate-400">Swap <code class="font-mono text-[#ffd600]">username</code> with your real GitHub username.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Connect GitHub to Cloudflare Pages -->
+    <section id="step-3" class="card-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 text-[#ffd600] font-black text-lg flex items-center justify-center shrink-0">3</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Connect GitHub to Cloudflare Pages</h2>
+            <p class="text-xs sm:text-sm text-slate-300 print-muted">Authorize Cloudflare Pages to read your <code class="font-mono text-[#00e5ff]">username/my-awesome-site</code> repository.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breadcrumb Flow -->
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono bg-[#040918]/90 border border-cyan-400/20 rounded-2xl p-4">
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white">dash.cloudflare.com</span>
+        <span class="text-[#00e5ff]">→</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white">Workers &amp; Pages</span>
+        <span class="text-[#00e5ff]">→</span>
+        <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-200 border border-purple-400/35">Pages</span>
+        <span class="text-[#00e5ff]">→</span>
+        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-[#00e5ff] border border-cyan-400/35">Connect to Git</span>
+      </div>
+
+      <!-- Inline SVG Mockup: Cloudflare Repository Selector -->
+      <div class="rounded-2xl border border-cyan-400/20 bg-[#0b1120] p-3 sm:p-4">
+        <div class="text-[11px] font-semibold text-slate-400 mb-2 flex items-center justify-between">
+          <span>UI Reference Mockup — Cloudflare Repository Selector</span>
+          <span class="font-mono text-[#ffd600]">dash.cloudflare.com</span>
+        </div>
+        <svg viewBox="0 0 820 245" class="w-full h-auto rounded-xl" role="img" aria-label="Mockup of Cloudflare Pages selecting username/my-awesome-site repository">
+          <rect width="820" height="245" rx="12" fill="#0b1120"/>
+          <!-- Sidebar -->
+          <rect width="190" height="245" rx="12" fill="#111827"/>
+          <circle cx="30" cy="30" r="9" fill="#f97316"/>
+          <text x="48" y="34" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="800">Cloudflare</text>
+          <rect x="14" y="60" width="162" height="32" rx="6" fill="#1e293b"/>
+          <text x="26" y="80" fill="#00e5ff" font-family="Inter, sans-serif" font-size="12" font-weight="700">Workers &amp; Pages</text>
+          <text x="26" y="112" fill="#64748b" font-family="Inter, sans-serif" font-size="12">Websites</text>
+          <text x="26" y="138" fill="#64748b" font-family="Inter, sans-serif" font-size="12">DNS</text>
+
+          <!-- Main Area -->
+          <text x="220" y="40" fill="#ffffff" font-family="Inter, sans-serif" font-size="17" font-weight="800">Select a repository</text>
+          <text x="220" y="60" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Connected GitHub account: username</text>
+
+          <!-- Repo Card -->
+          <rect x="220" y="80" width="570" height="66" rx="8" fill="#1e293b" stroke="#00e5ff" stroke-width="1.5"/>
+          <circle cx="246" cy="113" r="10" fill="#00e5ff"/>
+          <text x="268" y="108" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">username / my-awesome-site</text>
+          <text x="268" y="128" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Default branch: main • Static HTML</text>
+          <text x="720" y="117" fill="#ffd600" font-family="Inter, sans-serif" font-size="12" font-weight="700">Selected ✓</text>
+
+          <!-- Button -->
+          <rect x="630" y="178" width="160" height="36" rx="8" fill="#00e5ff"/>
+          <text x="668" y="201" fill="#060d1f" font-family="Inter, sans-serif" font-size="12" font-weight="800">Begin setup →</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STEP 4: Configure Build Settings -->
+    <section id="step-4" class="card-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black text-lg flex items-center justify-center shrink-0">4</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Configure Build Settings</h2>
+            <p class="text-xs sm:text-sm text-slate-300 print-muted">Static HTML/CSS/JS sites require zero build commands.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Build Settings Table -->
+      <div class="overflow-x-auto rounded-2xl border border-cyan-400/20">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="bg-[#040918] text-xs uppercase tracking-wider text-[#00e5ff]">
+            <tr>
+              <th class="px-5 py-3.5 border-b border-white/10">Setting</th>
+              <th class="px-5 py-3.5 border-b border-white/10">Value</th>
+              <th class="px-5 py-3.5 border-b border-white/10">Why</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 bg-[#091532]/70">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Project name</td>
+              <td class="px-5 py-3.5 font-mono text-[#ffd600]">my-awesome-site</td>
+              <td class="px-5 py-3.5 text-slate-300">Creates <code class="font-mono text-cyan-200">my-awesome-site.pages.dev</code></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Production branch</td>
+              <td class="px-5 py-3.5 font-mono text-[#00e5ff]">main</td>
+              <td class="px-5 py-3.5 text-slate-300">Matches your default GitHub branch</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Framework preset</td>
+              <td class="px-5 py-3.5 font-mono text-white">None</td>
+              <td class="px-5 py-3.5 text-slate-300">Pure static site needs no bundler</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Build command</td>
+              <td class="px-5 py-3.5 font-mono text-slate-400 italic">(blank)</td>
+              <td class="px-5 py-3.5 text-slate-300">Skips running npm/build scripts</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-white">Build output directory</td>
+              <td class="px-5 py-3.5 font-mono text-slate-400 italic">(blank / root)</td>
+              <td class="px-5 py-3.5 text-slate-300">Serves files directly from root folder</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline SVG Mockup: Set up builds and deployments Form -->
+      <div class="rounded-2xl border border-cyan-400/20 bg-[#0b1120] p-3 sm:p-4">
+        <div class="text-[11px] font-semibold text-slate-400 mb-2">UI Reference Mockup — Set up builds and deployments</div>
+        <svg viewBox="0 0 820 250" class="w-full h-auto rounded-xl" role="img" aria-label="Mockup of Cloudflare Pages Set up builds and deployments form">
+          <rect width="820" height="250" rx="12" fill="#0b1120"/>
+          <text x="28" y="36" fill="#ffffff" font-family="Inter, sans-serif" font-size="17" font-weight="800">Set up builds and deployments</text>
+
+          <text x="28" y="66" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" font-weight="600">Project name</text>
+          <rect x="28" y="74" width="365" height="34" rx="6" fill="#020617" stroke="#334155"/>
+          <text x="40" y="96" fill="#ffd600" font-family="JetBrains Mono, monospace" font-size="12">my-awesome-site</text>
+
+          <text x="425" y="66" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" font-weight="600">Production branch</text>
+          <rect x="425" y="74" width="365" height="34" rx="6" fill="#020617" stroke="#334155"/>
+          <text x="437" y="96" fill="#00e5ff" font-family="JetBrains Mono, monospace" font-size="12">main</text>
+
+          <text x="28" y="134" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" font-weight="600">Framework preset</text>
+          <rect x="28" y="142" width="235" height="34" rx="6" fill="#020617" stroke="#334155"/>
+          <text x="40" y="164" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="12">None</text>
+
+          <text x="290" y="134" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" font-weight="600">Build command</text>
+          <rect x="290" y="142" width="235" height="34" rx="6" fill="#020617" stroke="#334155"/>
+          <text x="302" y="164" fill="#64748b" font-family="Inter, sans-serif" font-size="12">(blank)</text>
+
+          <text x="552" y="134" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11" font-weight="600">Build output directory</text>
+          <rect x="552" y="142" width="238" height="34" rx="6" fill="#020617" stroke="#334155"/>
+          <text x="564" y="164" fill="#64748b" font-family="Inter, sans-serif" font-size="12">(blank / root)</text>
+
+          <rect x="615" y="196" width="175" height="38" rx="8" fill="#ffd600"/>
+          <text x="649" y="220" fill="#060d1f" font-family="Inter, sans-serif" font-size="13" font-weight="800">Save and Deploy</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- STEP 5: Go Live, Verify & Troubleshoot -->
+    <section id="step-5" class="card-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-[#00e5ff] font-black text-lg flex items-center justify-center shrink-0">5</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Go Live, Verify &amp; Troubleshoot</h2>
+            <p class="text-xs sm:text-sm text-slate-300 print-muted">Your site deploys globally in under a minute and auto-updates on every future Git push.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live URL Preview Card -->
+      <div class="rounded-2xl bg-gradient-to-r from-cyan-500/15 via-purple-500/15 to-emerald-500/15 border border-cyan-400/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">● Live Example URL</span>
+          <div class="text-lg sm:text-2xl font-mono font-bold text-white mt-1 break-all">https://my-awesome-site.pages.dev</div>
+        </div>
+        <button
+          type="button"
+          data-copy-text="https://my-awesome-site.pages.dev"
+          class="copy-btn no-print shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 transition cursor-pointer"
+        >
+          <span>Copy URL</span>
+        </button>
+      </div>
+
+      <!-- Future Updates Command -->
+      <div class="rounded-2xl bg-[#040918]/90 border border-cyan-400/20 p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-white text-sm sm:text-base">🚀 Update your live site anytime with 3 commands</h3>
+          <button
+            type="button"
+            data-copy-target="updateCmds"
+            class="copy-btn no-print px-3 py-1.5 rounded-lg text-xs font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 transition cursor-pointer"
+          >
+            <span>Copy</span>
+          </button>
+        </div>
+        <pre id="updateCmds" class="code-box rounded-xl bg-[#020612] border border-white/10 p-4 font-mono text-xs sm:text-[13px] text-emerald-300 overflow-x-auto leading-relaxed">git add .
+git commit -m "Update website content"
+git push</pre>
+      </div>
+
+      <!-- Troubleshooting Tips -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-[#040918]/80 border border-rose-400/25 p-4 space-y-2">
+          <h4 class="font-extrabold text-rose-300 text-sm">404 Error on Homepage</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">Confirm <code class="font-mono text-white">index.html</code> is lowercase and placed at the root of your repository—not inside an extra parent folder.</p>
+        </div>
+        <div class="rounded-2xl bg-[#040918]/80 border border-amber-400/25 p-4 space-y-2">
+          <h4 class="font-extrabold text-[#ffd600] text-sm">Case-Sensitive Filenames</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">Cloudflare serves files on Linux, so <code class="font-mono text-white">Logo.PNG</code> and <code class="font-mono text-white">logo.png</code> are different files. Match exact casing.</p>
+        </div>
+        <div class="rounded-2xl bg-[#040918]/80 border border-purple-400/25 p-4 space-y-2">
+          <h4 class="font-extrabold text-purple-300 text-sm">Browser Caching</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">If an update looks old after pushing, do a hard refresh (<code class="font-mono text-white">Ctrl + Shift + R</code> or <code class="font-mono text-white">Cmd + Shift + R</code>) or open an incognito tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Documentation Links -->
+    <section class="card-surface rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+      <div>
+        <h3 class="font-extrabold text-white text-base">Official Documentation</h3>
+        <p class="text-xs text-slate-400">Bookmark these resources for custom domains, redirects, and Git guides.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository"
+          target="_blank"
+          rel="noopener"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#00e5ff] bg-cyan-500/10 border border-cyan-400/35 hover:bg-cyan-500/20 transition"
+        >
+          GitHub Repos Docs ↗
+        </a>
+        <a
+          href="https://developers.cloudflare.com/pages/"
+          target="_blank"
+          rel="noopener"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#ffd600] bg-yellow-500/10 border border-yellow-400/35 hover:bg-yellow-500/20 transition"
+        >
+          Cloudflare Pages Docs ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Exact Match to perplexity-prompts.html) -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Free interactive deployment guide • Generic tutorial examples (<code class="font-mono text-slate-400">my-awesome-site</code>)
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // --- Step 1: Interactive Folder Tree Data ---
+    const FOLDER_DATA = {
+      root: {
+        title: 'my-awesome-site/',
+        type: 'Root Folder',
+        purpose: 'The main project folder containing your entire static website. Always place index.html directly inside this root folder—never inside a nested subfolder.',
+        url: 'https://my-awesome-site.pages.dev/'
+      },
+      index: {
+        title: 'index.html',
+        type: 'HTML Page',
+        purpose: 'Your homepage. Cloudflare Pages automatically serves this file when visitors open your root domain.',
+        url: 'https://my-awesome-site.pages.dev/'
+      },
+      about: {
+        title: 'about.html',
+        type: 'HTML Page',
+        purpose: 'An example secondary page. Cloudflare Pages automatically supports clean URLs without requiring .html.',
+        url: 'https://my-awesome-site.pages.dev/about'
+      },
+      style: {
+        title: 'style.css',
+        type: 'Stylesheet',
+        purpose: 'Stores your layout, colors, and typography. Link it with <link rel="stylesheet" href="style.css"> inside your HTML.',
+        url: 'https://my-awesome-site.pages.dev/style.css'
+      },
+      script: {
+        title: 'script.js',
+        type: 'JavaScript',
+        purpose: 'Handles interactivity such as button clicks, menus, or animations. Link it with <script src="script.js"><\/script>.',
+        url: 'https://my-awesome-site.pages.dev/script.js'
+      },
+      assets: {
+        title: 'assets/',
+        type: 'Folder',
+        purpose: 'Keeps images, icons, and logos cleanly separated from your HTML pages.',
+        url: 'https://my-awesome-site.pages.dev/assets/'
+      },
+      logo: {
+        title: 'assets/logo.png',
+        type: 'Image',
+        purpose: 'An example logo image referenced in HTML as <img src="assets/logo.png" alt="Site Logo">.',
+        url: 'https://my-awesome-site.pages.dev/assets/logo.png'
+      }
+    };
+
+    document.querySelectorAll('.tree-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-file');
+        const info = FOLDER_DATA[key];
+        if (!info) return;
+
+        document.querySelectorAll('.tree-item').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.getElementById('fileTitle').textContent = info.title;
+        document.getElementById('fileType').textContent = info.type;
+        document.getElementById('filePurpose').textContent = info.purpose;
+        document.getElementById('fileUrl').textContent = info.url;
+        document.getElementById('copyFileUrlBtn').setAttribute('data-copy-text', info.url);
+      });
+    });
+
+    // --- Step 2: Tabbed Upload Instructions ---
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // --- Persistent 6-Item Deployment Checklist ---
+    const CHECKLIST_ITEMS = [
+      { id: 'c1', text: '1. Folder has index.html at root' },
+      { id: 'c2', text: '2. Created GitHub repo' },
+      { id: 'c3', text: '3. Uploaded / pushed all files' },
+      { id: 'c4', text: '4. Connected GitHub to Cloudflare' },
+      { id: 'c5', text: '5. Set blank build settings' },
+      { id: 'c6', text: '6. Verified live .pages.dev URL' }
+    ];
+
+    const STORAGE_KEY = 'ai_world_tools_generic_deploy_checklist_v1';
+    let savedChecklist = {};
+    try {
+      savedChecklist = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {
+      savedChecklist = {};
+    }
+
+    const checklistGrid = document.getElementById('checklistGrid');
+    const progressBadge = document.getElementById('progressBadge');
+    const progressBar = document.getElementById('progressBar');
+
+    function renderChecklist() {
+      const done = CHECKLIST_ITEMS.filter((item) => savedChecklist[item.id]).length;
+      progressBadge.textContent = `${done} / ${CHECKLIST_ITEMS.length} Completed`;
+      progressBar.style.width = `${(done / CHECKLIST_ITEMS.length) * 100}%`;
+
+      checklistGrid.innerHTML = CHECKLIST_ITEMS.map((item) => {
+        const checked = !!savedChecklist[item.id];
+        return `
+          <label class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border ${checked ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200' : 'bg-[#040918]/80 border-cyan-400/20 text-slate-200'} cursor-pointer hover:border-[#00e5ff] transition">
+            <input type="checkbox" data-id="${item.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-[#00e5ff] rounded cursor-pointer shrink-0" />
+            <span class="text-xs font-semibold">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+
+      checklistGrid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          savedChecklist[cb.getAttribute('data-id')] = cb.checked;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecklist));
+          } catch (e) {}
+          renderChecklist();
+        });
+      });
+    }
+
+    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+      savedChecklist = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderChecklist();
+    });
+
+    // --- Reliable Clipboard Copy (iFrame-safe) ---
+    function copyToClipboard(text) {
+      return new Promise((resolve) => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (err) {
+          resolve(false);
+        }
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('copyToast');
+      toast.querySelector('span').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const directText = btn.getAttribute('data-copy-text');
+        const text = targetId ? document.getElementById(targetId).textContent.trim() : directText;
+        if (!text) return;
+
+        await copyToClipboard(text);
+        showToast('Copied to clipboard!');
+
+        const span = btn.querySelector('span');
+        const prevText = span.textContent;
+        const prevClass = btn.className;
+        span.textContent = 'Copied!';
+        btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+
+        setTimeout(() => {
+          span.textContent = prevText;
+          btn.className = prevClass;
+        }, 2000);
+      });
+    });
+
+    // Initialize
+    renderChecklist();
+  </script>
+</body>
+</html>

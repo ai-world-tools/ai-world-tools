@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canva Magic Studio &amp; Design Prompts | @ai.world.tools</title>
+  <meta name="description" content="24 ready-to-copy Canva Magic Studio & design prompts to help creators generate carousels, thumbnails, social graphics, and bulk content faster. Free interactive guide by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.14);
+    }
+
+    /* Highlighted [placeholder] tokens inside prompt text */
+    .placeholder-token {
+      color: #ffd600;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.28);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      .placeholder-token {
+        color: #b45309 !important;
+        background: #fef3c7 !important;
+        border-color: #f59e0b !important;
+      }
+      h1, h2, h3 {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful SVG Robot Fallback -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">Canva Magic Studio &amp; Design Prompts</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        Free Interactive Creator Guide
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        Canva Magic Studio &amp;
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          Design Prompts
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed">
+        Shortcuts and copy-paste prompts for creators to generate <strong class="text-white">carousels, thumbnails, social graphics, and bulk content</strong> in a fraction of the time.
+      </p>
+    </section>
+
+    <!-- 4-Step Creator Design Workflow Banner -->
+    <section class="mb-8 sm:mb-10">
+      <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              🎨
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                4-Step Creator Design Workflow
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">Go from blank canvas to multi-platform post in minutes.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">[1. Generate Copy (Magic Write)]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/35">[2. Build Layout (Magic Design)]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">[3. Visuals &amp; Edits (Magic Media / Edit)]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">[4. Multi-Format (Magic Switch)]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Counter Controls -->
+    <section class="mb-8 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search prompts (e.g., carousel, thumbnail, Magic Write, Reels, Bulk Create, background)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-[#091532]/90 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/25 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="shrink-0 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="promptCounter">Showing 24 of 24 prompts</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Prompt Cards Grid -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-cyan-400/30 bg-[#091532]/60 mt-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-xl font-bold text-white mb-2">No matching prompts found</h3>
+      <p class="text-slate-400 text-sm mb-5">Try a broader keyword or switch back to the <strong>All</strong> category.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="px-5 py-2.5 rounded-xl font-bold text-sm text-[#060d1f] bg-[#00e5ff] hover:brightness-110 transition cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Categories for filter pills
+    const CATEGORIES = [
+      'All',
+      'Magic Design & Carousels',
+      'Magic Media & Thumbnails',
+      'Magic Write & Copy',
+      'Magic Edit & Grab',
+      'Social Graphics & Reels',
+      'Bulk Create & Shortcuts'
+    ];
+
+    // Badge color styles per category
+    const CATEGORY_STYLES = {
+      'Magic Design & Carousels': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35',
+      'Magic Media & Thumbnails': 'bg-pink-500/15 text-pink-300 border-pink-400/35',
+      'Magic Write & Copy': 'bg-purple-500/15 text-purple-300 border-purple-400/35',
+      'Magic Edit & Grab': 'bg-amber-500/15 text-[#ffd600] border-amber-400/35',
+      'Social Graphics & Reels': 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+      'Bulk Create & Shortcuts': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+    };
+
+    // 24 curated Canva Magic Studio & Design Prompts (4 per category)
+    const PROMPTS = [
+      // --- Magic Design & Carousels (4) ---
+      {
+        id: 1,
+        category: 'Magic Design & Carousels',
+        title: '7-Slide Instagram Educational Carousel',
+        tip: 'Paste into Canva Magic Design → Presentations or Social Media to generate a ready layout.',
+        tags: ['#Carousel', '#MagicDesign', '#Instagram'],
+        prompt: 'Create a bold, high-contrast 7-slide Instagram carousel (4:5 portrait) about [Topic, e.g., 5 AI Shortcuts That Save 10 Hours a Week]. Dark navy background with neon cyan and yellow accents, large scannable sans-serif headlines, minimal text per slide, numbered badges, and a strong "Save & Follow @handle" CTA on Slide 7.'
+      },
+      {
+        id: 2,
+        category: 'Magic Design & Carousels',
+        title: 'LinkedIn PDF Document Deck',
+        tip: 'Export as PDF Standard and upload directly as a swipeable LinkedIn carousel.',
+        tags: ['#LinkedIn', '#PDFDeck', '#Authority'],
+        prompt: 'Design a clean, executive 8-slide LinkedIn carousel PDF summarizing [Framework / Case Study]. Use generous white space, crisp grid alignment, one key metric or visual diagram per slide, subtle [Brand Color] accent bars, and a takeaway checklist on the final slide.'
+      },
+      {
+        id: 3,
+        category: 'Magic Design & Carousels',
+        title: 'Before vs. After Comparison Slide Set',
+        tip: 'Split-screen layouts consistently get higher saves and shares.',
+        tags: ['#Comparison', '#Carousel', '#Saves'],
+        prompt: 'Generate a 5-slide carousel comparing [Old Way / Mistake] vs. [New AI Way / Pro Tip] for [Target Audience]. Use split side-by-side cards: muted red tint for "Don’t Do This" and bright emerald/cyan tint for "Do This Instead", with bold icons and under 18 words per side.'
+      },
+      {
+        id: 4,
+        category: 'Magic Design & Carousels',
+        title: 'Brand Kit Pitch & Media Kit Deck',
+        tip: 'Pair with Canva Brand Hub so your fonts and colors apply in one click.',
+        tags: ['#MediaKit', '#PitchDeck', '#Branding'],
+        prompt: 'Create a modern 6-slide creator media kit and brand pitch deck for [Creator / Brand Name] in the [Niche] niche. Include clean placeholders for: Bio & Mission, Audience Demographics, Key Stats (Followers, Reach, Engagement), Past Collaborations, Packages, and Contact CTA.'
+      },
+
+      // --- Magic Media & Thumbnails (4) ---
+      {
+        id: 5,
+        category: 'Magic Media & Thumbnails',
+        title: 'High-CTR YouTube Thumbnail Background',
+        tip: 'Keep the left half clean so your big bold headline pops with zero clutter.',
+        tags: ['#Thumbnail', '#YouTube', '#MagicMedia'],
+        prompt: 'Futuristic glowing [Central Object, e.g., translucent 3D brain or laptop emitting holographic icons] positioned on the right third of the frame, dramatic cyan and purple rim lighting, dark navy clean negative space on the left half for bold thumbnail text, ultra-sharp commercial 3D render, 16:9.'
+      },
+      {
+        id: 6,
+        category: 'Magic Media & Thumbnails',
+        title: '3D Glassmorphism Icon Set',
+        tip: 'Generate matching icons with identical lighting so your carousels look cohesive.',
+        tags: ['#3DIcons', '#Glassmorphism', '#Assets'],
+        prompt: 'Minimalist 3D glossy glass icon of [Object, e.g., rocket ship / lightbulb / magnifying glass] with soft neon cyan and violet inner glow, smooth rounded edges, floating centered on a solid dark navy (#060d1f) background for easy background removal, clean studio lighting.'
+      },
+      {
+        id: 7,
+        category: 'Magic Media & Thumbnails',
+        title: 'Minimalist Product Hero Backdrop',
+        tip: 'Combine with Canva Background Remover to drop your real product right on top.',
+        tags: ['#Product', '#Backdrop', '#Ecommerce'],
+        prompt: 'Empty minimalist circular stone podium centered in a sleek studio environment, soft angled window sunbeams casting subtle shadows, [Color Palette, e.g., cool slate blue and warm beige] gradient backdrop, crisp shallow depth of field, clean space on podium for a product photo.'
+      },
+      {
+        id: 8,
+        category: 'Magic Media & Thumbnails',
+        title: 'Abstract Neon Carousel Background',
+        tip: 'Set transparency to 40% behind white text for effortless readability.',
+        tags: ['#Background', '#Neon', '#Texture'],
+        prompt: 'Subtle abstract dark tech background with deep navy base (#060d1f), soft blurred electric cyan and royal purple radial light gradients in opposite corners, ultra-faint geometric grid lines, clean open center area designed for crisp white typography.'
+      },
+
+      // --- Magic Write & Copy (4) ---
+      {
+        id: 9,
+        category: 'Magic Write & Copy',
+        title: 'Viral Carousel Hook & Slide Script',
+        tip: 'Run this inside Canva Docs first, then hit "Convert to Presentation".',
+        tags: ['#MagicWrite', '#Hooks', '#Script'],
+        prompt: 'Write a punchy 7-slide Instagram carousel script about [Topic] for [Audience]. Slide 1: a scroll-stopping curiosity hook (under 8 words). Slides 2–6: one actionable tip per slide with a bold headline (max 6 words) and 1-sentence explanation (max 18 words). Slide 7: clear Save & Follow CTA.'
+      },
+      {
+        id: 10,
+        category: 'Magic Write & Copy',
+        title: 'Short-Form Caption + CTA Generator',
+        tip: 'Use the first line as a mini-hook before Instagram’s "more" fold.',
+        tags: ['#Captions', '#Copywriting', '#CTA'],
+        prompt: 'Write 3 Instagram caption options for a post about [Post Topic]. Include: (1) a 1-line hook that sparks curiosity, (2) 3 short bullet takeaways, (3) a question that drives comments, and (4) 5 niche-relevant hashtags. Keep the tone friendly, practical, and zero fluff.'
+      },
+      {
+        id: 11,
+        category: 'Magic Write & Copy',
+        title: 'Headline Punch-Up (10 Variations)',
+        tip: 'Highlight weak text in any Canva box and run Magic Write → Rewrite.',
+        tags: ['#Headlines', '#Rewrite', '#Thumbnails'],
+        prompt: 'Rewrite this boring headline "[Paste Weak Headline]" into 10 punchy, high-curiosity variations (each under 7 words) tailored for YouTube thumbnails and Instagram carousel covers. Mix number-based, contrarian, and "how-to" angles.'
+      },
+      {
+        id: 12,
+        category: 'Magic Write & Copy',
+        title: 'Long Blog Post → 5 Slide Takeaways',
+        tip: 'Paste a newsletter or article into Canva Magic Write to repurpose instantly.',
+        tags: ['#Repurpose', '#Summarize', '#MagicWrite'],
+        prompt: 'Distill the article below into 5 bite-sized visual slide points for a social media graphic. Keep each bullet under 15 words, start every point with a strong action verb, and highlight the single best stat or quote for a featured pull-quote graphic.'
+      },
+
+      // --- Magic Edit & Grab (4) ---
+      {
+        id: 13,
+        category: 'Magic Edit & Grab',
+        title: 'Wardrobe & Outfit Swap (Magic Edit)',
+        tip: 'Brush only over the shirt/jacket area before entering this prompt.',
+        tags: ['#MagicEdit', '#Portrait', '#Swap'],
+        prompt: 'Replace the brushed clothing with a crisp [Garment, e.g., matte black minimalist crewneck sweater or tailored dark navy blazer] featuring realistic fabric folds, matching the exact natural lighting and shadows of the original photo.'
+      },
+      {
+        id: 14,
+        category: 'Magic Edit & Grab',
+        title: 'Prop Addition on Desk/Scene (Magic Edit)',
+        tip: 'Brush a small spot beside your subject to add context props naturally.',
+        tags: ['#MagicEdit', '#Props', '#Lifestyle'],
+        prompt: 'Add a [Object, e.g., sleek matte black coffee mug with subtle steam and a glowing wireless mouse] resting naturally on the brushed desk surface, matching the camera angle, soft side lighting, and realistic contact shadows.'
+      },
+      {
+        id: 15,
+        category: 'Magic Edit & Grab',
+        title: 'Grab Text + Replace Design Copy',
+        tip: 'Use Canva Magic Grab Text on any flat PNG screenshot to make text editable.',
+        tags: ['#MagicGrab', '#Editable', '#Shortcut'],
+        prompt: 'Workflow shortcut: Select uploaded graphic → Edit Photo → Grab Text → Swap existing headline to "[New Headline]" using your Brand Kit font → Resize slightly larger for mobile readability → Export PNG at 2x resolution.'
+      },
+      {
+        id: 16,
+        category: 'Magic Edit & Grab',
+        title: 'Seamless Background Scene Extension',
+        tip: 'Use Magic Expand when converting a 1:1 photo into a 16:9 thumbnail or 9:16 Reel.',
+        tags: ['#MagicExpand', '#Resize', '#Outpaint'],
+        prompt: 'Select photo → Edit Photo → Magic Expand → Choose [16:9 / 9:16 / Full Page] → Extend the surrounding [Environment, e.g., dark moody studio wall and soft neon bokeh lights] seamlessly with matching depth of field and zero hard edges.'
+      },
+
+      // --- Social Graphics & Reels (4) ---
+      {
+        id: 17,
+        category: 'Social Graphics & Reels',
+        title: 'Instagram Reel Cover (Safe-Zone Ready)',
+        tip: 'Keep all text inside the central 4:5 square so it looks clean on your profile grid.',
+        tags: ['#ReelCover', '#SafeZone', '#Instagram'],
+        prompt: 'Design a sleek vertical Instagram Reel cover (9:16) with all key text centered inside the middle 4:5 safe zone. Background: dark navy with subtle cyan glow behind [Creator Subject]. Bold 2-line headline: "[Short Hook Headline]" in crisp white and bright yellow accent word.'
+      },
+      {
+        id: 18,
+        category: 'Social Graphics & Reels',
+        title: 'Viral Tweet / Quote Card Graphic',
+        tip: 'One of the fastest, highest-performing formats for Instagram and Threads.',
+        tags: ['#QuoteCard', '#Threads', '#Engagement'],
+        prompt: 'Create a minimalist dark-mode social post card (4:5) styled like a clean verified creator insight. Include circular avatar placeholder, name "[Your Name]", handle "[@handle]", large legible quote text, subtle thin cyan border, and small "Save this for later" footer.'
+      },
+      {
+        id: 19,
+        category: 'Social Graphics & Reels',
+        title: 'Story Poll & Q&A Interactive Template',
+        tip: 'Leave the bottom third blank so Instagram’s native poll sticker fits perfectly.',
+        tags: ['#Stories', '#Polls', '#Interactive'],
+        prompt: 'Design an eye-catching Instagram Story template (9:16) titled "[Quick Question for Audience]" with energetic gradient accents, arrow pointer directing attention downward, and a clean uncluttered lower third left open for an interactive Poll or Question sticker.'
+      },
+      {
+        id: 20,
+        category: 'Social Graphics & Reels',
+        title: 'YouTube Banner & Channel Art',
+        tip: 'Center logo and tagline strictly inside the narrow TV/mobile safe area.',
+        tags: ['#YouTubeBanner', '#Branding', '#Header'],
+        prompt: 'Create a modern tech-creator YouTube channel banner (2560x1440) with dark navy circuit-grid background and glowing cyan/purple edge accents. Strictly center the channel name "[Channel Name]", upload schedule "[e.g., New AI Videos Every Tuesday]", and clean mascot avatar inside the mobile safe zone.'
+      },
+
+      // --- Bulk Create & Shortcuts (4) ---
+      {
+        id: 21,
+        category: 'Bulk Create & Shortcuts',
+        title: '30 Days of Quotes CSV → Bulk Create',
+        tip: 'Upload the CSV into Canva’s Bulk Create app to generate 30 posts in 10 seconds.',
+        tags: ['#BulkCreate', '#CSV', '#30Days'],
+        prompt: 'Generate 30 short, punchy creator tips about [Niche/Topic] formatted strictly as a CSV table with 3 columns: Slide_Number, Headline (max 7 words), Tip_Text (max 18 words). No intro text or markdown fences so I can paste it straight into Canva Bulk Create.'
+      },
+      {
+        id: 22,
+        category: 'Bulk Create & Shortcuts',
+        title: 'Multi-Platform Resize via Magic Switch',
+        tip: 'Turn one finished 4:5 Instagram post into 4 sizes without redesigning.',
+        tags: ['#MagicSwitch', '#Repurpose', '#Fast'],
+        prompt: 'Shortcut checklist: Open finished [4:5 Carousel Cover] → Click Magic Switch → Select [Instagram Story 9:16, YouTube Thumbnail 16:9, LinkedIn Post 1:1, Pinterest Pin 2:3] → Click "Copy & resize" → Quickly nudge headline size for each crop.'
+      },
+      {
+        id: 23,
+        category: 'Bulk Create & Shortcuts',
+        title: 'Canva Keyboard Speed-Run Cheat Sheet',
+        tip: 'Memorize these 6 keys to design twice as fast on desktop.',
+        tags: ['#Shortcuts', '#Productivity', '#Speed'],
+        prompt: 'Essential Canva hotkeys: Press [T] for Text box, [R] for Rectangle, [C] for Circle, [L] for Line, [Ctrl/Cmd + D] to Duplicate with spacing, and [Alt/Option + Drag] to clone any element cleanly in alignment.'
+      },
+      {
+        id: 24,
+        category: 'Bulk Create & Shortcuts',
+        title: 'Reusable Carousel Master Template Checklist',
+        tip: 'Duplicate one locked master file every week to stay 100% consistent.',
+        tags: ['#Template', '#System', '#BrandKit'],
+        prompt: 'Set up one Master Carousel file with: (1) Saved Brand Kit fonts & hex palette, (2) Locked footer handle "[@handle]" & slide counter badge, (3) Pre-aligned margin guides (Shift + R), and (4) 3 reusable body layouts (List, Comparison, Quote) ready for Bulk Create.'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterPillsEl = document.getElementById('filterPills');
+    const promptsGridEl = document.getElementById('promptsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const promptCounterEl = document.getElementById('promptCounter');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyToastEl = document.getElementById('copyToast');
+
+    // Escape HTML entities safely
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Highlight [bracketed placeholders] in amber/yellow
+    function formatPromptHtml(promptText) {
+      const safe = escapeHtml(promptText);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="placeholder-token">[$1]</span>');
+    }
+
+    // Reliable iFrame/mobile-safe clipboard copy with execCommand fallback
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(fallbackCopy(text));
+          });
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Show toast notification
+    function showToast(message) {
+      copyToastEl.querySelector('span').textContent = message;
+      copyToastEl.classList.remove('hidden');
+      copyToastEl.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToastEl.classList.add('hidden');
+        copyToastEl.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    // Render category filter pills with dynamic counts
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === 'All'
+          ? PROMPTS.length
+          : PROMPTS.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#00e5ff] text-[#060d1f] shadow-lg shadow-cyan-400/25 transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/45 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="${isActive ? 'bg-[#060d1f]/15 text-[#060d1f]' : 'bg-white/10 text-slate-400'} px-1.5 py-0.5 rounded-md text-[11px]">${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilterPills();
+          renderPrompts();
+        });
+
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Filter prompts by active category and search query
+    function getFilteredPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROMPTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.tip,
+          item.prompt,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // Render prompt cards
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      promptCounterEl.textContent = `Showing ${filtered.length} of ${PROMPTS.length} prompts`;
+
+      if (filtered.length === 0) {
+        promptsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      promptsGridEl.innerHTML = filtered.map((item) => {
+        const badgeStyle = CATEGORY_STYLES[item.category] || 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35';
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs font-mono text-slate-400 print-muted">#${String(item.id).padStart(2, '0')}</span>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white leading-snug mb-1.5">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 print-muted leading-relaxed mb-4">
+                💡 ${escapeHtml(item.tip)}
+              </p>
+
+              <div class="prompt-box rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-xs sm:text-[13px] text-cyan-50/95 leading-relaxed whitespace-pre-wrap break-words">${formatPromptHtml(item.prompt)}</div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1 no-print">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `<span class="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded-md font-mono">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <button
+                type="button"
+                data-copy-id="${item.id}"
+                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Wire one-click copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.getAttribute('data-copy-id'));
+          const found = PROMPTS.find(p => p.id === id);
+          if (!found) return;
+
+          await copyTextToClipboard(found.prompt);
+          showToast('Prompt copied to clipboard!');
+
+          const originalHtml = btn.innerHTML;
+          const originalClass = btn.className;
+          btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+          btn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copied!</span>
+          `;
+
+          setTimeout(() => {
+            btn.className = originalClass;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderPrompts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInputEl.focus();
+      renderPrompts();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilterPills();
+      renderPrompts();
+    });
+
+    // Initialize
+    renderFilterPills();
+    renderPrompts();
+  </script>
+</body>
+</html>

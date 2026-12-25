@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookLM &amp; Study Workflows | @ai.world.tools</title>
+  <meta name="description" content="24 ready-to-copy NotebookLM and study workflow prompts to turn PDFs, YouTube videos, and lecture notes into podcasts, flashcards, and study guides. Free interactive guide by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.14);
+    }
+
+    /* Highlighted [placeholder] tokens inside prompt text */
+    .placeholder-token {
+      color: #ffd600;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.28);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      .placeholder-token {
+        color: #b45309 !important;
+        background: #fef3c7 !important;
+        border-color: #f59e0b !important;
+      }
+      h1, h2, h3 {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful SVG Robot Fallback -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">NotebookLM &amp; Study Workflows</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        Free Interactive Study Guide
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        NotebookLM &amp;
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          Study Workflows
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed">
+        Step-by-step setups and copy-paste prompts to turn <strong class="text-white">PDFs, YouTube videos, and lecture notes</strong> into audio podcasts, flashcards, and exam-ready study guides.
+      </p>
+    </section>
+
+    <!-- 4-Step Study Pipeline Banner -->
+    <section class="mb-8 sm:mb-10">
+      <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              🎧
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                4-Step Study Pipeline
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">Follow this loop to master any textbook or course faster.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">[1. Upload Sources]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/35">[2. Generate Audio Overview]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">[3. Build Study Guide &amp; Flashcards]</span>
+            <span class="text-slate-400 font-sans">→</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">[4. Test &amp; Revise]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Counter Controls -->
+    <section class="mb-8 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search workflows (e.g., PDF, YouTube, podcast, flashcards, quiz, exam, Anki)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-[#091532]/90 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/25 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="shrink-0 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="promptCounter">Showing 24 of 24 prompts</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Prompt Cards Grid -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-cyan-400/30 bg-[#091532]/60 mt-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-xl font-bold text-white mb-2">No matching prompts found</h3>
+      <p class="text-slate-400 text-sm mb-5">Try a broader keyword or switch back to the <strong>All</strong> category.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="px-5 py-2.5 rounded-xl font-bold text-sm text-[#060d1f] bg-[#00e5ff] hover:brightness-110 transition cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Categories for filter pills
+    const CATEGORIES = [
+      'All',
+      'PDFs & Textbooks',
+      'YouTube & Lectures',
+      'Audio Podcasts',
+      'Flashcards & Quizzes',
+      'Study Guides & Synthesis',
+      'Exam Prep'
+    ];
+
+    // Badge color styles per category
+    const CATEGORY_STYLES = {
+      'PDFs & Textbooks': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35',
+      'YouTube & Lectures': 'bg-pink-500/15 text-pink-300 border-pink-400/35',
+      'Audio Podcasts': 'bg-purple-500/15 text-purple-300 border-purple-400/35',
+      'Flashcards & Quizzes': 'bg-amber-500/15 text-[#ffd600] border-amber-400/35',
+      'Study Guides & Synthesis': 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+      'Exam Prep': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
+    };
+
+    // 24 curated NotebookLM & Study Workflow prompts (4 per category)
+    const PROMPTS = [
+      // --- PDFs & Textbooks (4) ---
+      {
+        id: 1,
+        category: 'PDFs & Textbooks',
+        title: 'Chapter-by-Chapter Core Concept Extractor',
+        tip: 'Upload the full PDF chapter first so NotebookLM cites exact pages.',
+        tags: ['PDF', 'Textbook', 'Citations'],
+        prompt: 'Using only the uploaded [PDF / Textbook Chapter], extract the 7 most important concepts. For each concept, provide: (1) a 2-sentence plain-English definition, (2) one concrete example from the text, and (3) the exact section or citation where it appears. Flag any formulas or terms students commonly confuse.'
+      },
+      {
+        id: 2,
+        category: 'PDFs & Textbooks',
+        title: 'Dense Research Paper Simplifier (ELI12)',
+        tip: 'Turns academic jargon into intuitive mental models in seconds.',
+        tags: ['Research', 'PDF', 'Beginner'],
+        prompt: 'Read [Paper Title] in my sources and break it down in three layers: (1) a 3-sentence TL;DR a 12-year-old can understand, (2) the methodology and main findings in bullet points, and (3) 3 limitations or unanswered questions mentioned by the authors. Stick strictly to the source.'
+      },
+      {
+        id: 3,
+        category: 'PDFs & Textbooks',
+        title: 'Master Glossary & Formula Sheet Builder',
+        tip: 'Pin this output as a saved Note inside NotebookLM for quick revision.',
+        tags: ['Glossary', 'Formulas', 'Table'],
+        prompt: 'Create a complete Markdown table glossary of every bolded term, acronym, and formula across [Uploaded PDF Sources]. Columns: Term / Symbol | Plain-English Meaning | When to Use It | Citation. Sort alphabetically so I can print it as a 1-page reference sheet.'
+      },
+      {
+        id: 4,
+        category: 'PDFs & Textbooks',
+        title: 'Contradiction & Key Debate Finder',
+        tip: 'Best when uploading multiple PDFs or articles on the same topic.',
+        tags: ['Multi-PDF', 'Analysis', 'Sources'],
+        prompt: 'Compare [Author/PDF A] and [Author/PDF B] across all uploaded sources. List where they strongly agree, where they directly contradict each other, and what evidence each source cites to support its claim. Format as a clean side-by-side comparison.'
+      },
+
+      // --- YouTube & Lectures (4) ---
+      {
+        id: 5,
+        category: 'YouTube & Lectures',
+        title: 'YouTube Lecture → Structured Cornell Notes',
+        tip: 'Paste the public YouTube URL directly as a source in NotebookLM.',
+        tags: ['YouTube', 'Cornell Notes', 'Summary'],
+        prompt: 'Convert the uploaded YouTube lecture [Video Title] into structured Cornell Notes. Include: (1) Cue Column with key questions, (2) Note Column with concise bullet takeaways and timestamps if mentioned, and (3) a 4-sentence Summary at the bottom answering the lecture’s main question.'
+      },
+      {
+        id: 6,
+        category: 'YouTube & Lectures',
+        title: 'Actionable Tutorial Step-by-Step Checklist',
+        tip: 'Skip rewatching 1-hour tutorials—extract the exact steps immediately.',
+        tags: ['YouTube', 'Checklist', 'Workflow'],
+        prompt: 'Turn this uploaded tutorial video [Video Title] into a numbered, step-by-step action checklist I can follow without rewatching the video. Highlight any tools, settings, common mistakes warned about, and exact values or shortcuts mentioned.'
+      },
+      {
+        id: 7,
+        category: 'YouTube & Lectures',
+        title: 'Raw Lecture Transcript Cleanup',
+        tip: 'Upload messy voice-to-text transcripts or class recordings.',
+        tags: ['Transcript', 'Cleanup', 'Notes'],
+        prompt: 'Organize the uploaded raw lecture notes from [Class / Date] into a clean, logical outline. Remove filler words and tangents, group related ideas under clear headings, and highlight every point where the professor said something like "this will be on the exam" or "remember this."'
+      },
+      {
+        id: 8,
+        category: 'YouTube & Lectures',
+        title: 'Multi-Video Playlist Synthesizer',
+        tip: 'Add 3–5 YouTube lectures on the same skill to build one master guide.',
+        tags: ['Playlist', 'YouTube', 'Synthesis'],
+        prompt: 'Synthesize the key frameworks taught across all uploaded videos about [Topic]. Identify the 5 core principles every speaker emphasizes, note 2 unique tips that only appear in one video, and recommend the best logical order to practice them.'
+      },
+
+      // --- Audio Podcasts (4) ---
+      {
+        id: 9,
+        category: 'Audio Podcasts',
+        title: 'Deep-Dive Audio Overview Custom Focus',
+        tip: 'Paste this into NotebookLM’s "Customize" box before generating the podcast.',
+        tags: ['Audio Overview', 'Podcast', 'Customize'],
+        prompt: 'Focus this Audio Overview strictly on [Specific Chapter or Topic, e.g., Chapters 3 & 4]. Have the two hosts debate the pros and cons using everyday analogies, spend extra time clarifying [Hard Concept], and wrap up with a quick 60-second rapid-fire recap of the 5 most testable facts.'
+      },
+      {
+        id: 10,
+        category: 'Audio Podcasts',
+        title: 'Beginner-Friendly Commute Episode',
+        tip: 'Perfect for listening on the bus, gym, or walk before a big class.',
+        tags: ['Podcast', 'Beginner', 'Commute'],
+        prompt: 'Create an engaging, beginner-friendly audio discussion explaining [Topic] from my uploaded sources as if talking to someone hearing it for the first time. Avoid unexplained jargon, use memorable real-world stories, and pause verbally to reinforce the 3 biggest takeaways.'
+      },
+      {
+        id: 11,
+        category: 'Audio Podcasts',
+        title: 'Interactive Tutor "Join In" Follow-Up',
+        tip: 'Use after listening to an Audio Overview when something still feels fuzzy.',
+        tags: ['Interactive', 'Audio', 'Clarify'],
+        prompt: 'Based on our sources for [Topic], pretend we just finished a podcast episode. Give me 3 thought-provoking follow-up questions a curious listener would ask next, then answer each question clearly in a conversational tone with direct citations.'
+      },
+      {
+        id: 12,
+        category: 'Audio Podcasts',
+        title: 'Executive Briefing (5-Minute Style)',
+        tip: 'Strips away fluff so you absorb core decisions and numbers fast.',
+        tags: ['Podcast', 'Briefing', 'Fast'],
+        prompt: 'Focus this Audio Overview like a tight, high-signal 5-minute executive briefing on [Report / Subject]. Skip introductory small talk, prioritize key statistics, cause-and-effect findings, and finish with the 3 most actionable conclusions from the uploaded documents.'
+      },
+
+      // --- Flashcards & Quizzes (4) ---
+      {
+        id: 13,
+        category: 'Flashcards & Quizzes',
+        title: 'Anki / Quizlet CSV Flashcard Generator',
+        tip: 'Copy the output into a .csv file and import straight into Anki or Quizlet.',
+        tags: ['Anki', 'Quizlet', 'CSV'],
+        prompt: 'Using only my uploaded sources on [Topic], generate 20 high-yield flashcards formatted strictly as CSV (Question,Answer) with no extra intro text. Focus on definitions, cause-and-effect relationships, dates, and comparisons likely to appear on an exam.'
+      },
+      {
+        id: 14,
+        category: 'Flashcards & Quizzes',
+        title: 'Active Recall Q&A Drill (No Spoilers)',
+        tip: 'Forces your brain to retrieve answers before peeking.',
+        tags: ['Active Recall', 'Quiz', 'Drill'],
+        prompt: 'Quiz me on [Topic / Chapter] one question at a time using active recall. Mix conceptual, application, and "explain why" questions. Wait for my answer before revealing the correct answer from the sources, grade my response out of 10, and explain what I missed.'
+      },
+      {
+        id: 15,
+        category: 'Flashcards & Quizzes',
+        title: 'Hard Multiple-Choice Trap Detector',
+        tip: 'Trains you to spot sneaky distractors on standardized tests.',
+        tags: ['MCQ', 'Traps', 'Practice'],
+        prompt: 'Generate 10 challenging multiple-choice questions based on [Uploaded Sources]. Include realistic, sneaky distractor options based on common misconceptions. Put the answer key at the very bottom with a 1-sentence explanation citing why each wrong option is incorrect.'
+      },
+      {
+        id: 16,
+        category: 'Flashcards & Quizzes',
+        title: 'Feynman Technique Concept Checker',
+        tip: 'The fastest way to catch fake understanding before exam day.',
+        tags: ['Feynman', 'Recall', 'Check'],
+        prompt: 'I am going to explain [Hard Concept] in my own words below: "[Paste Your Rough Explanation]". Compare my explanation strictly against my uploaded sources. Point out (1) what I got right, (2) any inaccuracies or missing steps, and (3) a crisp 2-sentence upgrade I should memorize.'
+      },
+
+      // --- Study Guides & Synthesis (4) ---
+      {
+        id: 17,
+        category: 'Study Guides & Synthesis',
+        title: '1-Page Visual Mind-Map Outline',
+        tip: 'Copy into Excalidraw, Notion, or Miro for instant visual recall.',
+        tags: ['Mind Map', 'Outline', 'Visual'],
+        prompt: 'Organize all uploaded sources on [Course / Topic] into a hierarchical indented mind-map outline (up to 4 levels deep). Start with the single central thesis, branch into major themes, then key mechanisms, then concrete examples.'
+      },
+      {
+        id: 18,
+        category: 'Study Guides & Synthesis',
+        title: 'Cross-Source Timeline Builder',
+        tip: 'Essential for history, law, product launches, and multi-week courses.',
+        tags: ['Timeline', 'Dates', 'Synthesis'],
+        prompt: 'Extract every important date, milestone, and sequence of events across all uploaded sources for [Topic]. Present them chronologically as a clean Markdown table: Date / Phase | Event | Why It Matters | Source Citation.'
+      },
+      {
+        id: 19,
+        category: 'Study Guides & Synthesis',
+        title: 'Analogy & Memory Hook Generator',
+        tip: 'Turns dry, forgettable facts into vivid sticky mental pictures.',
+        tags: ['Analogies', 'Memory', 'Hooks'],
+        prompt: 'Take the 8 hardest or most abstract concepts from [Uploaded Sources] and create a memorable everyday analogy or acronym mnemonic for each one. Keep every analogy scientifically/factually accurate to the source material.'
+      },
+      {
+        id: 20,
+        category: 'Study Guides & Synthesis',
+        title: 'Executive Study Guide & FAQ Doc',
+        tip: 'Great for group study sessions where everyone shares one master doc.',
+        tags: ['Study Guide', 'FAQ', 'Group'],
+        prompt: 'Build a comprehensive Study Guide from all uploaded sources on [Topic]. Include: (1) Big-Picture Overview, (2) Top 10 Must-Know Facts, (3) 5 Frequently Asked Confusing Questions with clear cited answers, and (4) Recommended Order of Review.'
+      },
+
+      // --- Exam Prep (4) ---
+      {
+        id: 21,
+        category: 'Exam Prep',
+        title: '7-Day Reverse Exam Study Plan',
+        tip: 'Upload your syllabus + notes to get a realistic day-by-day schedule.',
+        tags: ['Schedule', 'Syllabus', '7-Day'],
+        prompt: 'My exam on [Subject] is in 7 days and I can study [Number] hours per day. Using the uploaded syllabus and chapters, create a day-by-day study plan that balances learning new material early, Audio Overview review on the go, and active recall practice tests on Days 5–7.'
+      },
+      {
+        id: 22,
+        category: 'Exam Prep',
+        title: 'Mock Short-Answer & Essay Grader',
+        tip: 'Paste your practice essay and let NotebookLM score it using your rubric.',
+        tags: ['Essay', 'Rubric', 'Feedback'],
+        prompt: 'Grade my practice answer below strictly using the concepts and rubric in my uploaded sources. Give me: (1) Estimated Score, (2) Strongest Points Cited Correctly, (3) Missing Key Terms or Arguments, and (4) How to rewrite it for full marks.\n\nQuestion: [Paste Question]\nMy Answer: [Paste Answer]'
+      },
+      {
+        id: 23,
+        category: 'Exam Prep',
+        title: 'Night-Before "Cheat Sheet" (Top 20%)',
+        tip: 'Uses the Pareto 80/20 rule to calm pre-exam overwhelm.',
+        tags: ['80/20', 'Cram', 'Cheat Sheet'],
+        prompt: 'It is the night before my exam on [Subject]. Using only my uploaded sources, distill the absolute highest-yield 20% of concepts that drive 80% of typical exam questions. Keep it ultra-scannable with bold keywords, mini-lists, and zero fluff.'
+      },
+      {
+        id: 24,
+        category: 'Exam Prep',
+        title: 'Common Mistakes & Blind-Spot Audit',
+        tip: 'Find what students routinely mix up so you don’t lose easy marks.',
+        tags: ['Mistakes', 'Audit', 'Review'],
+        prompt: 'Review all uploaded lecture notes, slides, and practice questions for [Subject]. Identify the top 7 pairs of similar concepts students most frequently mix up (e.g., X vs. Y), explain the exact difference in 1 sentence each, and give a quick memory cue to keep them straight.'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterPillsEl = document.getElementById('filterPills');
+    const promptsGridEl = document.getElementById('promptsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const promptCounterEl = document.getElementById('promptCounter');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyToastEl = document.getElementById('copyToast');
+
+    // Escape HTML safely
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Highlight [bracketed placeholders] in amber
+    function formatPromptHtml(promptText) {
+      const safe = escapeHtml(promptText);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="placeholder-token">[$1]</span>');
+    }
+
+    // Reliable iFrame-safe clipboard copy with execCommand fallback
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(fallbackCopy(text));
+          });
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Toast notification
+    function showToast(message) {
+      copyToastEl.querySelector('span').textContent = message;
+      copyToastEl.classList.remove('hidden');
+      copyToastEl.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToastEl.classList.add('hidden');
+        copyToastEl.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    // Render Category Filter Pills
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === 'All'
+          ? PROMPTS.length
+          : PROMPTS.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#00e5ff] text-[#060d1f] shadow-lg shadow-cyan-400/25 transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/45 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="${isActive ? 'bg-[#060d1f]/15 text-[#060d1f]' : 'bg-white/10 text-slate-400'} px-1.5 py-0.5 rounded-md text-[11px]">${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilterPills();
+          renderPrompts();
+        });
+
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Filter logic
+    function getFilteredPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROMPTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.tip,
+          item.prompt,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // Render Prompt Cards
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      promptCounterEl.textContent = `Showing ${filtered.length} of ${PROMPTS.length} prompts`;
+
+      if (filtered.length === 0) {
+        promptsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      promptsGridEl.innerHTML = filtered.map((item) => {
+        const badgeStyle = CATEGORY_STYLES[item.category] || 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35';
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs font-mono text-slate-400 print-muted">#${String(item.id).padStart(2, '0')}</span>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white leading-snug mb-1.5">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 print-muted leading-relaxed mb-4">
+                💡 ${escapeHtml(item.tip)}
+              </p>
+
+              <div class="prompt-box rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-xs sm:text-[13px] text-cyan-50/95 leading-relaxed whitespace-pre-wrap break-words">${formatPromptHtml(item.prompt)}</div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1 no-print">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `<span class="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded-md font-mono">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <button
+                type="button"
+                data-copy-id="${item.id}"
+                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.getAttribute('data-copy-id'));
+          const found = PROMPTS.find(p => p.id === id);
+          if (!found) return;
+
+          await copyTextToClipboard(found.prompt);
+          showToast('Prompt copied to clipboard!');
+
+          const originalHtml = btn.innerHTML;
+          const originalClass = btn.className;
+          btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+          btn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copied!</span>
+          `;
+
+          setTimeout(() => {
+            btn.className = originalClass;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderPrompts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInputEl.focus();
+      renderPrompts();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilterPills();
+      renderPrompts();
+    });
+
+    // Initialize
+    renderFilterPills();
+    renderPrompts();
+  </script>
+</body>
+</html>

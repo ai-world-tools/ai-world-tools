@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Deep-Thinking &amp; Writing Prompts | @ai.world.tools</title>
+  <meta name="description" content="36 copy-paste Claude prompts for long-form writing, multi-document analysis, editing, and structured brainstorming workflows. Free interactive guide by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#050b1f',
+            brandBlue: '#07122e',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #050b1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(0, 229, 255, 0.08), transparent 45%),
+        linear-gradient(180deg, #050b1f 0%, #07122e 50%, #050b1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-board grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(13, 27, 60, 0.88) 0%, rgba(8, 17, 41, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), 0 0 20px rgba(0, 229, 255, 0.14);
+    }
+
+    /* Highlighted [placeholder] tokens inside prompt text */
+    .placeholder-token {
+      color: #ffd600;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.3);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Highlighted XML tag tokens like <context>, <task>, <draft>, <examples> */
+    .xml-token {
+      color: #00e5ff;
+      background: rgba(0, 229, 255, 0.11);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050b1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      .placeholder-token {
+        color: #b45309 !important;
+        background: #fef3c7 !important;
+        border-color: #f59e0b !important;
+      }
+      .xml-token {
+        color: #0369a1 !important;
+        background: #e0f2fe !important;
+        border-color: #38bdf8 !important;
+      }
+      h1, h2, h3 {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+      .framework-banner {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .framework-pill {
+        background: #eef2ff !important;
+        color: #1e293b !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#050b1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#050b1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful Inline SVG Cute Smiling White Robot Mascot Fallback -->
+          <div class="hidden w-full h-full rounded-full bg-[#050b1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#ffffff"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#050b1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M26 34 Q32 38 38 34" stroke="#00e5ff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#050b1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">Claude Deep-Thinking &amp; Writing Prompts</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-purple-500/15 text-purple-300 border border-purple-400/35 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        Free Interactive Prompt Guide
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        Claude Deep-Thinking &amp;
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          Writing Prompts
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed">
+        Long-form writing, multi-document analysis, and structured brainstorming workflows with one-click copy buttons —
+        <span class="text-[#ffd600] font-semibold">36 copy-paste prompts</span> ready to use.
+      </p>
+    </section>
+
+    <!-- Highlighted Claude Prompting Framework Banner -->
+    <section class="mb-8 sm:mb-10">
+      <div class="framework-banner rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              ⚡
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                Claude Prompting Framework
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">4 core rules for sharper reasoning, cleaner drafts, and zero ambiguity.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs font-semibold">
+            <div class="framework-pill px-3 py-2 rounded-xl bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">
+              <span class="font-mono block text-[11px] opacity-90">&lt;context&gt; &lt;task&gt; &lt;examples&gt;</span>
+              <span class="text-white/90 font-sans text-[11px]">Use XML Tags</span>
+            </div>
+            <div class="framework-pill px-3 py-2 rounded-xl bg-purple-500/15 text-purple-300 border border-purple-400/35">
+              <span class="font-bold block text-[11px]">1. Context First</span>
+              <span class="text-white/90 text-[11px]">Question &amp; task last</span>
+            </div>
+            <div class="framework-pill px-3 py-2 rounded-xl bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">
+              <span class="font-bold block text-[11px]">2. Explain the Why</span>
+              <span class="text-white/90 text-[11px]">Share purpose &amp; constraints</span>
+            </div>
+            <div class="framework-pill px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+              <span class="font-bold block text-[11px]">3. Positive Commands</span>
+              <span class="text-white/90 text-[11px]">Say what to do directly</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Counter Controls -->
+    <section class="mb-8 space-y-4 no-print">
+      <!-- Live Search Bar + Counter -->
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search prompts (e.g., XML, voice, outline, debate, rubric, synthesis, decision)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-[#091532]/90 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/25 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="shrink-0 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="promptCounter">Showing 36 of 36 prompts</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap gap-2">
+        <!-- Pills injected by JS -->
+      </div>
+    </section>
+
+    <!-- Prompt Cards Grid -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <!-- Cards injected by JS -->
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-cyan-400/30 bg-[#091532]/60 mt-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-xl font-bold text-white mb-2">No matching prompts found</h3>
+      <p class="text-slate-400 text-sm mb-5">Try a broader keyword or switch back to the <strong>All</strong> category.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="px-5 py-2.5 rounded-xl font-bold text-sm text-[#050b1f] bg-[#00e5ff] hover:brightness-110 transition cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#040917]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Categories matching the requested filter pills
+    const CATEGORIES = [
+      'All',
+      'Long-Form Writing',
+      'Deep Analysis',
+      'Brainstorming',
+      'Editing & Voice',
+      'Strategy & Decisions'
+    ];
+
+    // Badge color styles per category
+    const CATEGORY_STYLES = {
+      'Long-Form Writing': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35',
+      'Deep Analysis': 'bg-purple-500/15 text-purple-300 border-purple-400/35',
+      'Brainstorming': 'bg-amber-500/15 text-[#ffd600] border-amber-400/35',
+      'Editing & Voice': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+      'Strategy & Decisions': 'bg-pink-500/15 text-pink-300 border-pink-400/35'
+    };
+
+    // 36 curated Claude Deep-Thinking & Writing prompts across all 5 categories
+    const PROMPTS = [
+      // --- Long-Form Writing (8) ---
+      {
+        id: 1,
+        category: 'Long-Form Writing',
+        title: 'Outline-to-Draft Engine',
+        tip: 'Approving the outline first keeps long articles focused and cohesive.',
+        tags: ['outline', 'article', 'xml', 'long-form'],
+        prompt: '<context>\n[Insert rough notes, target audience, and single core takeaway]\n</context>\n\n<task>\nCreate a detailed outline for a [word count]-word article on [topic]. For each section, include the central claim, one concrete example, and a smooth transition sentence to the next section. Pause and wait for my approval before drafting.\n</task>'
+      },
+      {
+        id: 2,
+        category: 'Long-Form Writing',
+        title: 'Hook & Opening Paragraph Workshop',
+        tip: 'Generates 5 distinct entry angles so your first 3 lines hold attention.',
+        tags: ['hook', 'intro', 'essay', 'newsletter'],
+        prompt: '<context>\nTopic: [topic]\nAudience: [who is reading]\nWhy it matters: [stakes or problem]\n</context>\n\n<task>\nWrite 5 different opening paragraphs (under 60 words each) using these angles: a surprising statistic, a relatable mistake, a short vivid scene, a contrarian claim, and a direct question. Start every option straight inside the idea.\n</task>'
+      },
+      {
+        id: 3,
+        category: 'Long-Form Writing',
+        title: 'Narrative Case Study Builder',
+        tip: 'Turns messy project notes into a readable before-and-after story.',
+        tags: ['case study', 'storytelling', 'portfolio'],
+        prompt: '<context>\nClient/Project: [name]\nStarting challenge: [problem]\nActions taken: [steps]\nMeasured results: [metrics]\n</context>\n\n<task>\nTurn these notes into a clear, engaging case study using four sections: The Situation, The Turning Point, What We Built, and The Measurable Outcome. Write in crisp active prose suitable for a landing page.\n</task>'
+      },
+      {
+        id: 4,
+        category: 'Long-Form Writing',
+        title: 'Newsletter Issue Architect',
+        tip: 'Keeps weekly newsletters punchy and scannable on mobile screens.',
+        tags: ['newsletter', 'email', 'mobile'],
+        prompt: '<context>\n[Paste main insight, link, or notes for this week]\n</context>\n\n<task>\nDraft a [word count]-word newsletter issue on [topic]. Because most readers open emails on their phones, keep paragraphs to 1–3 sentences. Include a curiosity-driven subject line, a 2-sentence opener, 3 key takeaways, and one low-friction reply question at the end.\n</task>'
+      },
+      {
+        id: 5,
+        category: 'Long-Form Writing',
+        title: 'Essay Argument Strengthener',
+        tip: 'Best for opinion pieces, Substack posts, and thought leadership.',
+        tags: ['essay', 'argument', 'persuasion'],
+        prompt: '<draft>\n[Paste your essay outline or rough draft]\n</draft>\n\n<task>\nIdentify the central thesis and suggest 3 ways to deepen the argument: one counterargument to address fairly, one memorable real-world analogy, and one sharper concluding insight that stays with the reader.\n</task>'
+      },
+      {
+        id: 6,
+        category: 'Long-Form Writing',
+        title: 'Technical Concept to Story Guide',
+        tip: 'Makes complex engineering or AI topics effortless for beginners to read.',
+        tags: ['explainer', 'tutorial', 'technical'],
+        prompt: '<context>\nTopic: [complex topic]\nReader level: [beginner / intermediate]\nGoal: [what the reader should understand by the end]\n</context>\n\n<task>\nWrite an approachable explainer article using plain language, one anchoring analogy, and step-by-step subheadings. Define any technical term the first time it appears.\n</task>'
+      },
+      {
+        id: 7,
+        category: 'Long-Form Writing',
+        title: 'Multi-Part Video / Podcast Script',
+        tip: 'Built with natural spoken rhythm and retention cues.',
+        tags: ['script', 'youtube', 'podcast'],
+        prompt: '<context>\nTopic: [topic]\nTarget length: [e.g., 8 minutes]\nAudience: [target viewer]\n</context>\n\n<task>\nWrite a conversational video script with: a 15-second cold open hook, 3 structured story beats with visual/B-roll cues in [brackets], and a concise outro CTA. Keep sentences short so they sound natural when read aloud.\n</task>'
+      },
+      {
+        id: 8,
+        category: 'Long-Form Writing',
+        title: 'Executive Whitepaper Section Draft',
+        tip: 'Produces grounded, authoritative prose ready for leadership review.',
+        tags: ['whitepaper', 'report', 'b2b'],
+        prompt: '<context>\n[Paste research data, findings, and target reader]\n</context>\n\n<task>\nDraft the [Section Name] of an executive whitepaper. Lead with the main conclusion first, support each claim strictly with the facts inside <context>, and present key metrics in a concise summary table.\n</task>'
+      },
+
+      // --- Deep Analysis (7) ---
+      {
+        id: 9,
+        category: 'Deep Analysis',
+        title: 'Multi-Document Comparison',
+        tip: 'Context goes first so Claude weighs every detail before comparing.',
+        tags: ['documents', 'comparison', 'xml', 'synthesis'],
+        prompt: '<documents>\n<doc_1>\n[Paste source A]\n</doc_1>\n<doc_2>\n[Paste source B]\n</doc_2>\n</documents>\n\n<task>\nCompare these two documents carefully. List: (1) where they agree, (2) where they directly contradict each other, and (3) what important gap both leave out. If the text is insufficient to conclude something, state that clearly instead of guessing.\n</task>'
+      },
+      {
+        id: 10,
+        category: 'Deep Analysis',
+        title: 'Executive Decision Brief',
+        tip: 'Turns chaotic meeting transcripts into a clean 1-page summary.',
+        tags: ['brief', 'meeting', 'executive'],
+        prompt: '<context>\n[Paste meeting notes, data, or proposal]\n</context>\n\n<task>\nDistill this into a 1-page decision brief with 4 sections: Core Problem, Top 3 Options (with tradeoffs in a table), Key Risks, and Recommended Next Step. Include short direct quotes from <context> for every major claim.\n</task>'
+      },
+      {
+        id: 11,
+        category: 'Deep Analysis',
+        title: 'Rubric-Based Evaluation',
+        tip: 'Uses explicit evidence quotes so feedback is objective and actionable.',
+        tags: ['rubric', 'review', 'grading', 'analysis'],
+        prompt: '<draft>\n[Paste work sample, report, or proposal]\n</draft>\n\n<task>\nEvaluate this work against three criteria: [Criterion 1], [Criterion 2], and [Criterion 3]. Score each from 1–10, quote exact lines as evidence for every score, and list the top 3 highest-impact fixes in priority order.\n</task>'
+      },
+      {
+        id: 12,
+        category: 'Deep Analysis',
+        title: 'Hidden Assumptions Extractor',
+        tip: 'Catches blind spots hidden inside research papers or business plans.',
+        tags: ['assumptions', 'critical thinking', 'audit'],
+        prompt: '<context>\n[Paste argument, strategy memo, or article]\n</context>\n\n<task>\nExtract the 5 biggest unspoken assumptions this piece relies on to be true. For each assumption, explain what would break if it turned out to be false and propose one quick way to test it.\n</task>'
+      },
+      {
+        id: 13,
+        category: 'Deep Analysis',
+        title: 'Research Transcript Theme Coder',
+        tip: 'Ideal for user interviews, survey exports, and feedback logs.',
+        tags: ['interviews', 'ux', 'themes', 'synthesis'],
+        prompt: '<context>\n[Paste customer interviews, survey answers, or comments]\n</context>\n\n<task>\nGroup these responses into 4–6 recurring themes. For each theme, provide: frequency count, core insight, one representative verbatim quote, and a recommended product or content action.\n</task>'
+      },
+      {
+        id: 14,
+        category: 'Deep Analysis',
+        title: 'Root-Cause Diagnostic (5 Whys)',
+        tip: 'Moves past surface symptoms to fix the actual bottleneck.',
+        tags: ['diagnostic', 'problem solving', '5 whys'],
+        prompt: '<context>\nObserved problem: [describe issue]\nRelevant facts/metrics: [paste data]\n</context>\n\n<task>\nRun a structured "5 Whys" root-cause analysis on this issue. Separate confirmed causes from hypotheses we still need to verify, then recommend 2 immediate experiments to resolve the deepest root cause.\n</task>'
+      },
+      {
+        id: 15,
+        category: 'Deep Analysis',
+        title: 'Contract / Policy Plain-English Review',
+        tip: 'Highlights key obligations and risks before signing or asking a lawyer.',
+        tags: ['contract', 'policy', 'summary'],
+        prompt: '<context>\n[Paste agreement, terms, or policy text]\n</context>\n\n<task>\nSummarize this document in plain English for a non-lawyer. Highlight: key obligations, payment/renewal terms, termination clauses, and any unusual one-sided terms that deserve closer review.\n</task>'
+      },
+
+      // --- Brainstorming (7) ---
+      {
+        id: 16,
+        category: 'Brainstorming',
+        title: 'Reverse Brainstorming (Pre-Mortem)',
+        tip: 'Spotting how a project could fail reveals the smartest safeguards.',
+        tags: ['pre-mortem', 'risk', 'ideas'],
+        prompt: '<context>\nGoal / Project: [describe desired outcome]\nTimeline: [timeframe]\n</context>\n\n<task>\nFirst, brainstorm 10 realistic ways to guarantee this project fails completely. Then flip every failure mode into a concrete safeguard or action item I can execute this week.\n</task>'
+      },
+      {
+        id: 17,
+        category: 'Brainstorming',
+        title: 'First-Principles Reframe',
+        tip: 'Breaks away from cookie-cutter industry advice.',
+        tags: ['first principles', 'innovation', 'ideas'],
+        prompt: '<context>\nProblem or goal: [describe problem]\nCurrent standard approach: [what everyone does]\n</context>\n\n<task>\nBreak this down into its fundamental truths. Strip away industry habits and propose 3 unconventional approaches I could test, along with the smallest low-cost experiment for each.\n</task>'
+      },
+      {
+        id: 18,
+        category: 'Brainstorming',
+        title: 'Clarify Before Creating',
+        tip: 'Stops AI from guessing by letting it interview you first.',
+        tags: ['questions', 'clarify', 'planning'],
+        prompt: '<context>\nI want to build or write: [describe project idea]\n</context>\n\n<task>\nBefore generating any draft or plan, ask me the 5 sharpest clarifying questions that will eliminate ambiguity and shape the strongest possible final result.\n</task>'
+      },
+      {
+        id: 19,
+        category: 'Brainstorming',
+        title: '10x Content Angle Multiplier',
+        tip: 'Turns one single idea into a full week of multi-platform posts.',
+        tags: ['content', 'angles', 'instagram', 'linkedin'],
+        prompt: '<context>\nCore idea or lesson: [insert one idea]\nAudience: [target followers]\n</context>\n\n<task>\nMultiply this single idea into 8 fresh angles: a beginner guide, a common myth debunked, a step-by-step checklist, a personal story prompt, a comparison, a quick tip, a mistake to avoid, and a contrarian take.\n</task>'
+      },
+      {
+        id: 20,
+        category: 'Brainstorming',
+        title: 'Cross-Industry Analogy Generator',
+        tip: 'Borrows proven playbooks from completely unrelated fields.',
+        tags: ['analogy', 'creativity', 'strategy'],
+        prompt: '<context>\nChallenge I am facing: [describe challenge]\nMy industry: [industry]\n</context>\n\n<task>\nShow me how 4 completely different industries (for example: aviation, hospitality, gaming, or medicine) solved a similar problem. Translate each lesson into one practical idea I can apply this month.\n</task>'
+      },
+      {
+        id: 21,
+        category: 'Brainstorming',
+        title: 'Constraint-Driven Ideation',
+        tip: 'Tight constraints almost always trigger sharper, more creative ideas.',
+        tags: ['constraints', 'creativity', 'mvp'],
+        prompt: '<context>\nGoal: [describe what you want to launch or grow]\n</context>\n\n<task>\nGenerate 3 distinct solution sets under three different constraints: (1) zero budget and 48 hours, (2) a small budget and 2 weeks, and (3) no manual work after initial setup. Explain the key tradeoff of each.\n</task>'
+      },
+      {
+        id: 22,
+        category: 'Brainstorming',
+        title: 'Product Name & Positioning Sprint',
+        tip: 'Explores distinct brand directions instead of generic buzzwords.',
+        tags: ['branding', 'naming', 'positioning'],
+        prompt: '<context>\nProduct / Page description: [describe it]\nAudience: [who it serves]\nVibe: [e.g., sharp, playful, trustworthy]\n</context>\n\n<task>\nPropose 12 name ideas grouped into 3 styles: descriptive, metaphorical, and short invented words. For each top pick, include a 1-line tagline explaining its value clearly.\n</task>'
+      },
+
+      // --- Editing & Voice (7) ---
+      {
+        id: 23,
+        category: 'Editing & Voice',
+        title: 'Voice-Matched Rewrite',
+        tip: 'Give Claude real samples so it mirrors your natural rhythm.',
+        tags: ['voice', 'tone', 'rewrite', 'examples'],
+        prompt: '<examples>\n[Paste 1–2 paragraphs of your own writing]\n</examples>\n\n<draft>\n[Paste the draft you want rewritten]\n</draft>\n\n<task>\nRewrite <draft> to match the sentence rhythm, vocabulary, and direct tone of <examples>. Start directly with the core hook and keep every paragraph under 3 sentences.\n</task>'
+      },
+      {
+        id: 24,
+        category: 'Editing & Voice',
+        title: 'Ruthless Line-by-Line Editor',
+        tip: 'Pinpoints the exact sentences that slow your reader down.',
+        tags: ['editor', 'clarity', 'pacing', 'feedback'],
+        prompt: '<draft>\n[Paste your article, caption, or script]\n</draft>\n\n<task>\nAct as a sharp senior editor. Score this draft from 1–10 on clarity, pacing, and hook strength. List the 5 weakest sentences, explain why each drags, and provide a tighter rewrite for every one.\n</task>'
+      },
+      {
+        id: 25,
+        category: 'Editing & Voice',
+        title: 'Self-Critique & Polish Loop',
+        tip: 'Forces a built-in quality check before you see the final draft.',
+        tags: ['polish', 'self-critique', 'quality'],
+        prompt: '<context>\nFormat: [article / email / post]\nTopic: [topic]\nAudience: [audience]\n</context>\n\n<task>\nDraft this piece cleanly. Next, critique your own draft against three criteria: specificity, originality, and readability. Finally, deliver a revised final version that resolves every weakness you spotted.\n</task>'
+      },
+      {
+        id: 26,
+        category: 'Editing & Voice',
+        title: 'Tighten by 30% Without Losing Meaning',
+        tip: 'Turns bloated corporate drafts into crisp, readable prose.',
+        tags: ['concise', 'edit', 'tighten'],
+        prompt: '<draft>\n[Paste your long draft]\n</draft>\n\n<task>\nTighten this text by roughly 30% while keeping every core fact, nuance, and example intact. Replace passive phrasing with active verbs and flag the 3 biggest cuts you made.\n</task>'
+      },
+      {
+        id: 27,
+        category: 'Editing & Voice',
+        title: 'Tone Shift (3-Way Comparison)',
+        tip: 'Pick the exact energy you want before hitting Send or Publish.',
+        tags: ['tone', 'email', 'rewrite'],
+        prompt: '<draft>\n[Paste your message or paragraph]\n</draft>\n\n<task>\nRewrite this message in three distinct tones: (1) warm and conversational, (2) crisp and executive, and (3) persuasive and energetic. Keep the core ask identical across all three versions.\n</task>'
+      },
+      {
+        id: 28,
+        category: 'Editing & Voice',
+        title: 'Plain-Language De-Jargonizer',
+        tip: 'Perfect for documentation, onboarding guides, and landing pages.',
+        tags: ['clarity', 'plain english', 'ux writing'],
+        prompt: '<draft>\n[Paste technical or jargon-heavy text]\n</draft>\n\n<task>\nRewrite this in clear, everyday English so a smart 16-year-old understands it on the first read. Keep it accurate and respectful, and format key steps as a scannable list.\n</task>'
+      },
+      {
+        id: 29,
+        category: 'Editing & Voice',
+        title: 'AI-Pattern Cleanup Pass',
+        tip: 'Gives drafts a more grounded, human cadence and concrete detail.',
+        tags: ['humanize', 'voice', 'polish'],
+        prompt: '<draft>\n[Paste draft that feels overly generic or stiff]\n</draft>\n\n<task>\nRewrite this draft to sound grounded, specific, and unmistakably human. Vary sentence length naturally, replace vague claims with concrete phrasing, and cut repetitive transition words.\n</task>'
+      },
+
+      // --- Strategy & Decisions (7) ---
+      {
+        id: 30,
+        category: 'Strategy & Decisions',
+        title: 'Multi-Persona Debate',
+        tip: 'Exposes blind spots before you commit to a big fork in the road.',
+        tags: ['debate', 'decision', 'personas'],
+        prompt: '<context>\nDecision: Choosing between [Option A] and [Option B]\nConstraints: [budget, timeline, goals]\n</context>\n\n<task>\nSimulate a focused debate between three perspectives: a pragmatic CFO, a growth-focused marketer, and a skeptical customer. Have each expose the blind spots of the others, then synthesize one practical verdict.\n</task>'
+      },
+      {
+        id: 31,
+        category: 'Strategy & Decisions',
+        title: "Devil's Advocate Stress Test",
+        tip: 'Run this on any pitch deck, launch plan, or pricing change.',
+        tags: ['stress test', 'risk', 'pitch'],
+        prompt: '<proposal>\n[Paste your plan, pitch, or strategy]\n</proposal>\n\n<task>\nStress-test this plan ruthlessly. Identify the 5 most likely failure modes, the hidden assumption driving each risk, and one concrete validation step I can run before spending serious money.\n</task>'
+      },
+      {
+        id: 32,
+        category: 'Strategy & Decisions',
+        title: 'Weighted Decision Matrix',
+        tip: 'Turns gut-feel tradeoffs into a transparent scoring table.',
+        tags: ['matrix', 'table', 'decision'],
+        prompt: '<context>\nOptions: [Option A], [Option B], [Option C]\nPriorities: [Criterion 1, Criterion 2, Criterion 3, Criterion 4]\n</context>\n\n<task>\nCreate a weighted decision matrix in a Markdown table. Assign sensible weights totaling 100%, score each option from 1–5 with a brief rationale, calculate weighted totals, and note what would change the winner.\n</task>'
+      },
+      {
+        id: 33,
+        category: 'Strategy & Decisions',
+        title: '90-Day Execution Roadmap',
+        tip: 'Breaks an overwhelming big goal into weekly wins.',
+        tags: ['roadmap', 'planning', 'milestones'],
+        prompt: '<context>\nGoal: [90-day objective]\nWeekly hours available: [hours]\nCurrent starting point: [brief status]\n</context>\n\n<task>\nBuild a realistic 90-day roadmap broken into three 30-day phases: Foundation, Momentum, and Optimization. List weekly deliverables, a single metric to track per phase, and the biggest distraction to protect against.\n</task>'
+      },
+      {
+        id: 34,
+        category: 'Strategy & Decisions',
+        title: 'Reversible vs. Irreversible Filter',
+        tip: 'Helps you move fast on low-risk choices and slow down on big bets.',
+        tags: ['speed', 'risk', 'framework'],
+        prompt: '<context>\n[List 3–6 upcoming decisions you are stuck on]\n</context>\n\n<task>\nClassify each decision as either a "Two-Way Door" (easily reversible) or a "One-Way Door" (hard to reverse). For Two-Way Doors, recommend the fastest test to make today; for One-Way Doors, list the exact information needed before deciding.\n</task>'
+      },
+      {
+        id: 35,
+        category: 'Strategy & Decisions',
+        title: 'Stakeholder Objection Prep',
+        tip: 'Walk into client calls, pitches, or reviews prepared for pushback.',
+        tags: ['negotiation', 'pitch', 'objections'],
+        prompt: '<context>\nMy proposal: [describe pitch or ask]\nAudience: [boss / client / investor]\n</context>\n\n<task>\nPredict the 5 toughest objections this audience is most likely to raise. For each objection, write a calm, evidence-backed response and one follow-up question that moves the conversation forward.\n</task>'
+      },
+      {
+        id: 36,
+        category: 'Strategy & Decisions',
+        title: 'Prioritization Triage (Impact vs. Effort)',
+        tip: 'Clears a cluttered to-do list down to the 20% that moves the needle.',
+        tags: ['prioritize', 'productivity', 'focus'],
+        prompt: '<context>\nCurrent tasks/ideas:\n[Paste your messy list]\nPrimary goal for the next 30 days: [goal]\n</context>\n\n<task>\nSort every item into four quadrants: High Impact / Low Effort (Do Now), High Impact / High Effort (Schedule), Low Impact / Low Effort (Batch or Delegate), and Low Impact / High Effort (Drop). Explain your top 2 immediate picks.\n</task>'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterPillsEl = document.getElementById('filterPills');
+    const promptsGridEl = document.getElementById('promptsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const promptCounterEl = document.getElementById('promptCounter');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyToastEl = document.getElementById('copyToast');
+
+    // Escape HTML entities safely
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Highlight XML tags (<context>, </task>, etc.) in cyan and [placeholders] in amber
+    function formatPromptHtml(promptText) {
+      let safe = escapeHtml(promptText);
+      // Highlight XML-style tags first (escaped as &lt;...&gt;)
+      safe = safe.replace(/(&lt;\/?[a-zA-Z0-9_]+&gt;)/g, '<span class="xml-token">$1</span>');
+      // Highlight [bracketed placeholders]
+      safe = safe.replace(/\[([^\]]+)\]/g, '<span class="placeholder-token">[$1]</span>');
+      return safe;
+    }
+
+    // Reliable clipboard copy with iFrame-safe execCommand fallback
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(fallbackCopy(text));
+          });
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Show temporary toast
+    function showToast(message) {
+      copyToastEl.querySelector('span').textContent = message;
+      copyToastEl.classList.remove('hidden');
+      copyToastEl.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToastEl.classList.add('hidden');
+        copyToastEl.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    // Render Category Filter Pills
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === 'All'
+          ? PROMPTS.length
+          : PROMPTS.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#00e5ff] text-[#050b1f] shadow-lg shadow-cyan-400/25 transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/45 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="${isActive ? 'bg-[#050b1f]/15 text-[#050b1f]' : 'bg-white/10 text-slate-400'} px-1.5 py-0.5 rounded-md text-[11px]">${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilterPills();
+          renderPrompts();
+        });
+
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Filter prompts based on active category & search query
+    function getFilteredPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROMPTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.tip,
+          item.prompt,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // Render Prompt Cards
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      promptCounterEl.textContent = `Showing ${filtered.length} of ${PROMPTS.length} prompts`;
+
+      if (filtered.length === 0) {
+        promptsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      promptsGridEl.innerHTML = filtered.map((item) => {
+        const badgeStyle = CATEGORY_STYLES[item.category] || 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35';
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <!-- Card Top Row -->
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs font-mono text-slate-400 print-muted">#${String(item.id).padStart(2, '0')}</span>
+              </div>
+
+              <!-- Title & Tip -->
+              <h3 class="text-lg font-extrabold text-white leading-snug mb-1.5">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 print-muted leading-relaxed mb-4">
+                💡 ${escapeHtml(item.tip)}
+              </p>
+
+              <!-- Prompt Box -->
+              <div class="prompt-box rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-xs sm:text-[13px] text-cyan-50/95 leading-relaxed whitespace-pre-wrap break-words">${formatPromptHtml(item.prompt)}</div>
+            </div>
+
+            <!-- Copy Action Row -->
+            <div class="flex items-center justify-between gap-3 pt-1 no-print">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `<span class="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded-md">#${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <button
+                type="button"
+                data-copy-id="${item.id}"
+                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#050b1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Bind copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.getAttribute('data-copy-id'));
+          const found = PROMPTS.find(p => p.id === id);
+          if (!found) return;
+
+          await copyTextToClipboard(found.prompt);
+          showToast('Prompt copied to clipboard!');
+
+          const originalHtml = btn.innerHTML;
+          const originalClass = btn.className;
+          btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+          btn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copied!</span>
+          `;
+
+          setTimeout(() => {
+            btn.className = originalClass;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderPrompts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInputEl.focus();
+      renderPrompts();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilterPills();
+      renderPrompts();
+    });
+
+    // Initialize
+    renderFilterPills();
+    renderPrompts();
+  </script>
+</body>
+</html>

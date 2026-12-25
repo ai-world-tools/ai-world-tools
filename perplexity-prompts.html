@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perplexity AI Research Playbook | @ai.world.tools</title>
+  <meta name="description" content="40+ copy-paste Perplexity AI research prompts to replace endless Googling with fast, cited answers. Free interactive guide by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(0, 229, 255, 0.08), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.14);
+    }
+
+    /* Highlighted [placeholder] tokens inside prompt text */
+    .placeholder-token {
+      color: #ffd600;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.28);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      .placeholder-token {
+        color: #b45309 !important;
+        background: #fef3c7 !important;
+        border-color: #f59e0b !important;
+      }
+      h1, h2, h3 {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful SVG Robot Fallback for Preview -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">Perplexity AI Research Playbook</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        Free Interactive Prompt Guide
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        Perplexity AI
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          Research Playbook
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed">
+        Replace endless Googling with fast, cited research prompts —
+        <span class="text-[#ffd600] font-semibold">42 copy-paste prompts</span> with live search, category filters, and one-click copy.
+      </p>
+    </section>
+
+    <!-- 4-Part Research Prompt Formula Banner -->
+    <section class="mb-8 sm:mb-10">
+      <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              ⚡
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                The 4-Part Research Prompt Formula
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">Combine all 4 parts for sharper, better-cited answers on the first try.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">[Goal / Question]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-3 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/35">[Scope / Timeframe]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-3 py-1.5 rounded-lg bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">[Preferred Sources]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">[Output Format]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Counter Controls -->
+    <section class="mb-8 space-y-4 no-print">
+      <!-- Live Search Bar + Counter -->
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search prompts (e.g., Reddit, competitor, fact-check, Excel, travel, paper)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-[#091532]/90 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/25 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="shrink-0 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="promptCounter">Showing 42 of 42 prompts</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap gap-2">
+        <!-- Pills injected by JS -->
+      </div>
+    </section>
+
+    <!-- Prompt Cards Grid -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <!-- Cards injected by JS -->
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-cyan-400/30 bg-[#091532]/60 mt-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-xl font-bold text-white mb-2">No matching prompts found</h3>
+      <p class="text-slate-400 text-sm mb-5">Try a broader keyword or switch back to the <strong>All</strong> category.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="px-5 py-2.5 rounded-xl font-bold text-sm text-[#060d1f] bg-[#00e5ff] hover:brightness-110 transition cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Categories matching the requested filter pills
+    const CATEGORIES = [
+      'All',
+      'Market & Competitor',
+      'Fact-Checking',
+      'Academic & Learning',
+      'Buying & Travel',
+      'Coding & Tech',
+      'Daily Work'
+    ];
+
+    // Badge color styles per category
+    const CATEGORY_STYLES = {
+      'Market & Competitor': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35',
+      'Fact-Checking': 'bg-amber-500/15 text-[#ffd600] border-amber-400/35',
+      'Academic & Learning': 'bg-purple-500/15 text-purple-300 border-purple-400/35',
+      'Buying & Travel': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+      'Coding & Tech': 'bg-blue-500/15 text-sky-300 border-sky-400/35',
+      'Daily Work': 'bg-pink-500/15 text-pink-300 border-pink-400/35'
+    };
+
+    // 42 curated Perplexity AI research prompts across all 6 categories
+    const PROMPTS = [
+      // --- Market & Competitor (7) ---
+      {
+        id: 1,
+        category: 'Market & Competitor',
+        title: 'Competitor Snapshot & Pricing Audit',
+        tip: 'Use when evaluating a rival SaaS tool or preparing a sales battlecard.',
+        tags: ['competitor', 'pricing', 'saas', 'deep research'],
+        prompt: 'Analyze [Competitor Name] current pricing tiers, core features, and major product launches from the last 6 months. Prioritize official pricing pages and press releases. Present the findings as a clean comparison table with inline links.'
+      },
+      {
+        id: 2,
+        category: 'Market & Competitor',
+        title: 'Executive Market Sizing Brief',
+        tip: 'Great for pitch decks, startup ideas, or quarterly planning.',
+        tags: ['market', 'trends', 'deep research', 'report'],
+        prompt: 'Create an executive brief on the [Industry / Niche] market for 2026. Include estimated market size, top 5 players, key growth drivers, and 3 emerging risks. Only cite industry reports, financial news, or government data.'
+      },
+      {
+        id: 3,
+        category: 'Market & Competitor',
+        title: 'Reddit Pain-Point Mining',
+        tip: 'Switch Focus to Social / Reddit to uncover unfiltered customer frustrations.',
+        tags: ['reddit', 'social', 'complaints', 'customer research'],
+        prompt: 'What are the most common complaints users have about [Product / Service] on Reddit and community forums over the last 12 months? Group the pain points by theme and include short exact quotes with direct links.'
+      },
+      {
+        id: 4,
+        category: 'Market & Competitor',
+        title: 'SWOT Analysis With Live Citations',
+        tip: 'Ideal for quick strategic reviews of public or well-known brands.',
+        tags: ['swot', 'strategy', 'brand'],
+        prompt: 'Build a concise SWOT analysis (Strengths, Weaknesses, Opportunities, Threats) for [Company Name] based on news, earnings summaries, and customer reviews from the last 12 months. Cite a real source for every bullet point.'
+      },
+      {
+        id: 5,
+        category: 'Market & Competitor',
+        title: 'Side-by-Side Feature Matrix',
+        tip: 'Replaces opening 10 different pricing and feature tabs.',
+        tags: ['comparison', 'table', 'tools'],
+        prompt: 'Compare [Tool A], [Tool B], and [Tool C] for a [team size / role, e.g., 5-person marketing team]. Compare starting price, free plan limits, integrations, and customer support options in a Markdown table using official docs.'
+      },
+      {
+        id: 6,
+        category: 'Market & Competitor',
+        title: 'Content Gap & Viral Topic Finder',
+        tip: 'Perfect for Instagram, YouTube, or blog creators planning content.',
+        tags: ['content', 'seo', 'social', 'youtube'],
+        prompt: 'Identify 10 trending questions people are actively asking about [Niche / Topic] on Reddit, YouTube, and search forums in the last 90 days. Highlight questions that still have weak or outdated answers.'
+      },
+      {
+        id: 7,
+        category: 'Market & Competitor',
+        title: 'Funding & Acquisition Tracker',
+        tip: 'Use Deep Research to scan recent investor activity in your space.',
+        tags: ['startups', 'funding', 'investors', 'news'],
+        prompt: 'List notable startup funding rounds, acquisitions, and partnerships in [Industry] during the last 6 months. Include company name, amount raised, lead investors, and link to the original announcement.'
+      },
+
+      // --- Fact-Checking (7) ---
+      {
+        id: 8,
+        category: 'Fact-Checking',
+        title: 'Viral Claim & Statistic Verifier',
+        tip: 'Use before reposting a viral headline, chart, or social media stat.',
+        tags: ['verify', 'fact-check', 'source', 'news'],
+        prompt: 'Verify this claim: "[Insert statistic or headline]". Trace it back to the original primary source, check the publication date, and rate it as Accurate, Outdated, Misleading, or Unverified with supporting links.'
+      },
+      {
+        id: 9,
+        category: 'Fact-Checking',
+        title: 'Government Policy & Rule Check',
+        tip: 'Best for tax updates, visa rules, compliance, or local laws.',
+        tags: ['policy', 'legal', 'government', 'regulation'],
+        prompt: 'Summarize the latest [Country / State] rules regarding [Topic, e.g., freelance tax or drone laws] effective in 2026. Link strictly to official government portals or legal notices and highlight key deadlines.'
+      },
+      {
+        id: 10,
+        category: 'Fact-Checking',
+        title: 'Balanced Counterargument Check',
+        tip: 'Avoids confirmation bias by pulling credible opposing perspectives.',
+        tags: ['debate', 'counterargument', 'critical thinking'],
+        prompt: 'I am researching [Topic / Decision]. Give me the 4 strongest evidence-backed arguments in favor and the 4 strongest counterarguments or risks against it. Cite credible experts or research studies for both sides.'
+      },
+      {
+        id: 11,
+        category: 'Fact-Checking',
+        title: 'Outdated Advice Detector',
+        tip: 'Great when checking tutorials or tech guides from older blog posts.',
+        tags: ['outdated', 'update', 'timeline'],
+        prompt: 'Is this advice still accurate in 2026: "[Paste tip, rule, or method]"? Check for any recent updates, deprecations, or policy changes that replaced it and link to the newest documentation.'
+      },
+      {
+        id: 12,
+        category: 'Fact-Checking',
+        title: 'Quote Origin & Context Check',
+        tip: 'Quickly confirms whether a famous quote is real or misattributed.',
+        tags: ['quote', 'history', 'attribution'],
+        prompt: 'Verify the exact wording and origin of the quote: "[Insert quote]". Was it actually said by [Person], and what was the original context? Provide reliable historical or primary sources.'
+      },
+      {
+        id: 13,
+        category: 'Fact-Checking',
+        title: 'News Event Timeline Builder',
+        tip: 'Cuts through noisy breaking-news coverage in one clean timeline.',
+        tags: ['timeline', 'news', 'summary'],
+        prompt: 'Build a chronological timeline of the key events in [News Story / Event] from [Start Date] to today. Keep each bullet to 2 sentences, stick to verified facts, and cite reputable news outlets.'
+      },
+      {
+        id: 14,
+        category: 'Fact-Checking',
+        title: 'Health & Wellness Claim Reality Check',
+        tip: 'Prioritizes medical bodies and clinical trials over influencer blogs.',
+        tags: ['health', 'science', 'medical', 'verify'],
+        prompt: 'Evaluate the claim that [Supplement / Habit / Diet] causes [Effect]. Prioritize peer-reviewed clinical studies and major health organizations. Separate proven evidence from hype and note key caveats.'
+      },
+
+      // --- Academic & Learning (7) ---
+      {
+        id: 15,
+        category: 'Academic & Learning',
+        title: 'Peer-Reviewed Paper Synthesis',
+        tip: 'Turn on Academic Focus to search journals instead of random blogs.',
+        tags: ['academic', 'papers', 'research', 'citations'],
+        prompt: 'Summarize the 5 most influential peer-reviewed studies from the last 3 years on [Topic]. For each paper, list the year, methodology, sample size, key finding, and direct link.'
+      },
+      {
+        id: 16,
+        category: 'Academic & Learning',
+        title: '15-Minute Meeting Crash Course',
+        tip: 'When you need to sound informed on an unfamiliar topic fast.',
+        tags: ['briefing', 'learning', 'meeting', 'crash course'],
+        prompt: 'I have a meeting about [Unfamiliar Topic] in 15 minutes. Give me a crisp 1-page briefing covering: core definition, how it works, current industry debates, and 3 smart questions I should ask.'
+      },
+      {
+        id: 17,
+        category: 'Academic & Learning',
+        title: 'ELI12 + Real-World Analogy',
+        tip: 'Turns dense textbooks or whitepapers into clear mental models.',
+        tags: ['explain', 'beginner', 'analogy', 'study'],
+        prompt: 'Explain [Complex Concept] like I am 12 years old using one clear real-world analogy. Then list the 3 most common misconceptions students have about it with short corrections.'
+      },
+      {
+        id: 18,
+        category: 'Academic & Learning',
+        title: 'Guided Step-by-Step Tutor',
+        tip: 'Great for active recall and exam preparation.',
+        tags: ['tutor', 'quiz', 'exam', 'study'],
+        prompt: 'Teach me [Topic] from scratch in 4 bite-sized steps. Include a concise summary with reliable references for each step, and finish with a 5-question multiple-choice quiz with an answer key.'
+      },
+      {
+        id: 19,
+        category: 'Academic & Learning',
+        title: 'Literature Gap Finder',
+        tip: 'Helps students and researchers pick a strong thesis or paper angle.',
+        tags: ['thesis', 'academic', 'research gap'],
+        prompt: 'Based on recent academic papers in [Field / Topic], what are 5 unanswered research questions or limitations authors repeatedly call out for future study? Cite the papers noting each gap.'
+      },
+      {
+        id: 20,
+        category: 'Academic & Learning',
+        title: 'Video & Lecture Finder',
+        tip: 'Switch Focus to YouTube/Video for curated visual learning.',
+        tags: ['youtube', 'video', 'course', 'tutorial'],
+        prompt: 'Recommend the top 5 free YouTube lectures or tutorials to learn [Skill / Topic] from beginner to intermediate. For each video, note the channel, approximate length, and who it is best for.'
+      },
+      {
+        id: 21,
+        category: 'Academic & Learning',
+        title: 'Research Methodology Comparator',
+        tip: 'Useful before committing to a survey, experiment, or case study.',
+        tags: ['methodology', 'academic', 'university'],
+        prompt: 'Compare [Method A] vs [Method B] for studying [Research Question]. Summarize strengths, weaknesses, typical sample size, and best-fit scenarios in a table citing academic methodology guides.'
+      },
+
+      // --- Buying & Travel (7) ---
+      {
+        id: 22,
+        category: 'Buying & Travel',
+        title: 'Unbiased Product Buying Guide',
+        tip: 'Skips sponsored "Top 10" affiliate lists and checks real owner reviews.',
+        tags: ['buying', 'review', 'reddit', 'comparison'],
+        prompt: 'Compare [Product A] vs [Product B] for [Use Case, e.g., video editing under ₹80,000]. Focus on real-world battery life, common owner defects on Reddit, long-term reliability, and current price. Skip affiliate hype.'
+      },
+      {
+        id: 23,
+        category: 'Buying & Travel',
+        title: 'Best Value Under Budget Finder',
+        tip: 'Quickly narrows down 3 clear winners instead of 40 options.',
+        tags: ['budget', 'best', 'shopping', 'recommendation'],
+        prompt: 'Recommend the top 3 [Product Category, e.g., noise-canceling earbuds] under [Budget] in [Country] right now. Give one pick for best overall, best budget, and best durability with current prices and source links.'
+      },
+      {
+        id: 24,
+        category: 'Buying & Travel',
+        title: 'Hidden Fees & Warranty Check',
+        tip: 'Run this before clicking "Buy" on electronics, insurance, or subscriptions.',
+        tags: ['warranty', 'fees', 'fine print', 'buying'],
+        prompt: 'Check the warranty terms, return policy, and any commonly reported hidden fees or subscription lock-ins for [Product / Service Name] in [Country]. Cite official terms or verified customer reports.'
+      },
+      {
+        id: 25,
+        category: 'Buying & Travel',
+        title: 'Live-Cited Travel Itinerary',
+        tip: 'Includes current opening hours and local food spots.',
+        tags: ['travel', 'itinerary', 'trip', 'food'],
+        prompt: 'Build a realistic [Number]-day itinerary for [Destination] in [Month]. Check current opening hours, official ticket booking links, expected weather, and recommend 1 top-rated local restaurant per day.'
+      },
+      {
+        id: 26,
+        category: 'Buying & Travel',
+        title: 'Neighborhood & Stay Recommender',
+        tip: 'Matches hotel areas to your vibe, safety needs, and transit access.',
+        tags: ['hotel', 'neighborhood', 'travel'],
+        prompt: 'What are the best neighborhoods to stay in [City] for a [Traveler Type, e.g., solo traveler / family]? Compare safety, public transit access, average hotel cost, and pros/cons in a concise table.'
+      },
+      {
+        id: 27,
+        category: 'Buying & Travel',
+        title: 'Visa & Entry Requirements Brief',
+        tip: 'Always click the linked official embassy page to double-check before flying.',
+        tags: ['visa', 'passport', 'travel', 'official'],
+        prompt: 'Summarize the latest tourist visa, e-visa, and entry requirements for a [Nationality] passport holder visiting [Destination] in 2026. Link directly to official embassy or government immigration websites.'
+      },
+      {
+        id: 28,
+        category: 'Buying & Travel',
+        title: 'Car / Bike Ownership Cost Check',
+        tip: 'Looks beyond sticker price to maintenance, fuel, and resale value.',
+        tags: ['car', 'bike', 'cost', 'review'],
+        prompt: 'Estimate the real-world 5-year ownership cost of [Vehicle Model] in [Country]. Include average service cost, real-world mileage reported by owners, common issues, and resale value trends with sources.'
+      },
+
+      // --- Coding & Tech (7) ---
+      {
+        id: 29,
+        category: 'Coding & Tech',
+        title: 'Latest Documentation Lookup',
+        tip: 'Prevents outdated syntax by forcing the newest official docs.',
+        tags: ['docs', 'code', 'framework', 'api'],
+        prompt: 'Using only the latest official documentation for [Library / Framework & Version], show me how to [Task, e.g., set up JWT authentication]. Include a minimal working code snippet and link the doc page.'
+      },
+      {
+        id: 30,
+        category: 'Coding & Tech',
+        title: 'Error Message & Bug Fix Search',
+        tip: 'Pulls real fixes from GitHub Issues and Stack Overflow.',
+        tags: ['bug', 'error', 'debug', 'github'],
+        prompt: 'Search GitHub Issues and developer forums for the exact error: "[Paste error message]" in [Language / Tool]. Summarize the root cause, the top 2 verified fixes, and link directly to the threads.'
+      },
+      {
+        id: 31,
+        category: 'Coding & Tech',
+        title: 'Library / Package Comparison',
+        tip: 'Checks maintenance activity so you do not install an abandoned package.',
+        tags: ['npm', 'python', 'package', 'tech stack'],
+        prompt: 'Compare [Package A] vs [Package B] for [Use Case]. Check GitHub stars, last release date, bundle size, TypeScript support, and known limitations in a Markdown table with links.'
+      },
+      {
+        id: 32,
+        category: 'Coding & Tech',
+        title: 'Breaking Changes & Migration Guide',
+        tip: 'Saves hours before upgrading major framework versions.',
+        tags: ['upgrade', 'migration', 'changelog'],
+        prompt: 'Summarize the key breaking changes when upgrading [Tool / Framework] from version [Old] to [New]. Provide a step-by-step migration checklist and link directly to the official release notes.'
+      },
+      {
+        id: 33,
+        category: 'Coding & Tech',
+        title: 'Excel & Google Sheets Formula Builder',
+        tip: 'Works for VLOOKUP, XLOOKUP, QUERY, and complex array formulas.',
+        tags: ['excel', 'sheets', 'formula', 'data'],
+        prompt: 'Give me the exact [Excel / Google Sheets] formula to [Describe goal, e.g., sum column B when column A matches this month]. Explain each part of the formula and note any version compatibility requirements.'
+      },
+      {
+        id: 34,
+        category: 'Coding & Tech',
+        title: 'API Free Tier & Rate Limit Check',
+        tip: 'Essential before prototyping an AI app or SaaS side project.',
+        tags: ['api', 'pricing', 'limits', 'cloud'],
+        prompt: 'Summarize the current free tier limits, pricing per request/token, and rate limits for the [API / Cloud Service Name] in 2026. Link strictly to the official pricing and documentation pages.'
+      },
+      {
+        id: 35,
+        category: 'Coding & Tech',
+        title: 'Security Vulnerability Scan Summary',
+        tip: 'Checks known CVEs or recent outages before adopting a tool.',
+        tags: ['security', 'cve', 'privacy'],
+        prompt: 'Check for any major security breaches, CVEs, or privacy policy controversies involving [Tool / Vendor Name] in the past 2 years. Summarize how they were resolved with official advisories or news links.'
+      },
+
+      // --- Daily Work (7) ---
+      {
+        id: 36,
+        category: 'Daily Work',
+        title: 'AI Tool Stack Finder',
+        tip: 'Finds the best specialized AI tool for a specific daily bottleneck.',
+        tags: ['ai tools', 'productivity', 'workflow'],
+        prompt: 'Find the top 4 AI tools currently recommended for [Specific Task, e.g., turning meeting recordings into action items]. Compare free plan limits, privacy features, and ease of use in a table.'
+      },
+      {
+        id: 37,
+        category: 'Daily Work',
+        title: 'Industry News Weekly Digest',
+        tip: 'Replace 20 newsletter tabs with one 2-minute Monday briefing.',
+        tags: ['news', 'digest', 'weekly', 'summary'],
+        prompt: 'Give me a weekly digest of the 5 most important developments in [Industry / Topic] over the last 7 days. For each item, include a 2-sentence summary, why it matters, and a source link.'
+      },
+      {
+        id: 38,
+        category: 'Daily Work',
+        title: 'Salary & Freelance Rate Benchmark',
+        tip: 'Great prep before an interview, appraisal, or client proposal.',
+        tags: ['salary', 'freelance', 'career', 'negotiation'],
+        prompt: 'What is the typical [Salary / Freelance Hourly Rate] range for a [Job Title] with [X] years of experience in [City / Remote] in 2026? Cite recent salary surveys, job boards, or community threads.'
+      },
+      {
+        id: 39,
+        category: 'Daily Work',
+        title: 'Interview Prep Company Dossier',
+        tip: 'Walk into any interview knowing the company inside and out.',
+        tags: ['interview', 'job', 'career', 'research'],
+        prompt: 'Prepare a 1-page interview briefing for [Company Name] for a [Role] position. Include their mission, recent news/launches, top 2 competitors, culture clues from employee reviews, and 3 tailored questions to ask.'
+      },
+      {
+        id: 40,
+        category: 'Daily Work',
+        title: 'Step-by-Step SOP / Process Research',
+        tip: 'Quickly gathers best practices before documenting a team workflow.',
+        tags: ['sop', 'workflow', 'template', 'productivity'],
+        prompt: 'Research industry best practices for [Business Process, e.g., client onboarding for a design agency] and turn them into a 7-step checklist with recommended tools and linked references.'
+      },
+      {
+        id: 41,
+        category: 'Daily Work',
+        title: 'Event, Grant & Conference Finder',
+        tip: 'Surfaces upcoming opportunities with real registration links.',
+        tags: ['events', 'conference', 'grants', 'networking'],
+        prompt: 'List upcoming [Industry / Niche] conferences, webinars, or startup grants open in [Region / Online] over the next 6 months. Include dates, cost/funding amount, deadlines, and official registration links.'
+      },
+      {
+        id: 42,
+        category: 'Daily Work',
+        title: 'Source-Backed LinkedIn / IG Post Brief',
+        tip: 'Perfect for creators who want factual hooks and credible stats.',
+        tags: ['content', 'linkedin', 'instagram', 'hooks'],
+        prompt: 'Give me 3 surprising, verified statistics or recent case studies about [Topic] from 2025–2026 that I can use as hooks in an educational Instagram carousel. Include the exact source link for each stat.'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterPillsEl = document.getElementById('filterPills');
+    const promptsGridEl = document.getElementById('promptsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const promptCounterEl = document.getElementById('promptCounter');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyToastEl = document.getElementById('copyToast');
+
+    // Escape HTML entities safely
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Highlight [bracketed placeholders] inside the prompt display
+    function formatPromptHtml(promptText) {
+      const safe = escapeHtml(promptText);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="placeholder-token">[$1]</span>');
+    }
+
+    // Reliable clipboard copy with iFrame-safe execCommand fallback
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(fallbackCopy(text));
+          });
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Show temporary toast
+    function showToast(message) {
+      copyToastEl.querySelector('span').textContent = message;
+      copyToastEl.classList.remove('hidden');
+      copyToastEl.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToastEl.classList.add('hidden');
+        copyToastEl.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    // Render Category Filter Pills
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === 'All'
+          ? PROMPTS.length
+          : PROMPTS.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#00e5ff] text-[#060d1f] shadow-lg shadow-cyan-400/25 transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/45 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="${isActive ? 'bg-[#060d1f]/15 text-[#060d1f]' : 'bg-white/10 text-slate-400'} px-1.5 py-0.5 rounded-md text-[11px]">${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilterPills();
+          renderPrompts();
+        });
+
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Filter prompts based on active category & search query
+    function getFilteredPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROMPTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.tip,
+          item.prompt,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // Render Prompt Cards
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      promptCounterEl.textContent = `Showing ${filtered.length} of ${PROMPTS.length} prompts`;
+
+      if (filtered.length === 0) {
+        promptsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      promptsGridEl.innerHTML = filtered.map((item) => {
+        const badgeStyle = CATEGORY_STYLES[item.category] || 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35';
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <!-- Card Top Row -->
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs font-mono text-slate-400 print-muted">#${String(item.id).padStart(2, '0')}</span>
+              </div>
+
+              <!-- Title & Tip -->
+              <h3 class="text-lg font-extrabold text-white leading-snug mb-1.5">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 print-muted leading-relaxed mb-4">
+                💡 ${escapeHtml(item.tip)}
+              </p>
+
+              <!-- Prompt Box -->
+              <div class="prompt-box rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-xs sm:text-[13px] text-cyan-50/95 leading-relaxed whitespace-pre-wrap break-words">${formatPromptHtml(item.prompt)}</div>
+            </div>
+
+            <!-- Copy Action Row -->
+            <div class="flex items-center justify-between gap-3 pt-1 no-print">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `<span class="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded-md">#${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <button
+                type="button"
+                data-copy-id="${item.id}"
+                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Bind copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.getAttribute('data-copy-id'));
+          const found = PROMPTS.find(p => p.id === id);
+          if (!found) return;
+
+          await copyTextToClipboard(found.prompt);
+          showToast('Prompt copied to clipboard!');
+
+          const originalHtml = btn.innerHTML;
+          const originalClass = btn.className;
+          btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+          btn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copied!</span>
+          `;
+
+          setTimeout(() => {
+            btn.className = originalClass;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderPrompts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInputEl.focus();
+      renderPrompts();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilterPills();
+      renderPrompts();
+    });
+
+    // Initialize
+    renderFilterPills();
+    renderPrompts();
+  </script>
+</body>
+</html>

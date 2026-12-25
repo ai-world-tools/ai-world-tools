@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Image &amp; Video Prompt Library | @ai.world.tools</title>
+  <meta name="description" content="28 ready-to-copy AI image and video prompts for Midjourney, Flux, Kling, Runway, and Veo covering camera angles, lighting keywords, aspect ratios, and consistent character sheets. Free interactive guide by @ai.world.tools." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base dark tech background with subtle radial neon glows */
+    body {
+      background-color: #060d1f;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+      color: #e6eefc;
+      min-height: 100vh;
+    }
+
+    /* Subtle circuit-grid overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Neon borders & glow effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), inset 0 0 12px rgba(0, 229, 255, 0.05);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, rgba(14, 28, 62, 0.88) 0%, rgba(9, 19, 44, 0.94) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 229, 255, 0.14);
+    }
+
+    /* Highlighted [placeholder] tokens inside prompt text */
+    .placeholder-token {
+      color: #ffd600;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1px solid rgba(255, 214, 0, 0.28);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a6e;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00e5ff;
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show {
+      animation: slideUp 0.22s ease-out forwards;
+    }
+
+    /* Clean Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .card-surface {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+      }
+      .placeholder-token {
+        color: #b45309 !important;
+        background: #fef3c7 !important;
+        border-color: #f59e0b !important;
+      }
+      h1, h2, h3 {
+        color: #0f172a !important;
+      }
+      .print-muted {
+        color: #475569 !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/85 backdrop-blur-xl no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Graceful SVG Robot Fallback for Preview -->
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <rect x="9" y="24" width="5" height="12" rx="2.5" fill="#00e5ff"/>
+              <rect x="50" y="24" width="5" height="12" rx="2.5" fill="#7c4dff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cyan-100 bg-white/5 hover:bg-white/10 border border-cyan-400/25 hover:border-cyan-400/60 transition"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Hub</span>
+          <span class="sm:hidden">Hub</span>
+        </a>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#ffd600] to-[#ffea00] hover:brightness-110 shadow-lg shadow-yellow-500/20 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Save / Print as PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
+
+    <!-- Print-Only Brand Header -->
+    <div class="hidden print-only-header mb-6 border-b border-slate-300 pb-4">
+      <div class="text-sm font-bold tracking-wider text-slate-600">AI.WORLD.TOOLS • https://ai-world-tools.pages.dev/</div>
+      <h1 class="text-3xl font-extrabold mt-1">AI Image &amp; Video Prompt Library</h1>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30 mb-4 no-print">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        Free Interactive Prompt Library
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight mb-4">
+        AI Image &amp; Video
+        <span class="bg-gradient-to-r from-[#00e5ff] via-[#a78bfa] to-[#ffd600] bg-clip-text text-transparent">
+          Prompt Library
+        </span>
+      </h1>
+
+      <p class="text-sm sm:text-lg text-slate-300 print-muted leading-relaxed">
+        Ready-to-copy prompts for <strong class="text-white">Midjourney, Flux, Kling, Runway, and Veo</strong> — covering camera angles, lighting keywords, aspect ratios, and consistent character sheets.
+      </p>
+    </section>
+
+    <!-- Interactive 5-Part Visual Prompt Formula Banner -->
+    <section class="mb-6">
+      <div class="rounded-2xl border border-purple-400/35 bg-gradient-to-r from-[#0d1c42]/95 via-[#131946]/95 to-[#0d1c42]/95 p-4 sm:p-5 shadow-xl shadow-purple-900/20">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#ffd600]/15 text-[#ffd600] font-black text-sm border border-[#ffd600]/30">
+              🎬
+            </span>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white tracking-wide">
+                The 5-Part Visual Prompt Formula
+              </h2>
+              <p class="text-xs text-slate-300 print-muted">Stack these 5 elements for cinematic, repeatable results.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono font-semibold">
+            <span class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/35">[Subject &amp; Action]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-400/35">[Environment]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/35">[Camera Angle &amp; Lens]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-yellow-500/15 text-[#ffd600] border border-yellow-400/35">[Lighting &amp; Mood]</span>
+            <span class="text-slate-400 font-sans">+</span>
+            <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">[Aspect Ratio / Style]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick-Reference Visual Aspect Ratio Cheat Sheet Strip -->
+    <section class="mb-8 sm:mb-10">
+      <div class="rounded-2xl border border-cyan-400/20 bg-[#091532]/75 p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="text-sm font-extrabold text-white tracking-wide flex items-center gap-2">
+            <span class="text-[#00e5ff]">📐</span> Quick-Reference Aspect Ratio Cheat Sheet
+          </h2>
+          <span class="text-[11px] text-slate-400">Click any card to copy its Midjourney <code class="text-[#ffd600] font-mono">--ar</code> flag</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <button type="button" data-ar="--ar 16:9" class="ar-chip group rounded-xl bg-[#040918]/90 border border-cyan-400/20 hover:border-[#00e5ff] p-3 flex flex-col items-center gap-2 transition cursor-pointer">
+            <div class="w-16 h-9 rounded border-2 border-[#00e5ff]/80 bg-cyan-400/10 flex items-center justify-center text-[10px] font-mono font-bold text-[#00e5ff]">16:9</div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-white group-hover:text-[#00e5ff]">YouTube / Video</div>
+              <div class="text-[10px] font-mono text-slate-400">--ar 16:9</div>
+            </div>
+          </button>
+
+          <button type="button" data-ar="--ar 9:16" class="ar-chip group rounded-xl bg-[#040918]/90 border border-purple-400/20 hover:border-purple-400 p-3 flex flex-col items-center gap-2 transition cursor-pointer">
+            <div class="w-6 h-10 rounded border-2 border-purple-400/80 bg-purple-400/10 flex items-center justify-center text-[9px] font-mono font-bold text-purple-300">9:16</div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-white group-hover:text-purple-300">Reels / Shorts</div>
+              <div class="text-[10px] font-mono text-slate-400">--ar 9:16</div>
+            </div>
+          </button>
+
+          <button type="button" data-ar="--ar 4:5" class="ar-chip group rounded-xl bg-[#040918]/90 border border-yellow-400/20 hover:border-[#ffd600] p-3 flex flex-col items-center gap-2 transition cursor-pointer">
+            <div class="w-8 h-10 rounded border-2 border-[#ffd600]/80 bg-yellow-400/10 flex items-center justify-center text-[9px] font-mono font-bold text-[#ffd600]">4:5</div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-white group-hover:text-[#ffd600]">IG Carousel</div>
+              <div class="text-[10px] font-mono text-slate-400">--ar 4:5</div>
+            </div>
+          </button>
+
+          <button type="button" data-ar="--ar 1:1" class="ar-chip group rounded-xl bg-[#040918]/90 border border-emerald-400/20 hover:border-emerald-400 p-3 flex flex-col items-center gap-2 transition cursor-pointer">
+            <div class="w-9 h-9 rounded border-2 border-emerald-400/80 bg-emerald-400/10 flex items-center justify-center text-[10px] font-mono font-bold text-emerald-300">1:1</div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-white group-hover:text-emerald-300">Square / Avatar</div>
+              <div class="text-[10px] font-mono text-slate-400">--ar 1:1</div>
+            </div>
+          </button>
+
+          <button type="button" data-ar="--ar 21:9" class="ar-chip group rounded-xl bg-[#040918]/90 border border-pink-400/20 hover:border-pink-400 p-3 flex flex-col items-center gap-2 transition cursor-pointer col-span-2 sm:col-span-1">
+            <div class="w-20 h-8 rounded border-2 border-pink-400/80 bg-pink-400/10 flex items-center justify-center text-[10px] font-mono font-bold text-pink-300">21:9</div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-white group-hover:text-pink-300">Ultrawide Cinema</div>
+              <div class="text-[10px] font-mono text-slate-400">--ar 21:9</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Counter Controls -->
+    <section class="mb-8 space-y-4 no-print">
+      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400/80 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search prompts (e.g., Midjourney, Flux, Kling, drone, golden hour, 9:16, character)..."
+            class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-[#091532]/90 border border-cyan-400/30 focus:border-[#00e5ff] focus:ring-2 focus:ring-cyan-400/25 outline-none text-sm sm:text-base text-white placeholder-slate-400 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="shrink-0 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="promptCounter">Showing 28 of 28 prompts</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- Prompt Cards Grid -->
+    <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-cyan-400/30 bg-[#091532]/60 mt-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-xl font-bold text-white mb-2">No matching prompts found</h3>
+      <p class="text-slate-400 text-sm mb-5">Try a broader keyword or switch back to the <strong>All</strong> category.</p>
+      <button
+        type="button"
+        id="resetFiltersBtn"
+        class="px-5 py-2.5 rounded-xl font-bold text-sm text-[#060d1f] bg-[#00e5ff] hover:brightness-110 transition cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-bold text-white">
+          <span class="text-[#00e5ff]">@ai.world.tools</span>
+          <span class="text-slate-400 font-normal"> • Follow for daily AI tools &amp; prompt guides</span>
+        </p>
+        <p class="text-xs text-slate-500 mt-1">
+          Hosted free at <a href="https://ai-world-tools.pages.dev/" class="text-cyan-400/80 hover:text-cyan-300 underline underline-offset-2">ai-world-tools.pages.dev</a>
+        </p>
+      </div>
+      <a
+        href="index.html"
+        class="no-print inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-white/5 hover:bg-cyan-400/15 border border-cyan-400/30 hover:border-[#00e5ff] transition"
+      >
+        ← Back to AI.WORLD.TOOLS Hub
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="copyToast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl shadow-emerald-900/50 flex items-center gap-2 no-print"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Prompt copied to clipboard!</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Categories matching the requested filter pills
+    const CATEGORIES = [
+      'All',
+      'Midjourney & Flux',
+      'Kling, Runway & Veo',
+      'Camera Angles',
+      'Lighting Keywords',
+      'Aspect Ratios',
+      'Character Sheets'
+    ];
+
+    // Badge color styles per category
+    const CATEGORY_STYLES = {
+      'Midjourney & Flux': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35',
+      'Kling, Runway & Veo': 'bg-purple-500/15 text-purple-300 border-purple-400/35',
+      'Camera Angles': 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+      'Lighting Keywords': 'bg-amber-500/15 text-[#ffd600] border-amber-400/35',
+      'Aspect Ratios': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+      'Character Sheets': 'bg-pink-500/15 text-pink-300 border-pink-400/35'
+    };
+
+    // 28 curated AI Image & Video prompts across all 6 categories
+    const PROMPTS = [
+      // --- Midjourney & Flux (5) ---
+      {
+        id: 1,
+        category: 'Midjourney & Flux',
+        title: 'Editorial Product Photography',
+        tip: 'Ideal for e-commerce hero shots, ads, and Instagram product carousels.',
+        tags: ['Midjourney', 'Flux', '--ar 4:5'],
+        prompt: 'Ultra-detailed editorial product shot of [Product Name] resting on a [Surface, e.g., matte black basalt slab], surrounded by subtle [Props, e.g., water droplets and fresh citrus], shot on 85mm lens f/2.8, soft diffused studio key light with crisp rim glow, clean minimalist background, commercial photography --ar 4:5 --v 6.1'
+      },
+      {
+        id: 2,
+        category: 'Midjourney & Flux',
+        title: 'Hyper-Real Portrait (Flux Natural Skin)',
+        tip: 'Flux excels at realistic skin texture and natural, unedited candid lighting.',
+        tags: ['Flux', 'Portrait', '4:5'],
+        prompt: 'Candid medium close-up portrait of a [Age/Description, e.g., 28-year-old architect] wearing a [Outfit], standing beside a sunlit café window in [City], natural skin texture with subtle freckles, shallow depth of field, shot on 50mm Leica lens, Kodak Portra 400 film grain, soft natural morning light, photorealistic'
+      },
+      {
+        id: 3,
+        category: 'Midjourney & Flux',
+        title: 'Futuristic Brand Visual / Poster',
+        tip: 'Great for tech headers, YouTube thumbnails, or AI SaaS landing pages.',
+        tags: ['Midjourney', 'Flux', '--ar 16:9'],
+        prompt: 'Sleek futuristic 3D render of [Central Object, e.g., glowing translucent glass neural cube] floating above a dark reflective obsidian grid, electric cyan and violet neon reflections, volumetric mist, sharp studio reflections, minimalist high-contrast composition, Octane render aesthetic --ar 16:9'
+      },
+      {
+        id: 4,
+        category: 'Midjourney & Flux',
+        title: 'Isometric Diorama Illustration',
+        tip: 'Eye-catching for explainer carousels and app feature graphics.',
+        tags: ['Midjourney', '3D', '--ar 1:1'],
+        prompt: 'Cute isometric 3D diorama of a [Scene, e.g., cozy rooftop AI creator studio at night], glowing monitor screens, tiny potted plants, warm desk lamp contrasting with cool moonlight, smooth matte clay texture, clean pastel dark-navy backdrop, tilt-shift depth --ar 1:1'
+      },
+      {
+        id: 5,
+        category: 'Midjourney & Flux',
+        title: 'Architectural Concept Interior',
+        tip: 'Produces magazine-ready interior design renders in seconds.',
+        tags: ['Flux', 'Architecture', '--ar 16:9'],
+        prompt: 'Minimalist modern living room featuring [Material, e.g., warm fluted oak panels and travertine stone], floor-to-ceiling glass overlooking [View, e.g., misty pine mountains], natural afternoon sunbeams casting long geometric shadows, architectural digest style, wide-angle 24mm lens --ar 16:9'
+      },
+
+      // --- Kling, Runway & Veo (5) ---
+      {
+        id: 6,
+        category: 'Kling, Runway & Veo',
+        title: 'Cinematic Tracking Shot (Veo / Kling)',
+        tip: 'Describe camera motion + subject motion separately for smooth video.',
+        tags: ['Veo', 'Kling', '16:9'],
+        prompt: 'Continuous tracking shot following [Subject, e.g., a runner in a reflective jacket] sprinting through a rain-slicked neon alley in [City] at night, camera gliding smoothly at chest height alongside them, puddles splashing in crisp slow motion, anamorphic lens flare, moody cyan and amber lighting, 24fps cinematic film look, 16:9'
+      },
+      {
+        id: 7,
+        category: 'Kling, Runway & Veo',
+        title: 'Product Reveal Turntable (Runway)',
+        tip: 'Best for image-to-video promos starting from a clean product render.',
+        tags: ['Runway', 'Product', '9:16'],
+        prompt: 'Smooth 180-degree orbital camera move around [Product Name] suspended in dark studio space, subtle golden rim light sweeping across metallic edges, gentle particles drifting upward in slow motion, crisp focus locked on the logo, sleek commercial launch video aesthetic, 9:16 vertical'
+      },
+      {
+        id: 8,
+        category: 'Kling, Runway & Veo',
+        title: 'Epic Drone Pull-Back Reveal',
+        tip: 'Perfect establishing shot for travel reels or documentary intros.',
+        tags: ['Veo', 'Kling', '16:9'],
+        prompt: 'Slow aerial drone pull-back revealing [Subject, e.g., a lone hiker standing on a dramatic cliff edge] overlooking [Landscape, e.g., misty alpine peaks at sunrise], warm golden rays breaking through low clouds, wind gently moving tall grass, ultra-stable gimbal motion, cinematic 4K, 16:9'
+      },
+      {
+        id: 9,
+        category: 'Kling, Runway & Veo',
+        title: 'Talking-Head / Creator B-Roll',
+        tip: 'Use subtle motion prompts so faces and hands stay natural.',
+        tags: ['Kling', 'Runway', '9:16'],
+        prompt: 'Natural handheld close-up of [Creator Description] typing thoughtfully on a sleek laptop at a minimalist desk, warm desk lamp glow, coffee steam curling gently upward, shallow depth of field with softly blurred bokeh lights behind, subtle slow push-in camera movement, authentic documentary vibe, 9:16'
+      },
+      {
+        id: 10,
+        category: 'Kling, Runway & Veo',
+        title: 'Hyper-Dynamic Macro Food/Drink Shot',
+        tip: 'Slow-motion splashes and steam look crispest in Kling and Veo.',
+        tags: ['Kling', 'Veo', '9:16'],
+        prompt: 'Ultra slow-motion macro shot of [Action, e.g., rich espresso pouring into a chilled glass filled with crystal ice cubes], swirling dark caramel ribbons blooming through creamy milk, bright backlight illuminating every bubble, crisp studio dark background, commercial beverage film style, 9:16'
+      },
+
+      // --- Camera Angles (5) ---
+      {
+        id: 11,
+        category: 'Camera Angles',
+        title: 'Low-Angle Hero Shot',
+        tip: 'Makes subjects look powerful, towering, and larger than life.',
+        tags: ['Angle', 'Hero', '24mm'],
+        prompt: '[Subject] captured from a dramatic low-angle worm’s-eye perspective looking upward, wide 24mm lens emphasizing scale and dominance against a [Sky/Background], crisp architectural leading lines converging overhead, cinematic high-contrast grading --ar 4:5'
+      },
+      {
+        id: 12,
+        category: 'Camera Angles',
+        title: 'Top-Down Flat-Lay (Bird’s Eye)',
+        tip: 'Essential for recipe posts, desk setups, and creator toolkits.',
+        tags: ['Flat-Lay', 'Top-Down', '1:1'],
+        prompt: 'Strict 90-degree overhead bird’s-eye flat-lay of [Items, e.g., laptop, notebook, matte black coffee mug, and headphones] neatly arranged on a [Surface, e.g., dark walnut desk] using balanced grid symmetry, crisp softbox lighting with minimal shadows, editorial lifestyle photography --ar 1:1'
+      },
+      {
+        id: 13,
+        category: 'Camera Angles',
+        title: 'Over-the-Shoulder (OTS) Story Shot',
+        tip: 'Draws viewers straight into the character’s point of view.',
+        tags: ['OTS', 'Cinema', '16:9'],
+        prompt: 'Over-the-shoulder cinematic framing from behind [Character A] slightly blurred in the foreground, sharp focus locked on [Focus Point, e.g., holographic data screens or Character B speaking], 50mm lens f/1.8, atmospheric depth and subtle film grain --ar 16:9'
+      },
+      {
+        id: 14,
+        category: 'Camera Angles',
+        title: 'Extreme Macro Close-Up',
+        tip: 'Unlocks jaw-dropping textures, water drops, and eye reflections.',
+        tags: ['Macro', '100mm', 'Detail'],
+        prompt: 'Extreme macro photography of [Subject Detail, e.g., intricate clockwork gears or morning dew on a neon circuit board], 100mm macro lens f/2.8, razor-thin plane of focus with creamy bokeh falloff, tactile surface reflections, crisp directional side light --ar 16:9'
+      },
+      {
+        id: 15,
+        category: 'Camera Angles',
+        title: 'Dutch Angle Tension Frame',
+        tip: 'Tilting the horizon creates instant energy, urgency, or drama.',
+        tags: ['Dutch Angle', 'Thriller', '21:9'],
+        prompt: 'Dynamic tilted Dutch-angle shot of [Subject] moving briskly through a [Environment, e.g., crowded futuristic transit station], leading lines cutting diagonally across the frame, slight motion blur on passersby, gritty cinematic color grade --ar 21:9'
+      },
+
+      // --- Lighting Keywords (5) ---
+      {
+        id: 16,
+        category: 'Lighting Keywords',
+        title: 'Golden Hour Backlight',
+        tip: 'Adds warm rim glow around hair and edges for instant emotional depth.',
+        tags: ['Lighting', 'Warm', 'Golden Hour'],
+        prompt: '[Subject] photographed during late golden hour sunset, warm amber sunlight streaming from directly behind creating a glowing hair rim light and soft translucent lens haze, long gentle shadows across [Environment], natural warm Kodak color palette --ar 4:5'
+      },
+      {
+        id: 17,
+        category: 'Lighting Keywords',
+        title: 'Chiaroscuro / Moody Studio',
+        tip: 'High contrast between bright highlights and deep velvet shadows.',
+        tags: ['Lighting', 'Dramatic', 'Studio'],
+        prompt: 'Dramatic chiaroscuro portrait of [Subject], single directional Rembrandt key light illuminating one side of the face with a soft triangle highlight, deep rich shadows falling off into a pitch-black backdrop, timeless fine-art editorial mood --ar 4:5'
+      },
+      {
+        id: 18,
+        category: 'Lighting Keywords',
+        title: 'Cyberpunk Dual-Tone Neon',
+        tip: 'Classic @ai.world.tools high-energy contrast using cyan + magenta.',
+        tags: ['Neon', 'Cyan', 'Night'],
+        prompt: '[Subject] standing inside a moody night [Environment], split dual-tone lighting with vibrant electric cyan (#00e5ff) key light from the left and deep violet-magenta rim light from the right, wet reflective surfaces bouncing glowing streaks, volumetric fog --ar 16:9'
+      },
+      {
+        id: 19,
+        category: 'Lighting Keywords',
+        title: 'Volumetric God Rays',
+        tip: 'Makes misty forests, windows, and warehouses look epic.',
+        tags: ['God Rays', 'Atmosphere', 'Cinema'],
+        prompt: '[Subject] centered inside a vast [Environment, e.g., dusty ancient library or misty pine forest], dramatic volumetric god rays piercing diagonally through high windows and haze, floating dust motes catching bright beams of cool sunlight, awe-inspiring scale --ar 16:9'
+      },
+      {
+        id: 20,
+        category: 'Lighting Keywords',
+        title: 'Clean Softbox Commercial Key',
+        tip: 'Flattering, even lighting with zero harsh shadows for brands.',
+        tags: ['Softbox', 'Clean', 'Commercial'],
+        prompt: '[Subject / Product] lit with a large overhead diffused softbox key light, crisp white bounce fill reducing harsh shadows, subtle cool edge separator light against a clean [Background Color] seamless sweep, high-end commercial lookbook finish --ar 4:5'
+      },
+
+      // --- Aspect Ratios (4) ---
+      {
+        id: 21,
+        category: 'Aspect Ratios',
+        title: 'Instagram Carousel Cover (4:5)',
+        tip: 'Takes up maximum vertical feed real estate on mobile screens.',
+        tags: ['--ar 4:5', 'Instagram', 'Carousel'],
+        prompt: 'Bold eye-catching editorial visual of [Topic/Object] positioned in the center-lower third with clean uncluttered dark space at the top for headline typography, vibrant neon accents, crisp studio lighting --ar 4:5'
+      },
+      {
+        id: 22,
+        category: 'Aspect Ratios',
+        title: 'YouTube Thumbnail Frame (16:9)',
+        tip: 'Keep subject on one side with bold negative space for text.',
+        tags: ['--ar 16:9', 'YouTube', 'Thumbnail'],
+        prompt: 'High-contrast expressive scene of [Subject] positioned on the right third of the frame reacting to [Object/Idea], dramatic glowing rim light, ultra-clean blurred dark navy left half left open for bold thumbnail text --ar 16:9'
+      },
+      {
+        id: 23,
+        category: 'Aspect Ratios',
+        title: 'Reels / Shorts / Story BG (9:16)',
+        tip: 'Tall vertical composition ideal for Kling/Veo B-roll and mobile covers.',
+        tags: ['--ar 9:16', 'Reels', 'Vertical'],
+        prompt: 'Tall vertical composition featuring [Subject] framed in the middle safe zone with dramatic vertical leading lines pulling the eye upward into [Sky/Ceiling], generous breathing room top and bottom for captions and UI overlays --ar 9:16'
+      },
+      {
+        id: 24,
+        category: 'Aspect Ratios',
+        title: 'Ultrawide Cinema Banner (21:9)',
+        tip: 'Stunning for website hero banners, movie stills, and X/LinkedIn headers.',
+        tags: ['--ar 21:9', 'Ultrawide', 'Banner'],
+        prompt: 'Sweeping panoramic ultrawide film still of [Epic Landscape or Futuristic Cityscape], tiny silhouette of [Subject] anchored on the left third for immense scale, anamorphic lens bokeh, dramatic horizon lighting, blockbuster cinematography --ar 21:9'
+      },
+
+      // --- Character Sheets (4) ---
+      {
+        id: 25,
+        category: 'Character Sheets',
+        title: '3-Angle Turnaround Reference Sheet',
+        tip: 'Save this output as your master seed or --cref reference image.',
+        tags: ['Character', 'Turnaround', '--ar 16:9'],
+        prompt: 'Character design turnaround reference sheet of [Character Description, e.g., cute friendly white AI robot mascot with cyan glowing visor eyes and yellow antenna], showing three identical views side-by-side: front view, 3/4 side profile view, and back view, standing in neutral A-pose, flat neutral dark grey background, consistent proportions and colors, studio lighting --ar 16:9'
+      },
+      {
+        id: 26,
+        category: 'Character Sheets',
+        title: 'Facial Expression Grid (6 Moods)',
+        tip: 'Lock your brand mascot or story character emotions for carousels.',
+        tags: ['Expressions', 'Mascot', '--ar 16:9'],
+        prompt: 'Clean 3x2 grid expression sheet of the exact same character [Character Description], showing 6 distinct facial expressions: happy smiling, surprised excited, thoughtful curious, confident winking, sleepy tired, and shocked amazed, identical outfit and head proportions across every panel, plain clean studio backdrop --ar 16:9'
+      },
+      {
+        id: 27,
+        category: 'Character Sheets',
+        title: 'Midjourney --cref Consistency Prompt',
+        tip: 'Paste your master sheet URL in place of [Image_URL] to reuse the character.',
+        tags: ['Midjourney', '--cref', '--cw'],
+        prompt: '[New Action/Scene, e.g., sitting at a futuristic desk typing on a glowing laptop and waving happily], vibrant neon blue studio background, crisp cinematic lighting --cref [Paste_Master_Character_Image_URL] --cw 100 --ar 4:5'
+      },
+      {
+        id: 28,
+        category: 'Character Sheets',
+        title: 'Outfit & Props Lock Sheet',
+        tip: 'Prevents wardrobe drift across multi-slide comic strips or video ads.',
+        tags: ['Props', 'Wardrobe', 'Consistency'],
+        prompt: 'Detailed character concept sheet featuring [Character Description] standing full-body on the left, paired with neatly labeled callout close-ups on the right of their signature [Outfit Item], [Footwear/Accessory], and [Hero Prop, e.g., glowing tablet], cohesive color palette swatches along the bottom edge, clean editorial design layout --ar 16:9'
+      }
+    ];
+
+    // State
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let toastTimer = null;
+
+    // DOM Elements
+    const filterPillsEl = document.getElementById('filterPills');
+    const promptsGridEl = document.getElementById('promptsGrid');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const promptCounterEl = document.getElementById('promptCounter');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const copyToastEl = document.getElementById('copyToast');
+
+    // Escape HTML entities safely
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Highlight [bracketed placeholders] inside the prompt display
+    function formatPromptHtml(promptText) {
+      const safe = escapeHtml(promptText);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="placeholder-token">[$1]</span>');
+    }
+
+    // Reliable clipboard copy with iFrame-safe execCommand fallback
+    function copyTextToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => {
+            resolve(fallbackCopy(text));
+          });
+        } else {
+          resolve(fallbackCopy(text));
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // Show temporary toast
+    function showToast(message) {
+      copyToastEl.querySelector('span').textContent = message;
+      copyToastEl.classList.remove('hidden');
+      copyToastEl.classList.add('toast-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToastEl.classList.add('hidden');
+        copyToastEl.classList.remove('toast-show');
+      }, 2000);
+    }
+
+    // Bind quick-copy Aspect Ratio chips
+    document.querySelectorAll('.ar-chip').forEach((chip) => {
+      chip.addEventListener('click', async () => {
+        const arFlag = chip.getAttribute('data-ar');
+        await copyTextToClipboard(arFlag);
+        showToast(`Copied "${arFlag}" to clipboard!`);
+      });
+    });
+
+    // Render Category Filter Pills
+    function renderFilterPills() {
+      filterPillsEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const isActive = cat === activeCategory;
+        const count = cat === 'All'
+          ? PROMPTS.length
+          : PROMPTS.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#00e5ff] text-[#060d1f] shadow-lg shadow-cyan-400/25 transition cursor-pointer flex items-center gap-1.5'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/45 hover:text-white transition cursor-pointer flex items-center gap-1.5';
+
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="${isActive ? 'bg-[#060d1f]/15 text-[#060d1f]' : 'bg-white/10 text-slate-400'} px-1.5 py-0.5 rounded-md text-[11px]">${count}</span>`;
+
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilterPills();
+          renderPrompts();
+        });
+
+        filterPillsEl.appendChild(btn);
+      });
+    }
+
+    // Filter prompts based on active category & search query
+    function getFilteredPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+      return PROMPTS.filter((item) => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title,
+          item.category,
+          item.tip,
+          item.prompt,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // Render Prompt Cards
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      promptCounterEl.textContent = `Showing ${filtered.length} of ${PROMPTS.length} prompts`;
+
+      if (filtered.length === 0) {
+        promptsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      promptsGridEl.innerHTML = filtered.map((item) => {
+        const badgeStyle = CATEGORY_STYLES[item.category] || 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/35';
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider border ${badgeStyle}">
+                  ${escapeHtml(item.category)}
+                </span>
+                <span class="text-xs font-mono text-slate-400 print-muted">#${String(item.id).padStart(2, '0')}</span>
+              </div>
+
+              <h3 class="text-lg font-extrabold text-white leading-snug mb-1.5">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300/90 print-muted leading-relaxed mb-4">
+                💡 ${escapeHtml(item.tip)}
+              </p>
+
+              <div class="prompt-box rounded-xl bg-[#040918]/90 border border-cyan-400/20 p-4 font-mono text-xs sm:text-[13px] text-cyan-50/95 leading-relaxed whitespace-pre-wrap break-words">${formatPromptHtml(item.prompt)}</div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1 no-print">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.slice(0, 3).map(tag => `<span class="text-[11px] text-slate-400 bg-white/5 px-2 py-0.5 rounded-md font-mono">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              <button
+                type="button"
+                data-copy-id="${item.id}"
+                class="copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#060d1f] bg-gradient-to-r from-[#00e5ff] to-[#38bdf8] hover:brightness-110 shadow-md shadow-cyan-500/20 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Prompt</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.getAttribute('data-copy-id'));
+          const found = PROMPTS.find(p => p.id === id);
+          if (!found) return;
+
+          await copyTextToClipboard(found.prompt);
+          showToast('Prompt copied to clipboard!');
+
+          const originalHtml = btn.innerHTML;
+          const originalClass = btn.className;
+          btn.className = 'copy-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-500 shadow-md shadow-emerald-500/30 transition cursor-pointer';
+          btn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copied!</span>
+          `;
+
+          setTimeout(() => {
+            btn.className = originalClass;
+            btn.innerHTML = originalHtml;
+          }, 2000);
+        });
+      });
+    }
+
+    // Event Listeners
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      renderPrompts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInputEl.focus();
+      renderPrompts();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderFilterPills();
+      renderPrompts();
+    });
+
+    // Initialize
+    renderFilterPills();
+    renderPrompts();
+  </script>
+</body>
+</html>
