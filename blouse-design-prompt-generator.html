@@ -538,21 +538,25 @@
           <p class="small-note text-xs text-slate-400 leading-relaxed">
             Illustrative sample body-measurement chart only. Sizing differs by region, brand, body shape and preferred ease. These are not universal blouse sizes or cutting measurements. Click “Use sample” to load a starting point into the measurement fields, then measure the wearer and correct every value.
           </p>
-          <div class="overflow-x-auto rounded-2xl border border-cyan-400/25 bg-[#040918]/90">
-            <table id="sizeTable" class="w-full text-left border-collapse min-w-[740px] text-xs">
+          <div class="flex items-center justify-between text-[11px] text-cyan-200/90">
+            <span class="font-semibold">All sizes shown together (XS – 5XL)</span>
+            <span id="sizeUnitBadge" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/30 font-mono text-[#00e5ff]">Unit: inches (in)</span>
+          </div>
+          <div class="rounded-2xl border border-cyan-400/25 bg-[#040918]/90 overflow-hidden">
+            <table id="sizeTable" class="w-full table-fixed border-collapse text-[10px] sm:text-[11px]">
               <thead>
-                <tr class="bg-[#091532] text-[#00e5ff] uppercase tracking-wider text-[11px]">
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Size</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Bust</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Under bust</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Waist</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Shoulder</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Front length</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Back length</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Armhole</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Sleeve length</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Sleeve round</th>
-                  <th class="px-3 py-2.5 border-b border-white/10 text-center">Action</th>
+                <tr class="bg-[#091532] text-[#00e5ff] uppercase tracking-wide text-[9.5px] sm:text-[10px] leading-tight">
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[7%]">Size</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[7.5%]">Bust</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Under<br>bust</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[7.5%]">Waist</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Shoul-<br>der</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Front<br>len</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Back<br>len</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Arm-<br>hole</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Sleeve<br>len</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[8.5%]">Sleeve<br>rnd</th>
+                  <th class="px-1 py-2 border-b border-white/10 text-center w-[18.5%]">Action</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/10 text-slate-200"></tbody>
@@ -1015,14 +1019,16 @@
 
     function renderSizeTable() {
       const unit = $('unit').value, factor = unit === 'cm' ? 2.54 : 1, suffix = unit === 'cm' ? 'cm' : 'in';
-      const btnText = currentLanguage === 'en' ? 'Use sample' : currentLanguage === 'hi' ? 'नमूना उपयोग करें' : 'Use sample / नमूना उपयोग करें';
+      const badge = $('sizeUnitBadge');
+      if (badge) badge.textContent = unit === 'cm' ? 'Unit: centimetres (cm)' : 'Unit: inches (in)';
+      const btnText = currentLanguage === 'en' ? 'Use sample' : currentLanguage === 'hi' ? 'नमूना लें' : 'Use / नमूना';
       $('sizeTable').querySelector('tbody').innerHTML = sizeData.map(row => {
         const vals = measurementIds.map(k => (row[k] * factor).toFixed(1));
         return `<tr class="hover:bg-cyan-400/5 transition">
-          <td class="px-3 py-2 text-center font-extrabold text-[#ffd600]">${row.size}</td>
-          ${vals.map(v => `<td class="px-3 py-2 text-center font-mono text-xs">${v} ${suffix}</td>`).join('')}
-          <td class="px-3 py-2 text-center">
-            <button type="button" onclick="loadSample('${row.size}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#00e5ff] bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 transition cursor-pointer whitespace-nowrap">${btnText}</button>
+          <td class="px-1 py-2 text-center font-extrabold text-[#ffd600]">${row.size}</td>
+          ${vals.map(v => `<td class="px-0.5 py-2 text-center font-mono tabular-nums">${v}</td>`).join('')}
+          <td class="px-1 py-1.5 text-center">
+            <button type="button" onclick="loadSample('${row.size}')" class="px-2 py-1 rounded-lg text-[10px] font-bold text-[#00e5ff] bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 transition cursor-pointer leading-tight">${btnText}</button>
           </td>
         </tr>`;
       }).join('');
