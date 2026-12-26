@@ -250,7 +250,7 @@
       <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-100">
         <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-[#ffd600] text-[#060d1f] shrink-0">What's New</span>
         <span>
-          Added <strong>Blouse Design, Cutting Pattern &amp; PDF Generator</strong> (bilingual EN/HI + tiled A4 starter blocks) and categorized 9 playbooks with live filtering.
+          Added <strong>MCP for QA Engineers &amp; Automation Testers</strong> (12 server categories, Windows configs for Claude/Copilot/ChatGPT, and UI+API+SQL examples).
         </span>
       </div>
       <button
@@ -271,7 +271,7 @@
     <section class="text-center max-w-4xl mx-auto space-y-4">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30">
         <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
-        AI.WORLD.TOOLS • 9 PLAYBOOKS &amp; 6 MINI-TOOLS
+        AI.WORLD.TOOLS • 11 PLAYBOOKS &amp; 6 MINI-TOOLS
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white dark:text-white leading-tight">
@@ -285,7 +285,7 @@
       <!-- Filter Pills -->
       <div id="filterPills" class="flex flex-wrap items-center justify-center gap-2 pt-2">
         <button type="button" data-category="all" onclick="selectCategory('all')" class="filter-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 transition cursor-pointer">
-          All Guides (9)
+          All Guides (11)
         </button>
         <button type="button" data-category="chat" onclick="selectCategory('chat')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
           AI Chat &amp; Research (3)
@@ -301,6 +301,9 @@
         </button>
         <button type="button" data-category="hosting" onclick="selectCategory('hosting')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
           Hosting &amp; Deployment (1)
+        </button>
+        <button type="button" data-category="qa" onclick="selectCategory('qa')" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 text-slate-200 hover:border-[#00e5ff] transition cursor-pointer">
+          QA, BA &amp; MCP (2)
         </button>
       </div>
     </section>
@@ -360,6 +363,8 @@
               <option value="fashion">Blouse &amp; Tailoring</option>
               <option value="study">Notes &amp; Sheets</option>
               <option value="deploy">Deploy Website</option>
+              <option value="qa">QA Automation &amp; MCP</option>
+              <option value="ba">Business Analysis &amp; MCP</option>
             </select>
             <select id="quizSpeed" class="hub-select">
               <option value="fast">Fast Draft</option>
@@ -556,6 +561,26 @@
         items: [
           { href: 'deploy-static-site-guide.html', title: 'Deploy Static Site Guide', desc: 'Publish HTML/JS hubs to Cloudflare Pages, GitHub Pages, or Netlify.', tags: ['deploy', 'cloudflare', 'hosting'] }
         ]
+      },
+      {
+        id: 'qa',
+        title: '6. QA Automation & MCP',
+        accent: 'text-[#00e5ff]',
+        badge: 'border-cyan-400/30 bg-cyan-500/10 text-[#00e5ff]',
+        items: [
+          {
+            href: 'mcp-qa-guide.html',
+            title: 'MCP for QA Engineers & Automation Testers',
+            desc: '12 MCP server categories, Windows configs for Claude/Copilot/ChatGPT, UI + API + SQL examples & roadmap.',
+            tags: ['mcp', 'qa', 'playwright', 'sql']
+          },
+          {
+            href: 'mcp-ba-guide.html',
+            title: 'MCP for Business Analysts (BA)',
+            desc: 'Top 15 BA MCP integrations, BRD/FRD generation, user stories, gap & impact analysis & AI BA Assistant.',
+            tags: ['mcp', 'ba', 'brd', 'jira']
+          }
+        ]
       }
     ];
 
@@ -739,7 +764,9 @@
         visuals: { title: 'Image & Video Prompts', href: 'image-video-prompts.html' },
         fashion: { title: 'Blouse Design, Cutting Pattern & PDF Generator', href: 'blouse-design-prompt-generator.html' },
         study: { title: 'NotebookLM Study Workflows', href: 'notebooklm-study-workflows.html' },
-        deploy: { title: 'Deploy Static Site Guide', href: 'deploy-static-site-guide.html' }
+        deploy: { title: 'Deploy Static Site Guide', href: 'deploy-static-site-guide.html' },
+        qa: { title: 'MCP for QA Engineers & Automation Testers', href: 'mcp-qa-guide.html' },
+        ba: { title: 'MCP for Business Analysts (BA)', href: 'mcp-ba-guide.html' }
       };
       const pick = map[goal];
       $('quizResult').innerHTML = `Recommended: <a href="${pick.href}" class="font-extrabold text-[#ffd600] underline">${pick.title}</a> (${$('quizSpeed').value} • ${$('quizBudget').value})`;

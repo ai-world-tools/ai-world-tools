@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP for Business Analysts (BA) – Complete Guide — AI.WORLD.TOOLS</title>
+  <meta name="description" content="Complete Business Analyst guide to Model Context Protocol (MCP): all 12 sections from the PDF handbook including 15 BA integrations, banking KYC examples, BRD/FRD, Given-When-Then stories, gap &amp; impact analysis, AS-IS/TO-BE, BI data checks, ChatGPT/Claude/Copilot, MCP vs AI Agent, architecture SVGs, and BA vs QA shared platform." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { brandNavy: '#060d1f', brandBlue: '#0a1633', brandCyan: '#00e5ff', brandYellow: '#ffd600', brandPurple: '#7c4dff' }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-body: #060d1f;
+      --bg-surface: linear-gradient(180deg, rgba(14,28,62,0.92) 0%, rgba(9,19,44,0.97) 100%);
+      --border-card: rgba(0,229,255,0.22);
+      --text-main: #e6eefc;
+      --text-muted: rgba(203,213,225,0.82);
+      --table-stripe: rgba(255,255,255,0.03);
+      --table-head-bg: #040918;
+      --table-head-text: #00e5ff;
+      --callout-bg: rgba(0,229,255,0.08);
+      --callout-border: #00e5ff;
+    }
+    html:not(.dark) {
+      --bg-body: #f1f5f9;
+      --bg-surface: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      --border-card: rgba(2,132,199,0.24);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --table-stripe: #f8fafc;
+      --table-head-bg: #0f3b5c;
+      --table-head-text: #ffffff;
+      --callout-bg: #ecfeff;
+      --callout-border: #0d9488;
+    }
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0,229,255,0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124,77,255,0.16), transparent 38%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+    }
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0,229,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,229,255,0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .card-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      backdrop-filter: blur(10px);
+    }
+    .glow-cyan { box-shadow: 0 0 24px rgba(0,229,255,0.2); }
+    .code-block {
+      background-color: #040918;
+      border: 1px solid rgba(0,229,255,0.24);
+      color: #e2e8f0;
+    }
+    .callout-box {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--callout-border);
+    }
+    .guide-table thead {
+      background-color: var(--table-head-bg);
+      color: var(--table-head-text);
+    }
+    .guide-table tbody tr:nth-child(even) {
+      background-color: var(--table-stripe);
+    }
+    .guide-table th, .guide-table td {
+      padding: 0.6rem 0.75rem;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(148,163,184,0.18);
+    }
+    .toc-pill {
+      transition: all 0.18s ease;
+    }
+    .toc-pill:hover {
+      border-color: #00e5ff;
+      transform: translateY(-1px);
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show { animation: slideUp 0.22s ease-out forwards; }
+    section { scroll-margin-top: 5.2rem; }
+  </style>
+</head>
+<body class="tech-grid antialiased">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img src="assets/logo.png" alt="AI.WORLD.TOOLS Logo" class="w-full h-full rounded-full object-cover bg-[#060d1f]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center">
+            <span class="text-[#00e5ff] font-black text-xs">AI</span>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base text-white">AI.WORLD.<span class="text-[#ffd600]">TOOLS</span></span>
+          <span class="text-[10px] sm:text-[11px] text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-cyan-200 bg-white/5 hover:bg-white/10 border border-cyan-400/25">← All Playbooks</a>
+        <a href="mcp-qa-guide.html" class="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-bold text-[#ffd600] bg-yellow-400/10 hover:bg-yellow-400/20 border border-yellow-400/30">QA Guide</a>
+        <button type="button" onclick="toggleTheme()" aria-label="Toggle color theme" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-cyan-400/25 text-[#ffd600] cursor-pointer">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
+    <!-- Hero / Cover Section -->
+    <section class="text-center max-w-4xl mx-auto space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-400/10 text-sky-700 dark:text-[#00e5ff] border border-cyan-400/30">
+        AI-Driven Business Analysis &amp; SDLC Handbook • All 12 Sections
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+        MCP for Business Analysts (BA) – Complete Guide
+      </h1>
+      <p class="text-sm sm:text-base opacity-85 max-w-3xl mx-auto leading-relaxed">
+        Practical guide to Model Context Protocol (MCP) for requirement gathering, BRD/FRD drafting, user stories, gap &amp; impact analysis, process optimization, stakeholder meetings, and building a shared BA + QA + Dev AI platform.
+      </p>
+
+      <!-- Cover Meta Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left pt-2">
+        <div class="card-surface rounded-2xl p-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-[#00e5ff] mb-1">Audience</div>
+          <p class="text-xs sm:text-sm font-medium opacity-90">Business Analysts, Product Owners, Scrum Masters &amp; Functional Leads</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-[#ffd600] mb-1">AI Hosts Covered</div>
+          <p class="text-xs sm:text-sm font-medium opacity-90">ChatGPT, Claude Desktop &amp; GitHub Copilot (VS Code)</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-300 mb-1">Core Focus</div>
+          <p class="text-xs sm:text-sm font-medium opacity-90">15 BA MCP Integrations, Banking KYC Examples &amp; AI BA Assistant</p>
+        </div>
+      </div>
+
+      <!-- Cover Callout: BA vs QA Focus -->
+      <div class="callout-box rounded-2xl p-4 text-left text-xs sm:text-sm leading-relaxed">
+        <div class="font-extrabold text-sky-700 dark:text-[#00e5ff] mb-1">BA vs QA Focus with MCP</div>
+        <p class="opacity-90">
+          <strong>QA</strong> uses MCP to execute tests, validate data, identify defects, and generate test reports.
+          <strong>BA</strong> uses MCP to gather information, analyze requirements, understand business processes, identify gaps, draft documentation, and support business decisions—sharing the same underlying MCP infrastructure.
+        </p>
+      </div>
+
+      <!-- Full 12-Section Quick Jump TOC -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 text-left">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600] mb-3">Table of Contents (All 12 Sections)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+          <a href="#sec-1" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">1.</span>What is MCP for a BA?</a>
+          <a href="#sec-2" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">2.</span>Top 15 BA MCP Integrations</a>
+          <a href="#sec-3" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">3.</span>Core BA Activities</a>
+          <a href="#sec-4" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">4.</span>Process Analysis (AS-IS / TO-BE)</a>
+          <a href="#sec-5" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">5.</span>Data Analysis &amp; BI</a>
+          <a href="#sec-6" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">6.</span>Stakeholder Meetings</a>
+          <a href="#sec-7" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">7.</span>Impact Analysis</a>
+          <a href="#sec-8" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">8.</span>ChatGPT, Claude &amp; Copilot</a>
+          <a href="#sec-9" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">9.</span>MCP vs AI Agent for BAs</a>
+          <a href="#sec-10" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">10.</span>Build Your AI BA Assistant</a>
+          <a href="#sec-11" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">11.</span>BA vs QA &amp; Shared Platform</a>
+          <a href="#sec-12" class="toc-pill px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5 font-semibold"><span class="text-teal-600 dark:text-[#00e5ff] font-black mr-1.5">12.</span>Roles &amp; Final Recommendation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="sec-1" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 1</span>
+        <h2 class="text-2xl sm:text-3xl font-black">1. What is MCP for a Business Analyst?</h2>
+      </div>
+      <p class="text-sm sm:text-base opacity-90">
+        Imagine a BA working on a banking application. A business stakeholder says:
+        <em class="font-semibold text-sky-700 dark:text-cyan-200">&ldquo;We need to introduce a new customer onboarding process with automated KYC verification.&rdquo;</em>
+      </p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card-surface rounded-2xl p-5 space-y-3">
+          <h3 class="font-extrabold text-lg text-amber-600 dark:text-[#ffd600]">Traditionally, the BA Would:</h3>
+          <ol class="list-decimal list-inside text-xs sm:text-sm space-y-1.5 opacity-90">
+            <li>Arrange stakeholder meetings</li>
+            <li>Collect requirements</li>
+            <li>Review existing documentation</li>
+            <li>Understand the current business process</li>
+            <li>Identify gaps</li>
+            <li>Prepare BRD / FRD</li>
+            <li>Create user stories</li>
+            <li>Define acceptance criteria</li>
+            <li>Coordinate with developers and QA</li>
+            <li>Update Jira and Confluence</li>
+          </ol>
+        </div>
+        <div class="card-surface rounded-2xl p-5 space-y-3">
+          <h3 class="font-extrabold text-lg text-sky-700 dark:text-[#00e5ff]">With MCP-Connected AI Assistants</h3>
+          <p class="text-xs sm:text-sm opacity-90">You can ask Claude:</p>
+          <pre class="code-block rounded-xl p-3.5 text-xs font-mono whitespace-pre-wrap">“Read all existing customer onboarding documentation from Confluence, review related Jira tickets, identify the existing process, compare it with the proposed requirement, and prepare a gap analysis.”</pre>
+          <button type="button" onclick="copyText('Read all existing customer onboarding documentation from Confluence, review related Jira tickets, identify the existing process, compare it with the proposed requirement, and prepare a gap analysis.')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#00e5ff] text-[#060d1f] hover:brightness-110 cursor-pointer">Copy Prompt</button>
+          <div class="pt-1">
+            <p class="text-xs font-bold uppercase tracking-wider opacity-80 mb-2">The AI Can Coordinate:</p>
+            <ul class="text-xs sm:text-sm space-y-1 opacity-90 list-disc list-inside">
+              <li><strong>Confluence MCP</strong> to retrieve existing documentation.</li>
+              <li><strong>Jira MCP</strong> to retrieve related stories and defects.</li>
+              <li><strong>Database MCP</strong> to understand relevant data structures, if authorized.</li>
+              <li><strong>File MCP</strong> to read BRDs, FRDs, and process documents.</li>
+              <li><strong>Diagramming tools</strong> to create process-flow representations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-2" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-cyan-400/20 pb-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 2</span>
+          <h2 class="text-2xl sm:text-3xl font-black">2. Top 15 MCP Integrations Useful for Business Analysts</h2>
+        </div>
+        <input id="baSearch" type="search" oninput="renderIntegrations()" placeholder="Filter integrations (e.g. Jira, SQL, Figma)..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-[#040918]/90 text-slate-900 dark:text-white border border-cyan-500/40 dark:border-cyan-400/30 outline-none" />
+      </div>
+      <div class="card-surface rounded-2xl p-5 overflow-x-auto">
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-14">No.</th>
+              <th class="w-2/5">MCP Integration</th>
+              <th>BA Application</th>
+            </tr>
+          </thead>
+          <tbody id="baTableBody"></tbody>
+        </table>
+        <p class="text-xs italic opacity-75 mt-3">
+          <strong>Note:</strong> These are integration categories, not a claim that every named application has an official MCP server. Some require custom or third-party implementations.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-3" class="space-y-6">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 3</span>
+        <h2 class="text-2xl sm:text-3xl font-black">3. How MCP Helps with Core BA Activities</h2>
+      </div>
+
+      <!-- 3A -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-extrabold text-lg text-sky-700 dark:text-[#00e5ff]">A. Requirement Gathering and Analysis</h3>
+          <button type="button" onclick="copyText('Review all documents related to customer onboarding. Identify business requirements, functional requirements, business rules, assumptions, dependencies and open questions.')" class="self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer">Copy Prompt</button>
+        </div>
+        <p class="text-xs sm:text-sm opacity-90">
+          Requirements arrive from emails, meetings, Jira, Confluence, business documents, and stakeholder chats.
+          <em>Prompt:</em> &ldquo;Review all documents related to customer onboarding. Identify business requirements, functional requirements, business rules, assumptions, dependencies and open questions.&rdquo;
+        </p>
+        <div class="overflow-x-auto">
+          <table class="guide-table w-full text-xs sm:text-sm text-left">
+            <thead>
+              <tr>
+                <th class="w-1/3">Category</th>
+                <th>Identified Requirement (Illustrative)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-semibold">Business requirement</td><td>Reduce customer onboarding time</td></tr>
+              <tr><td class="font-semibold">Functional requirement</td><td>Enable digital customer registration</td></tr>
+              <tr><td class="font-semibold">Business rule</td><td>PAN verification is mandatory</td></tr>
+              <tr><td class="font-semibold">Dependency</td><td>Integration with KYC service</td></tr>
+              <tr><td class="font-semibold">Assumption</td><td>Customer has a valid mobile number</td></tr>
+              <tr><td class="font-semibold">Open question</td><td>What happens if KYC verification fails?</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3B -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-extrabold text-lg text-sky-700 dark:text-[#00e5ff]">B. BRD and FRD Generation</h3>
+          <button type="button" onclick="copyText('Read the approved requirements from Jira and Confluence. Generate a BRD with business objectives, scope, stakeholders, current process, proposed process, business requirements, assumptions, dependencies and risks.')" class="self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer">Copy Prompt</button>
+        </div>
+        <p class="text-xs sm:text-sm opacity-90">
+          Draft BRDs, FRDs, SRS documents, business process docs, functional specs, and requirement traceability matrices.
+          <em>Prompt:</em> &ldquo;Read the approved requirements from Jira and Confluence. Generate a BRD with business objectives, scope, stakeholders, current process, proposed process, business requirements, assumptions, dependencies and risks.&rdquo;
+        </p>
+        <pre class="code-block rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">BRD: Customer Onboarding (Illustrative Draft)
+
+1. Business Objective:  Reduce onboarding time by 50%.
+2. Business Scope:      Digital customer registration.
+3. Functional Reqs:     FR-001: Customer registration | FR-002: PAN validation
+                        FR-003: KYC verification      | FR-004: Account creation
+4. Business Rules:      BR-001: PAN is mandatory | BR-002: Duplicate PAN not allowed
+5. Dependencies:        External KYC integration.
+6. Risks:               KYC service availability.</pre>
+        <div class="callout-box rounded-xl p-3.5 text-xs sm:text-sm">
+          <strong class="text-sky-700 dark:text-[#00e5ff]">Governance Reminder:</strong> The BA must review and obtain stakeholder approval before treating AI-generated documentation as an approved requirement.
+        </div>
+      </div>
+
+      <!-- 3C -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-extrabold text-lg text-amber-600 dark:text-[#ffd600]">C. User Story and Acceptance Criteria Generation</h3>
+          <button type="button" onclick="copyText('Analyze the approved customer onboarding requirement and create INVEST-compliant user stories with acceptance criteria using the Given-When-Then format.')" class="self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-bold bg-[#ffd600] text-[#060d1f] cursor-pointer">Copy Prompt</button>
+        </div>
+        <p class="text-xs sm:text-sm opacity-90">
+          <em>Prompt:</em> &ldquo;Analyze the approved customer onboarding requirement and create INVEST-compliant user stories with acceptance criteria using the Given-When-Then format.&rdquo;
+        </p>
+        <pre class="code-block rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">Story ID: US-001 | Title: Register a New Customer
+As a new customer, I want to register myself through the digital onboarding application,
+so that I can initiate the account opening process without visiting a branch.
+
+AC-01: Successful Registration
+  Given the customer provides all mandatory valid information,
+  When the customer submits the registration form,
+  Then the system creates the customer registration record.
+
+AC-02: Mandatory Field Validation
+  Given the customer leaves a mandatory field blank,
+  When the customer submits the registration form,
+  Then the system displays an appropriate validation message.
+
+AC-03: Duplicate PAN Validation
+  Given the PAN number already exists,
+  When the customer submits the registration form,
+  Then the system rejects the duplicate registration.</pre>
+      </div>
+
+      <!-- 3D -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-extrabold text-lg text-amber-600 dark:text-[#ffd600]">D. Gap Analysis</h3>
+          <button type="button" onclick="copyText('Compare the existing onboarding process with the proposed onboarding process. Identify missing functionality, process gaps, impacted systems, dependencies and additional business requirements.')" class="self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-bold bg-[#ffd600] text-[#060d1f] cursor-pointer">Copy Prompt</button>
+        </div>
+        <p class="text-xs sm:text-sm opacity-90">
+          <em>Prompt:</em> &ldquo;Compare the existing onboarding process with the proposed onboarding process. Identify missing functionality, process gaps, impacted systems, dependencies and additional business requirements.&rdquo;
+        </p>
+        <div class="overflow-x-auto">
+          <table class="guide-table w-full text-xs sm:text-sm text-left">
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Existing Process</th>
+                <th>Proposed Process</th>
+                <th>Gap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-semibold">Registration</td><td>Branch-based</td><td>Digital</td><td class="font-semibold text-amber-600 dark:text-[#ffd600]">New functionality</td></tr>
+              <tr><td class="font-semibold">PAN verification</td><td>Manual</td><td>Automated</td><td class="font-semibold text-amber-600 dark:text-[#ffd600]">Integration required</td></tr>
+              <tr><td class="font-semibold">KYC</td><td>Manual</td><td>API-based</td><td class="font-semibold text-amber-600 dark:text-[#ffd600]">New integration</td></tr>
+              <tr><td class="font-semibold">Account creation</td><td>Manual approval</td><td>Automated workflow</td><td class="font-semibold text-amber-600 dark:text-[#ffd600]">Process change</td></tr>
+              <tr><td class="font-semibold">Notifications</td><td>SMS</td><td>SMS + Email</td><td class="font-semibold text-amber-600 dark:text-[#ffd600]">Enhancement</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-4" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 4</span>
+        <h2 class="text-2xl sm:text-3xl font-black">4. MCP for Business Process Analysis (AS-IS / TO-BE)</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <p class="text-xs sm:text-sm opacity-90">
+          Supports AS-IS / TO-BE modeling, process optimization, workflow analysis, and bottleneck identification.
+          Example requirement: <em>&ldquo;Currently, loan approval takes five working days. We want to reduce it to one working day.&rdquo;</em>
+        </p>
+        <div class="overflow-x-auto">
+          <table class="guide-table w-full text-xs sm:text-sm text-left">
+            <thead>
+              <tr>
+                <th class="w-1/2">AS-IS Process</th>
+                <th class="w-1/2">TO-BE Process</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Manual document verification</td><td class="font-semibold text-emerald-700 dark:text-emerald-300">Automated document validation</td></tr>
+              <tr><td>Manual credit check</td><td class="font-semibold text-emerald-700 dark:text-emerald-300">Automated credit bureau integration</td></tr>
+              <tr><td>Manual approval routing</td><td class="font-semibold text-emerald-700 dark:text-emerald-300">Rule-based approval routing</td></tr>
+              <tr><td>Manual customer notification</td><td class="font-semibold text-emerald-700 dark:text-emerald-300">Automated notifications</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs opacity-80">AI can also help draft BPMN-style process diagrams using suitable diagramming tools.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-5" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 5</span>
+        <h2 class="text-2xl sm:text-3xl font-black">5. MCP for Data Analysis &amp; Business Intelligence</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card-surface rounded-2xl p-5 space-y-3 overflow-x-auto">
+          <h3 class="font-extrabold text-base text-sky-700 dark:text-[#00e5ff]">Data &amp; BI Integrations</h3>
+          <table class="guide-table w-full text-xs sm:text-sm text-left">
+            <thead>
+              <tr>
+                <th class="w-2/5">Integration</th>
+                <th>Business Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-semibold">SQL Server MCP</td><td>Query business databases</td></tr>
+              <tr><td class="font-semibold">Excel integration</td><td>Analyze spreadsheets</td></tr>
+              <tr><td class="font-semibold">Power BI integration</td><td>Analyze business dashboards</td></tr>
+              <tr><td class="font-semibold">Python data-analysis MCP</td><td>Statistical analysis</td></tr>
+              <tr><td class="font-semibold">Snowflake integration</td><td>Enterprise data analysis</td></tr>
+              <tr><td class="font-semibold">PostgreSQL MCP</td><td>Business data retrieval</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-surface rounded-2xl p-5 space-y-3 overflow-x-auto">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-extrabold text-base text-amber-600 dark:text-[#ffd600]">Onboarding Rejection Analysis</h3>
+            <button type="button" onclick="copyText('Analyze onboarding transaction records for the last three months. Group failures by rejection reason, branch and month.')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#ffd600] text-[#060d1f] cursor-pointer">Copy Prompt</button>
+          </div>
+          <p class="text-xs italic opacity-85"><em>Example:</em> &ldquo;Analyze onboarding transaction records for the last three months. Group failures by rejection reason, branch and month.&rdquo;</p>
+          <table class="guide-table w-full text-xs sm:text-sm text-left">
+            <thead>
+              <tr>
+                <th>Rejection Reason</th>
+                <th>Previous Month</th>
+                <th>Current Month</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="font-semibold">Invalid PAN</td><td>120</td><td class="text-rose-600 dark:text-rose-300 font-bold">185</td></tr>
+              <tr><td class="font-semibold">KYC Failure</td><td>80</td><td class="text-rose-600 dark:text-rose-300 font-bold">140</td></tr>
+              <tr><td class="font-semibold">Duplicate Customer</td><td>45</td><td>48</td></tr>
+              <tr><td class="font-semibold">Missing Documents</td><td>90</td><td class="text-rose-600 dark:text-rose-300 font-bold">160</td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs italic opacity-80"><strong>Important:</strong> Correlation is not proof of root cause. Always validate explanations with business owners and source data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="sec-6" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 6</span>
+        <h2 class="text-2xl sm:text-3xl font-black">6. MCP for Stakeholder Meetings</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-3 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p class="text-xs sm:text-sm opacity-90">
+            <em>Prompt:</em> &ldquo;Analyze the meeting transcript. Generate meeting minutes, business decisions, action items, owners, deadlines, unresolved questions and newly identified requirements.&rdquo;
+          </p>
+          <button type="button" onclick="copyText('Analyze the meeting transcript. Generate meeting minutes, business decisions, action items, owners, deadlines, unresolved questions and newly identified requirements.')" class="self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer shrink-0">Copy Prompt</button>
+        </div>
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/5">Type</th>
+              <th class="w-1/2">Description</th>
+              <th class="w-1/4">Owner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold text-sky-700 dark:text-[#00e5ff]">Decision</td><td>PAN verification is mandatory</td><td>Business</td></tr>
+            <tr><td class="font-semibold text-emerald-700 dark:text-emerald-300">Action</td><td>Confirm KYC API availability</td><td>Technical Team</td></tr>
+            <tr><td class="font-semibold text-emerald-700 dark:text-emerald-300">Action</td><td>Define rejection scenarios</td><td>BA</td></tr>
+            <tr><td class="font-semibold text-amber-600 dark:text-[#ffd600]">Open question</td><td>Retry mechanism for failed KYC</td><td>Business</td></tr>
+            <tr><td class="font-semibold text-purple-700 dark:text-purple-300">Dependency</td><td>External KYC provider</td><td>Integration Team</td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs italic opacity-80">Always verify meeting summaries against the actual discussion before distributing them.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="sec-7" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 7</span>
+        <h2 class="text-2xl sm:text-3xl font-black">7. MCP for Impact Analysis</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-3 overflow-x-auto">
+        <p class="text-xs sm:text-sm opacity-90">
+          Example change request: <em class="font-semibold text-sky-700 dark:text-cyan-200">&ldquo;Customer identification should now support both PAN and Aadhaar.&rdquo;</em>
+        </p>
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/3">Component</th>
+              <th>Potential Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">Registration UI</td><td>Add identification-type selection</td></tr>
+            <tr><td class="font-semibold">API</td><td>Update request and response schema</td></tr>
+            <tr><td class="font-semibold">Database</td><td>Review identification-type storage</td></tr>
+            <tr><td class="font-semibold">Validation</td><td>Add Aadhaar validation rules</td></tr>
+            <tr><td class="font-semibold">Reports</td><td>Update customer identification reports</td></tr>
+            <tr><td class="font-semibold">Integration</td><td>Review external verification service</td></tr>
+            <tr><td class="font-semibold">QA</td><td>Add Aadhaar-specific test scenarios</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="sec-8" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 8</span>
+        <h2 class="text-2xl sm:text-3xl font-black">8. Integrating MCP with ChatGPT, Claude &amp; Copilot for BA</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-3 overflow-x-auto">
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/5">AI Assistant</th>
+              <th class="w-2/5">Best BA Applications</th>
+              <th class="w-2/5">Sample Prompt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-extrabold text-sky-700 dark:text-[#00e5ff]">ChatGPT</td>
+              <td>Requirement analysis, document generation, gap analysis</td>
+              <td>Read Jira + Confluence docs, prepare BRD &amp; spot conflicts.</td>
+            </tr>
+            <tr>
+              <td class="font-extrabold text-amber-600 dark:text-[#ffd600]">Claude Desktop</td>
+              <td>Large document analysis, BRD/FRD review, stakeholder discussions</td>
+              <td>Review 5 BRDs for duplicates, conflicts &amp; missing ACs.</td>
+            </tr>
+            <tr>
+              <td class="font-extrabold text-purple-700 dark:text-purple-300">GitHub Copilot</td>
+              <td>Technical requirement analysis, API specs, code impact analysis</td>
+              <td>Check OpenAPI &amp; API code for endpoints missing for new req.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-xs italic opacity-80">
+          <strong>Note:</strong> GitHub Copilot is especially useful when BA work overlaps with technical teams—not necessarily the first choice for non-technical BAs focused purely on business documentation.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section id="sec-9" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 9</span>
+        <h2 class="text-2xl sm:text-3xl font-black">9. MCP vs AI Agent for Business Analysts</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 overflow-x-auto">
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/4">BA Activity</th>
+              <th class="w-1/3">Traditional BA</th>
+              <th>MCP + AI Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">Requirement gathering</td><td>Manual meetings &amp; doc reviews</td><td>Retrieves &amp; organizes from connected sources</td></tr>
+            <tr><td class="font-semibold">BRD creation</td><td>Manual documentation</td><td>Generates structured drafts</td></tr>
+            <tr><td class="font-semibold">User stories</td><td>Manually written</td><td>Drafts stories &amp; acceptance criteria</td></tr>
+            <tr><td class="font-semibold">Gap analysis</td><td>Manual comparison</td><td>Compares connected requirements &amp; docs</td></tr>
+            <tr><td class="font-semibold">Impact analysis</td><td>Manual investigation</td><td>Searches multiple systems for dependencies</td></tr>
+            <tr><td class="font-semibold">Process mapping</td><td>Manual diagramming</td><td>Helps draft AS-IS / TO-BE processes</td></tr>
+            <tr><td class="font-semibold">Meeting minutes</td><td>Manual notes</td><td>Summarizes authorized transcripts</td></tr>
+            <tr><td class="font-semibold">Data analysis</td><td>Excel / SQL</td><td>Natural-language analysis via connected tools</td></tr>
+            <tr><td class="font-semibold">Traceability</td><td>Manual mapping</td><td>Links requirements, stories &amp; test cases</td></tr>
+            <tr><td class="font-semibold">Change management</td><td>Manual impact assessment</td><td>Identifies potentially impacted artifacts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section id="sec-10" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 10</span>
+        <h2 class="text-2xl sm:text-3xl font-black">10. Build Your Own AI Business Analyst Assistant</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-5 overflow-x-auto">
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/4">Component</th>
+              <th class="w-2/5">Technology</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">Programming / MCP</td><td>Python + FastMCP</td><td>Core runtime &amp; MCP tools</td></tr>
+            <tr><td class="font-semibold">AI Model / Agent</td><td>GPT / Claude / Ollama + LangGraph</td><td>Reasoning &amp; orchestration</td></tr>
+            <tr><td class="font-semibold">RAG &amp; Documents</td><td>LangChain + FAISS · PDF/DOCX/XLSX</td><td>Document indexing &amp; exports</td></tr>
+            <tr><td class="font-semibold">Frontend &amp; Sources</td><td>Streamlit · Jira / Confluence / SQL MCP</td><td>UI dashboard &amp; live enterprise data</td></tr>
+          </tbody>
+        </table>
+
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-sky-700 dark:text-[#00e5ff] mb-2">12 Core Features:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>1.</strong> Requirement extraction</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>2.</strong> BRD generation</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>3.</strong> FRD generation</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>4.</strong> User story generation</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>5.</strong> Acceptance criteria</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>6.</strong> Gap analysis</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>7.</strong> AS-IS/TO-BE analysis</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>8.</strong> Impact analysis</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>9.</strong> Meeting minutes</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>10.</strong> Traceability matrix</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>11.</strong> Change request analysis</div>
+            <div class="px-3 py-2 rounded-xl border border-cyan-400/20 bg-white/50 dark:bg-white/5"><strong>12.</strong> Business data analysis</div>
+          </div>
+        </div>
+
+        <!-- Figure 1 SVG -->
+        <figure class="pt-2 text-center">
+          <div class="rounded-xl bg-white p-3 sm:p-4 border border-slate-200 dark:border-cyan-400/25 overflow-x-auto">
+            <svg viewBox="0 0 680 230" class="w-full max-w-3xl h-auto mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI BA Assistant Architecture">
+              <defs>
+                <marker id="baArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3b5c"/>
+                </marker>
+              </defs>
+              <rect x="210" y="6" width="260" height="32" rx="5" fill="#0f3b5c"/>
+              <text x="340" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">BUSINESS ANALYST → AI BA ASSISTANT</text>
+              <line x1="340" y1="38" x2="340" y2="52" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr)"/>
+              <rect x="260" y="54" width="160" height="24" rx="4" fill="#0d9488"/>
+              <text x="340" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">MCP CLIENT</text>
+              <line x1="340" y1="78" x2="340" y2="88" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="140" y1="88" x2="540" y2="88" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="140" y1="88" x2="140" y2="98" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr)"/>
+              <line x1="340" y1="88" x2="340" y2="98" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr)"/>
+              <line x1="540" y1="88" x2="540" y2="98" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr)"/>
+
+              <rect x="75" y="100" width="130" height="28" rx="4" fill="#f1f6f9" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="140" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f3b5c">Jira MCP</text>
+              <rect x="275" y="100" width="130" height="28" rx="4" fill="#f1f6f9" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="340" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f3b5c">Confluence MCP</text>
+              <rect x="475" y="100" width="130" height="28" rx="4" fill="#f1f6f9" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="540" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#0f3b5c">SharePoint MCP</text>
+
+              <line x1="140" y1="128" x2="140" y2="138" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="340" y1="128" x2="340" y2="138" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="540" y1="128" x2="540" y2="138" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="140" y1="138" x2="540" y2="138" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="340" y1="138" x2="340" y2="148" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr)"/>
+
+              <rect x="145" y="150" width="390" height="28" rx="4" fill="#0f3b5c"/>
+              <text x="340" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">DOCUMENT ANALYSIS → RAG ENGINE → LANGGRAPH AGENT</text>
+
+              <line x1="340" y1="178" x2="340" y2="190" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr)"/>
+              <rect x="80" y="192" width="520" height="30" rx="5" fill="#0d9488"/>
+              <text x="340" y="211" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.8" font-weight="700" fill="#ffffff">BRD/FRD · GAP ANALYSIS · IMPACT ANALYSIS → STREAMLIT UI &amp; DOWNLOADS</text>
+            </svg>
+          </div>
+          <figcaption class="text-xs opacity-75 mt-2">Figure 1: AI-Powered Business Analyst Assistant architecture using FastMCP, RAG, and LangGraph.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 11 -->
+    <section id="sec-11" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 11</span>
+        <h2 class="text-2xl sm:text-3xl font-black">11. BA vs QA &amp; Shared AI Engineering Platform</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-5 overflow-x-auto">
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/4">Business Activity</th>
+              <th class="w-3/8">BA Agent</th>
+              <th class="w-3/8">QA Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">Requirement analysis</td><td>Primary responsibility</td><td>Reviews for testability</td></tr>
+            <tr><td class="font-semibold">BRD / FRD</td><td>Generates and reviews</td><td>Uses as testing reference</td></tr>
+            <tr><td class="font-semibold">User stories</td><td>Creates</td><td>Validates coverage</td></tr>
+            <tr><td class="font-semibold">Acceptance criteria</td><td>Defines</td><td>Converts into test scenarios</td></tr>
+            <tr><td class="font-semibold">Gap analysis</td><td>Business / process gaps</td><td>Functional / test coverage gaps</td></tr>
+            <tr><td class="font-semibold">API specifications</td><td>Analyzes business impact</td><td>Validates API behavior</td></tr>
+            <tr><td class="font-semibold">SQL</td><td>Business data analysis</td><td>Backend data validation</td></tr>
+            <tr><td class="font-semibold">Jira</td><td>Creates/manages stories</td><td>Creates/manages defects &amp; runs</td></tr>
+            <tr><td class="font-semibold">Reports</td><td>Business analysis</td><td>Test execution analysis</td></tr>
+          </tbody>
+        </table>
+
+        <!-- Figure 2 SVG -->
+        <figure class="pt-1 text-center">
+          <div class="rounded-xl bg-white p-3 sm:p-4 border border-slate-200 dark:border-cyan-400/25 overflow-x-auto">
+            <svg viewBox="0 0 680 178" class="w-full max-w-3xl h-auto mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shared AI Engineering Platform">
+              <defs>
+                <marker id="baArr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3b5c"/>
+                </marker>
+              </defs>
+              <rect x="195" y="6" width="290" height="30" rx="5" fill="#0f3b5c"/>
+              <text x="340" y="25" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff">AI ENGINEERING PLATFORM · MCP INFRA</text>
+              <line x1="340" y1="36" x2="340" y2="48" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="120" y1="48" x2="560" y2="48" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="120" y1="48" x2="120" y2="60" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr2)"/>
+              <line x1="340" y1="48" x2="340" y2="60" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr2)"/>
+              <line x1="560" y1="48" x2="560" y2="60" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr2)"/>
+
+              <rect x="35" y="62" width="170" height="58" rx="5" fill="#f1f6f9" stroke="#0d9488" stroke-width="1.6"/>
+              <text x="120" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f3b5c">BA AGENT</text>
+              <text x="120" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#334155">BRD/FRD · Stories</text>
+              <text x="120" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#334155">Gap &amp; Impact Analysis</text>
+
+              <rect x="255" y="62" width="170" height="58" rx="5" fill="#f1f6f9" stroke="#0d9488" stroke-width="1.6"/>
+              <text x="340" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f3b5c">QA AGENT</text>
+              <text x="340" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#334155">Test Cases · Execution</text>
+              <text x="340" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#334155">Validation &amp; Defects</text>
+
+              <rect x="475" y="62" width="170" height="58" rx="5" fill="#f1f6f9" stroke="#0d9488" stroke-width="1.6"/>
+              <text x="560" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0f3b5c">DEV AGENT</text>
+              <text x="560" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#334155">Code Analysis · Review</text>
+              <text x="560" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#334155">Fixes &amp; Generation</text>
+
+              <line x1="120" y1="120" x2="120" y2="132" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="340" y1="120" x2="340" y2="132" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="560" y1="120" x2="560" y2="132" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="120" y1="132" x2="560" y2="132" stroke="#0f3b5c" stroke-width="1.5"/>
+              <line x1="340" y1="132" x2="340" y2="142" stroke="#0f3b5c" stroke-width="1.5" marker-end="url(#baArr2)"/>
+              <rect x="105" y="144" width="470" height="28" rx="5" fill="#0d9488"/>
+              <text x="340" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">SHARED KNOWLEDGE: Jira · Confluence · GitHub · Database · APIs · Docs</text>
+            </svg>
+          </div>
+          <figcaption class="text-xs opacity-75 mt-2">Figure 2: Shared enterprise MCP platform uniting BA, QA, and Dev agents under human approval.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 12 -->
+    <section id="sec-12" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-[#ffd600]">Section 12</span>
+        <h2 class="text-2xl sm:text-3xl font-black">12. Which Role Benefits Most &amp; Final Recommendation</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 space-y-4 overflow-x-auto">
+        <table class="guide-table w-full text-xs sm:text-sm text-left">
+          <thead>
+            <tr>
+              <th class="w-1/4">Role</th>
+              <th>MCP Opportunity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">Manual Tester</td><td>Requirement analysis, test-case generation, defect analysis</td></tr>
+            <tr><td class="font-semibold">Automation Tester</td><td>Browser, API, database and framework integrations</td></tr>
+            <tr><td class="font-semibold">Business Analyst</td><td>Requirement intelligence, documentation, impact analysis</td></tr>
+            <tr><td class="font-semibold">QA Lead</td><td>Test orchestration, reporting and quality metrics</td></tr>
+            <tr><td class="font-semibold">Product Owner</td><td>Backlog analysis and requirement prioritization</td></tr>
+            <tr><td class="font-semibold">Scrum Master</td><td>Meeting summaries, action tracking and sprint reporting</td></tr>
+            <tr><td class="font-semibold">SDET</td><td>Custom MCP server development and AI testing architecture</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout-box rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="text-sm sm:text-base font-extrabold text-sky-700 dark:text-[#00e5ff]">Flagship Portfolio Project: AI BA + QA Assistant</div>
+          <p class="text-xs sm:text-sm opacity-90 leading-relaxed">
+            Build a connected SDLC assistant that takes <strong>one business requirement</strong> and produces all 9 outputs—with human approval at every sign-off gate:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs font-medium">
+            <div>1. BRD</div>
+            <div>2. FRD</div>
+            <div>3. AS-IS / TO-BE process flow</div>
+            <div>4. User stories</div>
+            <div>5. Acceptance criteria</div>
+            <div>6. Gap analysis</div>
+            <div>7. Impact analysis</div>
+            <div>8. Positive &amp; negative test scenarios</div>
+            <div>9. Requirement traceability matrix</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <p class="font-bold text-white"><span class="text-[#00e5ff]">AI.WORLD.TOOLS</span> <span class="text-slate-400 font-normal">• @ai.world.tools</span></p>
+      <div class="flex items-center gap-4">
+        <a href="mcp-qa-guide.html" class="text-amber-300 hover:underline">QA MCP Guide</a>
+        <a href="index.html" class="text-cyan-400 hover:underline">← Back to Playbooks Hub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl"></div>
+
+  <script>
+    const BA_INTEGRATIONS = [
+      [1, 'Jira MCP', 'Requirements and user-story management'],
+      [2, 'Confluence MCP', 'Requirement documentation'],
+      [3, 'Microsoft SharePoint MCP', 'Document retrieval and analysis'],
+      [4, 'Google Drive MCP', 'BRD, FRD and document analysis'],
+      [5, 'Microsoft Teams MCP', 'Meeting information and discussions'],
+      [6, 'Slack MCP', 'Stakeholder communication analysis'],
+      [7, 'SQL Server MCP', 'Business data analysis'],
+      [8, 'Excel MCP / custom server', 'Data analysis and reconciliation'],
+      [9, 'Power BI integration', 'Business intelligence'],
+      [10, 'GitHub MCP', 'Technical impact analysis'],
+      [11, 'Salesforce integration', 'CRM requirement analysis'],
+      [12, 'ServiceNow integration', 'Business workflows and incident analysis'],
+      [13, 'Figma integration', 'UI/UX requirement analysis'],
+      [14, 'Diagramming MCP', 'Process flow and BPMN diagrams'],
+      [15, 'Email integration', 'Requirement communication and follow-ups']
+    ];
+
+    function renderIntegrations() {
+      const q = (document.getElementById('baSearch').value || '').trim().toLowerCase();
+      const rows = BA_INTEGRATIONS.filter(r => !q || r[1].toLowerCase().includes(q) || r[2].toLowerCase().includes(q));
+      const tbody = document.getElementById('baTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center opacity-70 py-4">No matching integrations found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r =>
+        `<tr><td class="font-bold">${r[0]}</td><td class="font-semibold">${r[1]}</td><td class="opacity-90">${r[2]}</td></tr>`
+      ).join('');
+    }
+
+    let toastTimer = null;
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const toast = document.getElementById('toast');
+        toast.textContent = 'Prompt copied!';
+        toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl toast-show';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2000);
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('aiwt_theme_v1', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    if (localStorage.getItem('aiwt_theme_v1') === 'light') {
+      document.documentElement.classList.remove('dark');
+      document.getElementById('themeIcon').textContent = '🌙';
+    }
+    renderIntegrations();
+  </script>
+</body>
+</html>

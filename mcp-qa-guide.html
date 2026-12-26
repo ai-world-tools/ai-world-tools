@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP for QA Engineers &amp; Automation Testers — AI.WORLD.TOOLS</title>
+  <meta name="description" content="Complete QA guide to Model Context Protocol (MCP): 12 server categories, priority order, Windows configs for Claude Desktop, GitHub Copilot &amp; ChatGPT, UI + API + SQL + CSV examples, custom server projects, comparison table, roadmap &amp; governance." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brandNavy: '#060d1f',
+            brandBlue: '#0a1633',
+            brandCyan: '#00e5ff',
+            brandYellow: '#ffd600',
+            brandPurple: '#7c4dff',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-body: #060d1f;
+      --bg-surface: linear-gradient(180deg, rgba(14, 28, 62, 0.9) 0%, rgba(9, 19, 44, 0.96) 100%);
+      --border-card: rgba(0, 229, 255, 0.2);
+      --text-main: #e6eefc;
+      --text-muted: #94a3b8;
+    }
+
+    html:not(.dark) {
+      --bg-body: #f1f5f9;
+      --bg-surface: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      --border-card: rgba(2, 132, 199, 0.22);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(255, 214, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #060d1f 0%, #0a1633 50%, #060d1f 100%);
+      background-attachment: fixed;
+    }
+
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    html:not(.dark) .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.2), inset 0 0 12px rgba(0, 229, 255, 0.06);
+    }
+
+    .card-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      backdrop-filter: blur(10px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #00e5ff, #7c4dff);
+      color: #060d1f;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .code-block {
+      background-color: #040918;
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      color: #e2e8f0;
+    }
+
+    html:not(.dark) .code-block {
+      background-color: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-show { animation: slideUp 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Sticky Header (matches index.html) -->
+  <header class="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#060d1f]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-[#00e5ff] via-[#7c4dff] to-[#ffd600] glow-cyan">
+          <img
+            src="assets/logo.png"
+            alt="AI.WORLD.TOOLS Logo"
+            class="w-full h-full rounded-full object-cover bg-[#060d1f]"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full rounded-full bg-[#060d1f] items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 64" class="w-7 h-7">
+              <line x1="32" y1="6" x2="32" y2="14" stroke="#00e5ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="6" r="3" fill="#ffd600"/>
+              <rect x="14" y="15" width="36" height="30" rx="11" fill="#e6eefc"/>
+              <rect x="19" y="21" width="26" height="17" rx="6" fill="#060d1f"/>
+              <circle cx="26" cy="29" r="3" fill="#00e5ff"/>
+              <circle cx="38" cy="29" r="3" fill="#00e5ff"/>
+              <path d="M27 34 Q32 37 37 34" stroke="#00e5ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-black text-sm sm:text-base tracking-wide text-white group-hover:text-[#00e5ff] transition">
+            AI.WORLD.<span class="text-[#ffd600]">TOOLS</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-cyan-300/80">@ai.world.tools</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-cyan-200 bg-white/5 hover:bg-white/10 border border-cyan-400/25 transition">
+          ← All Playbooks
+        </a>
+        <button
+          id="themeToggle"
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Toggle Light or Dark mode"
+          class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-cyan-400/25 text-[#ffd600] transition cursor-pointer"
+        >
+          <span id="themeIcon" class="text-base">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-12">
+
+    <!-- Hero -->
+    <section class="text-center max-w-4xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-cyan-400/10 text-[#00e5ff] border border-cyan-400/30">
+        <span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span>
+        AI-DRIVEN QUALITY ENGINEERING HANDBOOK • COMPLETE EDITION
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+        MCP for QA Engineers &amp; Automation Testers – Complete Guide
+      </h1>
+      <p class="text-sm sm:text-base opacity-80 max-w-2xl mx-auto leading-relaxed">
+        Practical fundamentals, architecture, 12 QA server categories in full detail, priority order, Windows integrations for Claude Desktop, GitHub Copilot &amp; ChatGPT, worked UI + API + SQL + CSV examples with outputs, custom server projects, comparison table, and career roadmap.
+      </p>
+
+      <!-- Audience / Integrations / Focus Meta Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left pt-2">
+        <div class="card-surface rounded-xl p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#00e5ff] mb-1">Audience</div>
+          <p class="text-xs opacity-90">QA Automation Engineers, Manual Testers, SDETs &amp; QA Leads</p>
+        </div>
+        <div class="card-surface rounded-xl p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ffd600] mb-1">Integrations Covered</div>
+          <p class="text-xs opacity-90">Claude Desktop, GitHub Copilot (VS Code) &amp; ChatGPT</p>
+        </div>
+        <div class="card-surface rounded-xl p-3.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300 mb-1">Core Focus</div>
+          <p class="text-xs opacity-90">Agentic AI Testing, Custom MCP Servers &amp; Governance</p>
+        </div>
+      </div>
+
+      <!-- Quick Jump TOC -->
+      <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs">
+        <a href="#sec-1" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">1. What is MCP?</a>
+        <a href="#sec-2" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">2. Architecture</a>
+        <a href="#sec-3" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">3. 12 Categories</a>
+        <a href="#sec-4" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">4. Priority Order</a>
+        <a href="#sec-5" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">5. Integrations</a>
+        <a href="#sec-6" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">6. Examples &amp; Outputs</a>
+        <a href="#sec-7" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">7. 5 Custom Projects</a>
+        <a href="#sec-8" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">8. Comparison</a>
+        <a href="#sec-9" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">9. Roadmap</a>
+        <a href="#sec-10" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">10. Security</a>
+        <a href="#sec-11" class="px-3 py-1.5 rounded-lg border border-cyan-400/25 bg-white/5 hover:border-[#00e5ff] transition">11. Resources</a>
+      </div>
+    </section>
+
+    <!-- 1. What is MCP? -->
+    <section id="sec-1" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 1</span>
+        <h2 class="text-2xl sm:text-3xl font-black">1. What is MCP?</h2>
+      </div>
+
+      <p class="text-sm sm:text-base opacity-90 leading-relaxed">
+        <strong>MCP</strong> stands for <strong>Model Context Protocol</strong>. It is an open standard that allows AI applications such as ChatGPT, Claude, and GitHub Copilot to communicate with external applications, databases, APIs, and tools. Think of MCP as a <strong>USB connector for AI applications</strong>—just as USB connects different hardware devices to a computer using one standard port, MCP connects AI models to different software tools through a standardized interface.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card-surface rounded-2xl p-5 space-y-2.5">
+          <h3 class="text-base font-extrabold text-rose-300">Example Without MCP</h3>
+          <p class="text-xs italic opacity-85">You ask an AI assistant: &ldquo;Check whether the customer record exists in the database.&rdquo; Without an integration, the AI cannot access SQL Server. You must:</p>
+          <ol class="list-decimal list-inside text-sm opacity-85 space-y-1">
+            <li>Open SQL Server Management Studio.</li>
+            <li>Execute a SQL query manually.</li>
+            <li>Copy the result set.</li>
+            <li>Paste it into the chat window.</li>
+            <li>Ask the AI to analyze the output.</li>
+          </ol>
+        </div>
+        <div class="card-surface rounded-2xl p-5 space-y-2.5">
+          <h3 class="text-base font-extrabold text-emerald-300">Example With MCP</h3>
+          <p class="text-xs italic opacity-85">You connect an SQL Server MCP and ask: &ldquo;Check whether customer ID 10025 exists in the customer table. Verify status and compare against expected.&rdquo; The AI assistant automatically:</p>
+          <ol class="list-decimal list-inside text-sm opacity-85 space-y-1">
+            <li>Connects via the MCP server.</li>
+            <li>Executes an authorized SQL query.</li>
+            <li>Fetches the database record.</li>
+            <li>Compares actual vs. expected values.</li>
+            <li>Reports <strong>PASS</strong> or <strong>FAIL</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 space-y-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#00e5ff]">MCP Exposes Three Primary Capabilities</h3>
+        <ul class="list-disc list-inside text-sm opacity-90 space-y-1.5">
+          <li><strong>Tools:</strong> Executable actions the AI can invoke (for example, click a button, send an HTTP request, run a SELECT query, or create a Jira bug).</li>
+          <li><strong>Resources:</strong> Structured context and data the AI can read (for example, OpenAPI specs, database schemas, test data CSVs, or execution logs).</li>
+          <li><strong>Prompts:</strong> Reusable workflow templates provided by a server (for example, a standard bug-triage prompt or regression-analysis prompt).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. How Does MCP Work? -->
+    <section id="sec-2" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 2</span>
+        <h2 class="text-2xl sm:text-3xl font-black">2. How Does MCP Work? Architecture</h2>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5 overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-[#040918] text-[#00e5ff]">
+            <tr>
+              <th class="px-4 py-2.5">Component</th>
+              <th class="px-4 py-2.5">Meaning</th>
+              <th class="px-4 py-2.5">QA Example</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr>
+              <td class="px-4 py-2.5 font-bold text-white">MCP Host</td>
+              <td class="px-4 py-2.5 opacity-90">The user-facing AI application managing the session and model.</td>
+              <td class="px-4 py-2.5 opacity-90">Claude Desktop, ChatGPT, VS Code (GitHub Copilot)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold text-white">MCP Client</td>
+              <td class="px-4 py-2.5 opacity-90">Protocol client inside the Host that maintains 1:1 connections with servers.</td>
+              <td class="px-4 py-2.5 opacity-90">Built-in MCP client inside Claude, ChatGPT, or VS Code</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-2.5 font-bold text-white">MCP Server</td>
+              <td class="px-4 py-2.5 opacity-90">Lightweight service that exposes external tools, resources, and prompts.</td>
+              <td class="px-4 py-2.5 opacity-90">Playwright MCP, SQL Server MCP, Jira / Atlassian MCP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Figure 1 SVG -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#00e5ff]">Figure 1: End-to-End MCP Architecture Coordinating Browser, Database &amp; Test-Management Servers</h3>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 700 265" class="w-full max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MCP QA Architecture">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00e5ff"/>
+              </marker>
+            </defs>
+            <rect x="20" y="16" width="145" height="48" rx="8" fill="#0a1633" stroke="#00e5ff" stroke-width="1.6"/>
+            <text x="92" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">QA ENGINEER</text>
+            <text x="92" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#94a3b8">Natural Language Prompt</text>
+            <line x1="165" y1="40" x2="218" y2="40" stroke="#00e5ff" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="220" y="16" width="210" height="48" rx="8" fill="#0e3a5c" stroke="#00e5ff" stroke-width="1.6"/>
+            <text x="325" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">AI ASSISTANT / LLM (HOST)</text>
+            <text x="325" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#99f6e4">ChatGPT · Claude · GitHub Copilot</text>
+            <line x1="430" y1="40" x2="488" y2="40" stroke="#00e5ff" stroke-width="1.6" marker-end="url(#arr)"/>
+
+            <rect x="490" y="16" width="190" height="48" rx="8" fill="#7c4dff" stroke="#c4b5fd" stroke-width="1.6"/>
+            <text x="585" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">MCP CLIENT</text>
+            <text x="585" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#ede9fe">stdio / Streamable HTTP</text>
+
+            <line x1="585" y1="64" x2="585" y2="86" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="130" y1="86" x2="585" y2="86" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="130" y1="86" x2="130" y2="104" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="350" y1="86" x2="350" y2="104" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="570" y1="86" x2="570" y2="104" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+
+            <rect x="45" y="106" width="170" height="44" rx="8" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="130" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ffd600">Playwright MCP</text>
+            <text x="130" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#cbd5e1">UI Actions &amp; DOM Snapshots</text>
+
+            <rect x="265" y="106" width="170" height="44" rx="8" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="350" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ffd600">SQL Server MCP</text>
+            <text x="350" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#cbd5e1">Authorized Queries &amp; Checks</text>
+
+            <rect x="485" y="106" width="170" height="44" rx="8" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="570" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ffd600">Jira / Atlassian MCP</text>
+            <text x="570" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#cbd5e1">Stories, Cases &amp; Defects</text>
+
+            <line x1="130" y1="150" x2="130" y2="165" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="350" y1="150" x2="350" y2="165" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="570" y1="150" x2="570" y2="165" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+
+            <rect x="65" y="167" width="130" height="30" rx="5" fill="#040918" stroke="#334155" stroke-width="1.2"/>
+            <text x="130" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#e2e8f0">Browser / Web App</text>
+
+            <rect x="285" y="167" width="130" height="30" rx="5" fill="#040918" stroke="#334155" stroke-width="1.2"/>
+            <text x="350" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#e2e8f0">SQL Database</text>
+
+            <rect x="505" y="167" width="130" height="30" rx="5" fill="#040918" stroke="#334155" stroke-width="1.2"/>
+            <text x="570" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#e2e8f0">Test Management</text>
+
+            <line x1="130" y1="197" x2="130" y2="212" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="350" y1="197" x2="350" y2="212" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="570" y1="197" x2="570" y2="212" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="130" y1="212" x2="570" y2="212" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="350" y1="212" x2="350" y2="223" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr)"/>
+
+            <rect x="190" y="225" width="320" height="32" rx="8" fill="#00e5ff"/>
+            <text x="350" y="245" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#060d1f">AI ANALYSIS → QA VALIDATION REPORT</text>
+          </svg>
+        </div>
+        <p class="text-xs italic opacity-85">For example, when you ask: &ldquo;Execute the login scenario, verify the customer details in SQL Server, and update the corresponding Jira test execution,&rdquo; the AI coordinates multiple MCP servers in sequence, subject to your permissions and configured integrations.</p>
+      </div>
+    </section>
+
+    <!-- 3. 12 Categories in Full Detail -->
+    <section id="sec-3" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-cyan-400/20 pb-2.5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 3</span>
+          <h2 class="text-2xl sm:text-3xl font-black">3. 12 Categories of MCP Servers for QA Engineers</h2>
+        </div>
+        <input
+          id="catSearch"
+          type="search"
+          oninput="renderCategories()"
+          placeholder="Filter categories (e.g. SQL, Playwright, CI/CD)..."
+          class="w-full sm:w-72 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-[#040918]/90 text-white placeholder-slate-400 border border-cyan-400/30 focus:border-[#00e5ff] outline-none"
+        />
+      </div>
+      <div id="catGrid" class="space-y-5"></div>
+    </section>
+
+    <!-- 4. Priority Order Table -->
+    <section id="sec-4" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 4</span>
+        <h2 class="text-2xl sm:text-3xl font-black">4. Priority Order: Which MCP Servers to Learn First</h2>
+      </div>
+      <p class="text-sm opacity-85">You do not need to learn all 12 categories simultaneously. Follow this practical priority order:</p>
+      <div class="card-surface rounded-2xl p-5 overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-[#040918] text-[#00e5ff]">
+            <tr>
+              <th class="px-3 py-2.5">Priority</th>
+              <th class="px-3 py-2.5">MCP Server</th>
+              <th class="px-3 py-2.5">Importance</th>
+              <th class="px-3 py-2.5">Primary Benefit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr><td class="px-3 py-2 font-bold">1</td><td class="px-3 py-2 font-semibold text-white">Playwright MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30 text-[11px] font-mono">Very High</span></td><td class="px-3 py-2 opacity-90">Live UI interaction &amp; DOM inspection</td></tr>
+            <tr><td class="px-3 py-2 font-bold">2</td><td class="px-3 py-2 font-semibold text-white">SQL Server MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30 text-[11px] font-mono">Very High</span></td><td class="px-3 py-2 opacity-90">Backend &amp; database verification</td></tr>
+            <tr><td class="px-3 py-2 font-bold">3</td><td class="px-3 py-2 font-semibold text-white">API Testing MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30 text-[11px] font-mono">Very High</span></td><td class="px-3 py-2 opacity-90">REST/OpenAPI &amp; schema validation</td></tr>
+            <tr><td class="px-3 py-2 font-bold">4</td><td class="px-3 py-2 font-semibold text-white">GitHub MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30 text-[11px] font-mono">Very High</span></td><td class="px-3 py-2 opacity-90">Framework reuse &amp; PR impact analysis</td></tr>
+            <tr><td class="px-3 py-2 font-bold">5</td><td class="px-3 py-2 font-semibold text-white">Jira / Atlassian MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-[#00e5ff] border border-cyan-400/30 text-[11px] font-mono">Very High</span></td><td class="px-3 py-2 opacity-90">Stories, test cases &amp; bug logging</td></tr>
+            <tr><td class="px-3 py-2 font-bold">6</td><td class="px-3 py-2 font-semibold text-white">Filesystem MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/30 text-[11px] font-mono">High</span></td><td class="px-3 py-2 opacity-90">CSV/JSON/PDF/XML test data checks</td></tr>
+            <tr><td class="px-3 py-2 font-bold">7</td><td class="px-3 py-2 font-semibold text-white">Jenkins MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/30 text-[11px] font-mono">High</span></td><td class="px-3 py-2 opacity-90">CI regression triage &amp; summaries</td></tr>
+            <tr><td class="px-3 py-2 font-bold">8</td><td class="px-3 py-2 font-semibold text-white">Sentry MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-400/30 text-[11px] font-mono">High</span></td><td class="px-3 py-2 opacity-90">Exception &amp; stack-trace correlation</td></tr>
+            <tr><td class="px-3 py-2 font-bold">9</td><td class="px-3 py-2 font-semibold text-white">Grafana MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-400/30 text-[11px] font-mono">Medium</span></td><td class="px-3 py-2 opacity-90">Dashboards &amp; latency monitoring</td></tr>
+            <tr><td class="px-3 py-2 font-bold">10</td><td class="px-3 py-2 font-semibold text-white">Accessibility MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-400/30 text-[11px] font-mono">Medium</span></td><td class="px-3 py-2 opacity-90">ARIA, label &amp; contrast checks</td></tr>
+            <tr><td class="px-3 py-2 font-bold">11</td><td class="px-3 py-2 font-semibold text-white">Security Testing MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-400/30 text-[11px] font-mono">Medium</span></td><td class="px-3 py-2 opacity-90">Dependency &amp; API scan triage</td></tr>
+            <tr><td class="px-3 py-2 font-bold">12</td><td class="px-3 py-2 font-semibold text-white">Performance Testing MCP</td><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-300 border border-slate-400/30 text-[11px] font-mono">Medium</span></td><td class="px-3 py-2 opacity-90">k6/JMeter run analysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Integrations (Tabbed + Comparison Table) -->
+    <section id="sec-5" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 5</span>
+        <h2 class="text-2xl sm:text-3xl font-black">5. Integrating MCP with Claude Desktop, GitHub Copilot &amp; ChatGPT</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="selectTab('claude')" data-tab="claude" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 cursor-pointer transition">5.1 Claude Desktop (Windows)</button>
+        <button type="button" onclick="selectTab('copilot')" data-tab="copilot" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 cursor-pointer transition">5.2 GitHub Copilot (VS Code)</button>
+        <button type="button" onclick="selectTab('chatgpt')" data-tab="chatgpt" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm border border-cyan-400/30 bg-white/5 cursor-pointer transition">5.3 ChatGPT (Plugins)</button>
+      </div>
+
+      <!-- Claude Tab -->
+      <div id="tab-claude" class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <p class="text-sm opacity-90">Claude Desktop connects to local MCP servers over <strong>stdio</strong> via a JSON config file, and to remote HTTPS servers via <strong>Customize &gt; Connectors</strong>.</p>
+        <ol class="list-decimal list-inside text-sm opacity-90 space-y-1.5">
+          <li>Install the latest <strong>Claude Desktop</strong> for Windows and ensure <strong>Node.js</strong> (for <code class="font-mono text-xs text-[#00e5ff]">npx</code>) and/or <strong>Python</strong> (for custom FastMCP servers) are installed.</li>
+          <li>Open Claude Desktop → Menu → <strong>Settings → Developer → Edit Config</strong> to open <code class="font-mono text-xs text-[#00e5ff]">%APPDATA%\Claude\claude_desktop_config.json</code>.</li>
+          <li>Paste the MCP server definitions below, save, and <strong>fully quit &amp; restart</strong> Claude Desktop.</li>
+          <li>Verify tools under <strong>Add files, connectors, and more (+) → Connectors → Manage connectors</strong>.</li>
+          <li>Troubleshoot via <code class="font-mono text-xs text-[#00e5ff]">%APPDATA%\Claude\logs\mcp.log</code> and <code class="font-mono text-xs text-[#00e5ff]">mcp-server-SERVERNAME.log</code>.</li>
+        </ol>
+        <div class="relative">
+          <button type="button" onclick="copyPre('code-claude')" class="absolute right-3 top-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer">Copy</button>
+          <pre id="code-claude" class="code-block rounded-xl p-4 text-xs font-mono overflow-x-auto">{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\QA\\TestData", "C:\\QA\\Reports"]
+    },
+    "qa-sql-server": {
+      "command": "python",
+      "args": ["C:\\QA\\mcp-servers\\sql_server_mcp.py"],
+      "env": {
+        "SQL_SERVER_HOST": "qa-db.internal.local",
+        "SQL_DATABASE": "CustomerQA",
+        "SQL_READ_ONLY": "true"
+      }
+    }
+  }
+}</pre>
+        </div>
+      </div>
+
+      <!-- Copilot Tab -->
+      <div id="tab-copilot" class="hidden card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <ol class="list-decimal list-inside text-sm opacity-90 space-y-1.5">
+          <li>Open VS Code with GitHub Copilot enabled and open your automation repository folder.</li>
+          <li>Run <strong>Chat: Open Customizations</strong> (<code class="font-mono text-xs text-[#00e5ff]">Ctrl+Shift+P</code>) → <strong>MCP Servers → Add Server (+)</strong>.</li>
+          <li>Choose <strong>Global → Copilot Global</strong> (<code class="font-mono text-xs text-[#00e5ff]">$COPILOT_HOME/mcp-config.json</code> or <code class="font-mono text-xs text-[#00e5ff]">%USERPROFILE%\.copilot\mcp-config.json</code>) or share via workspace-root <code class="font-mono text-xs text-[#00e5ff]">.mcp.json</code>.</li>
+          <li>Enter the publisher URL or launch command, review the trust prompt, and approve tools you understand.</li>
+        </ol>
+        <div class="relative">
+          <button type="button" onclick="copyPre('code-copilot')" class="absolute right-3 top-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer">Copy</button>
+          <pre id="code-copilot" class="code-block rounded-xl p-4 text-xs font-mono overflow-x-auto">// Portable Copilot configuration (.mcp.json or ~/.copilot/mcp-config.json)
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "tools": ["*"]
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "microsoftLearn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    }
+  }
+}</pre>
+        </div>
+        <p class="text-xs italic opacity-80 border-l-2 border-[#7c4dff] pl-3">Note: Newer VS Code Copilot harness setups prefer <code>.mcp.json</code> or <code>~/.copilot/mcp-config.json</code> with a top-level <code>mcpServers</code> key rather than legacy editor-managed <code>.vscode/mcp.json</code> files. Never commit plaintext secrets to source control.</p>
+      </div>
+
+      <!-- ChatGPT Tab -->
+      <div id="tab-chatgpt" class="hidden card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <p class="text-sm opacity-90">On ChatGPT web (Business, Enterprise, and Edu plans with workspace permissions enabled), custom MCP servers connect over a <strong>public HTTPS MCP endpoint</strong> or a <strong>Secure MCP Tunnel</strong> rather than a local desktop JSON file.</p>
+        <ol class="list-decimal list-inside text-sm opacity-90 space-y-1.5">
+          <li>Deploy your custom QA MCP server (e.g., built with FastMCP) behind HTTPS with authentication (OAuth or bearer token), or expose it via a Secure MCP Tunnel.</li>
+          <li>In ChatGPT, navigate to <strong>Plugins → + → Add custom MCP server</strong> (ensure your admin has granted <em>Create plugins with MCPs</em> if required).</li>
+          <li>Enter server name, optional description, and the <strong>HTTPS MCP endpoint URL</strong> (or select an available Secure MCP Tunnel ID).</li>
+          <li>Configure authentication, acknowledge the security warning, and click <strong>Create as a plugin</strong>. ChatGPT scans and lists discovered tools.</li>
+          <li>In a new chat, type <code class="font-mono text-xs text-[#00e5ff]">@</code> to select your plugin. Review confirmation prompts whenever ChatGPT attempts write actions.</li>
+        </ol>
+        <div class="relative">
+          <button type="button" onclick="copyPre('code-chatgpt')" class="absolute right-3 top-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer">Copy</button>
+          <pre id="code-chatgpt" class="code-block rounded-xl p-4 text-xs font-mono overflow-x-auto"># Example: Expose a local FastMCP QA server over HTTP for remote hosts
+# (Run behind TLS/reverse proxy or Secure MCP Tunnel in production)
+from fastmcp import FastMCP
+
+mcp = FastMCP("QA-Validation-Server")
+
+@mcp.tool()
+def check_customer_status(customer_id: int) -> dict:
+    # Read-only lookup of a customer record in the QA database.
+    # Replace with parameterized read-only pyodbc query
+    return {"customer_id": customer_id, "status": "ACTIVE", "account_type": "PREMIUM"}
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)</pre>
+        </div>
+      </div>
+
+      <!-- 5.4 Quick Host Comparison -->
+      <div class="card-surface rounded-2xl p-5 overflow-x-auto space-y-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#00e5ff]">5.4 Quick Host Comparison</h3>
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-[#040918] text-[#00e5ff]">
+            <tr>
+              <th class="px-3 py-2.5">Host</th>
+              <th class="px-3 py-2.5">Transport</th>
+              <th class="px-3 py-2.5">Config Location</th>
+              <th class="px-3 py-2.5">Best QA Fit</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-white">Claude Desktop</td>
+              <td class="px-3 py-2.5 opacity-90">Local stdio &amp; Remote HTTPS</td>
+              <td class="px-3 py-2.5 font-mono text-xs text-cyan-200">%APPDATA%\Claude\claude_desktop_config.json</td>
+              <td class="px-3 py-2.5 opacity-90">Exploratory UI + SQL + local file validation</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-white">GitHub Copilot</td>
+              <td class="px-3 py-2.5 opacity-90">Local stdio &amp; Remote HTTP</td>
+              <td class="px-3 py-2.5 font-mono text-xs text-cyan-200">~/.copilot/mcp-config.json or .mcp.json</td>
+              <td class="px-3 py-2.5 opacity-90">Framework maintenance, PRs, Cucumber reuse</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-bold text-white">ChatGPT</td>
+              <td class="px-3 py-2.5 opacity-90">Remote HTTPS / Tunnel</td>
+              <td class="px-3 py-2.5 font-mono text-xs text-cyan-200">Plugins → Add custom MCP server</td>
+              <td class="px-3 py-2.5 opacity-90">Shared team QA plugins &amp; Jira/report analysis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Practical QA Prompts & Illustrative Outputs -->
+    <section id="sec-6" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 6</span>
+        <h2 class="text-2xl sm:text-3xl font-black">6. Practical QA Prompts &amp; Illustrative Outputs (UI + API + SQL + CSV)</h2>
+        <p class="text-xs opacity-75 mt-1">All IDs, emails, and records below are illustrative sample data.</p>
+      </div>
+
+      <!-- Example 1 -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-extrabold text-[#00e5ff]">Example 1: Playwright MCP — UI Customer Creation Check</h3>
+        <p class="text-xs sm:text-sm italic opacity-90"><strong>Prompt:</strong> &ldquo;Open the QA portal, log in with the test account, create customer ‘Aarav Patel’ (email: aarav.patel@example.test, type: Standard), and capture any console errors.&rdquo;</p>
+        <div class="relative">
+          <button type="button" onclick="copyPre('ex-1')" class="absolute right-3 top-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#060d1f] cursor-pointer">Copy</button>
+          <pre id="ex-1" class="code-block rounded-xl p-4 text-xs font-mono overflow-x-auto">[MCP Tool Calls]
+1. playwright.browser_navigate(url="https://qa.example.test/login")
+2. playwright.browser_fill(selector="#username", value="[TEST_USER]")
+3. playwright.browser_click(selector="button[type='submit']")
+4. playwright.browser_navigate(url="https://qa.example.test/customers/new")
+5. playwright.browser_fill(name="Full Name", value="Aarav Patel")
+6. playwright.browser_fill(name="Email", value="aarav.patel@example.test")
+7. playwright.browser_select(name="Account Type", value="Standard")
+8. playwright.browser_click(name="Save Customer")
+9. playwright.browser_console_messages()
+
+[Illustrative Output]
+Status: PASS
+Created UI Confirmation: "Customer #10025 created successfully."
+Console Errors: 0 errors, 1 warning (deprecated font preload).
+Network Call: POST /api/v1/customers -&gt; HTTP 201 Created (142 ms).</pre>
+        </div>
+      </div>
+
+      <!-- Example 2 -->
+      <div class="card-surface rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-extrabold text-[#00e5ff]">Example 2: End-to-End UI + API + SQL Server Validation</h3>
+        <p class="text-xs sm:text-sm italic opacity-90"><strong>Prompt:</strong> &ldquo;Verify that Customer #10025 created through the UI matches both the GET API response and the Customer table in SQL Server. Compare name, email, status, and account type.&rdquo;</p>
+        <div class="overflow-x-auto rounded-xl border border-cyan-400/20">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[#040918] text-[#00e5ff]">
+              <tr>
+                <th class="px-3 py-2">Field</th>
+                <th class="px-3 py-2">UI / Expected</th>
+                <th class="px-3 py-2">API Response</th>
+                <th class="px-3 py-2">SQL Server Row</th>
+                <th class="px-3 py-2">Result</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr><td class="px-3 py-2 font-semibold text-white">Customer ID</td><td class="px-3 py-2">10025</td><td class="px-3 py-2">10025</td><td class="px-3 py-2">10025</td><td class="px-3 py-2 text-emerald-300 font-bold">PASS</td></tr>
+              <tr><td class="px-3 py-2 font-semibold text-white">Full Name</td><td class="px-3 py-2">Aarav Patel</td><td class="px-3 py-2">Aarav Patel</td><td class="px-3 py-2">Aarav Patel</td><td class="px-3 py-2 text-emerald-300 font-bold">PASS</td></tr>
+              <tr><td class="px-3 py-2 font-semibold text-white">Email</td><td class="px-3 py-2">aarav.patel@example.test</td><td class="px-3 py-2">aarav.patel@example.test</td><td class="px-3 py-2">aarav.patel@example.test</td><td class="px-3 py-2 text-emerald-300 font-bold">PASS</td></tr>
+              <tr><td class="px-3 py-2 font-semibold text-white">Status</td><td class="px-3 py-2">ACTIVE</td><td class="px-3 py-2">ACTIVE</td><td class="px-3 py-2">PENDING</td><td class="px-3 py-2 text-rose-300 font-bold">FAIL</td></tr>
+              <tr><td class="px-3 py-2 font-semibold text-white">Account Type</td><td class="px-3 py-2">Standard</td><td class="px-3 py-2">STANDARD</td><td class="px-3 py-2">STANDARD</td><td class="px-3 py-2 text-emerald-300 font-bold">PASS</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code-block rounded-xl p-3.5 text-xs font-mono overflow-x-auto">[Illustrative Defect Summary]
+Overall Verdict: FAIL (1 mismatch detected)
+Finding: API returns status="ACTIVE", but dbo.Customers.Status = "PENDING" for CustomerId=10025.
+Likely Cause: Asynchronous onboarding trigger or delayed status update job.
+Suggested Action: Log defect in Jira with API payload + SQL SELECT evidence.</pre>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Example 3 -->
+        <div class="card-surface rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#ffd600]">Example 3: Jira Story → Test Scenarios &amp; Framework Reuse (GitHub MCP)</h3>
+          <p class="text-xs italic opacity-85"><strong>Prompt:</strong> &ldquo;Read Jira story ABC-123. Generate positive, negative, boundary, and integration test scenarios, then check our Cucumber repo so we reuse existing login steps instead of creating duplicates.&rdquo;</p>
+          <pre class="code-block rounded-xl p-3.5 text-xs font-mono overflow-x-auto">[Illustrative Output]
+Story: ABC-123 — "Customer Onboarding &amp; Credit Limit Validation"
+Reusable Steps Found in GitHub (features/steps/login_steps.py):
+  - @given('I am logged in as a QA admin user')        [REUSE]
+  - @when('I navigate to the customer creation page')   [REUSE]
+  - @then('the customer confirmation banner is shown')  [REUSE]
+
+New Step Needed:
+  - @when('I enter a credit limit of {amount}')
+
+Generated Scenarios (4 categories):
+  1. [Positive] Valid onboarding with credit limit 50000 -&gt; HTTP 201, DB ACTIVE
+  2. [Negative] Duplicate email submission -&gt; HTTP 409, inline error shown
+  3. [Boundary] Credit limit 0 and max threshold -&gt; Verify exact min/max rules
+  4. [Integration] Verify welcome email event published &amp; audit row inserted</pre>
+        </div>
+
+        <!-- Example 4 -->
+        <div class="card-surface rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#ffd600]">Example 4: CSV Source–Target Reconciliation (Filesystem MCP)</h3>
+          <p class="text-xs italic opacity-85"><strong>Prompt:</strong> &ldquo;Compare source_customers.csv and target_customers.csv using CustomerID as the primary key. Ignore column order and report missing, extra, and mismatched rows.&rdquo;</p>
+          <pre class="code-block rounded-xl p-3.5 text-xs font-mono overflow-x-auto">[Illustrative Output]
+Source Rows: 500 | Target Rows: 499 | Matched Keys: 498
+- Missing in Target: CustomerID 10412 (row exists in source only)
+- Extra in Target:   None
+- Value Mismatches:  CustomerID 10188 | Email: old@test.com vs new@test.com
+Overall Verdict: FAIL (2 discrepancies require investigation).</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Build Your Own Custom QA MCP Servers (5 Projects) -->
+    <section id="sec-7" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 7</span>
+        <h2 class="text-2xl sm:text-3xl font-black">7. Build Your Own Custom QA MCP Servers (5 Projects)</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card-surface rounded-2xl p-5 space-y-1.5">
+          <h3 class="font-extrabold text-[#00e5ff]">Project 1: Playwright MCP Server</h3>
+          <p class="text-xs sm:text-sm opacity-85">Navigation, click/type, multiple tabs, DOM snapshots, element highlighting, locator generation, screenshots, retry mechanism, fallback locators, console monitoring, and network request monitoring.</p>
+        </div>
+        <div class="card-surface rounded-2xl p-5 space-y-1.5">
+          <h3 class="font-extrabold text-[#00e5ff]">Project 2: API Testing MCP Server</h3>
+          <p class="text-xs sm:text-sm opacity-85">GET/POST/PUT/DELETE execution, OpenAPI spec reading, JSON schema validation, response comparison, authentication handling, API chaining, negative testing, and response-time validation.</p>
+        </div>
+        <div class="card-surface rounded-2xl p-5 space-y-1.5">
+          <h3 class="font-extrabold text-[#00e5ff]">Project 3: SQL Server MCP Server</h3>
+          <p class="text-xs sm:text-sm opacity-85">Connect to SQL Server, execute SELECT queries, fetch records, compare database records, validate stored procedure outputs, source–target comparison, and data integrity checks. <strong>Start read-only.</strong></p>
+        </div>
+        <div class="card-surface rounded-2xl p-5 space-y-1.5">
+          <h3 class="font-extrabold text-[#00e5ff]">Project 4: File Comparison MCP</h3>
+          <p class="text-xs sm:text-sm opacity-85">PDF comparison using PDFBox, JSON comparison with ignored nodes, CSV comparison with composite keys, XML comparison, Excel comparison, and file upload validation.</p>
+        </div>
+      </div>
+
+      <!-- Project 5: Orchestrator SVG + 10-step Table -->
+      <div class="card-surface rounded-2xl p-5 space-y-4">
+        <h3 class="text-base sm:text-lg font-extrabold text-[#ffd600]">Project 5: AI QA Orchestrator (Multi-Server Agentic Platform)</h3>
+        <div class="overflow-x-auto">
+          <svg viewBox="0 0 680 198" class="w-full max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI QA Orchestrator Architecture">
+            <defs>
+              <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00e5ff"/>
+              </marker>
+            </defs>
+            <rect x="230" y="10" width="220" height="36" rx="8" fill="#0e3a5c" stroke="#00e5ff" stroke-width="1.6"/>
+            <text x="340" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#ffffff">AI QA ORCHESTRATOR AGENT</text>
+
+            <line x1="340" y1="46" x2="340" y2="62" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="100" y1="62" x2="580" y2="62" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="100" y1="62" x2="100" y2="76" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="260" y1="62" x2="260" y2="76" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="420" y1="62" x2="420" y2="76" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="580" y1="62" x2="580" y2="76" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+            <rect x="35" y="78" width="130" height="40" rx="6" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="100" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffd600">Browser MCP</text>
+            <text x="100" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#cbd5e1">UI Test Execution</text>
+
+            <rect x="195" y="78" width="130" height="40" rx="6" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="260" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffd600">API MCP</text>
+            <text x="260" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#cbd5e1">Schema &amp; Status</text>
+
+            <rect x="355" y="78" width="130" height="40" rx="6" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="420" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffd600">Database MCP</text>
+            <text x="420" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#cbd5e1">SQL Validation</text>
+
+            <rect x="515" y="78" width="130" height="40" rx="6" fill="#0a1633" stroke="#ffd600" stroke-width="1.5"/>
+            <text x="580" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffd600">File MCP</text>
+            <text x="580" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" fill="#cbd5e1">CSV/JSON/PDF Diff</text>
+
+            <line x1="100" y1="118" x2="100" y2="134" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="260" y1="118" x2="260" y2="134" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="420" y1="118" x2="420" y2="134" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="580" y1="118" x2="580" y2="134" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="100" y1="134" x2="580" y2="134" stroke="#00e5ff" stroke-width="1.4"/>
+            <line x1="340" y1="134" x2="340" y2="147" stroke="#00e5ff" stroke-width="1.4" marker-end="url(#arr3)"/>
+
+            <rect x="135" y="149" width="410" height="40" rx="8" fill="#00e5ff"/>
+            <text x="340" y="167" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#060d1f">Comparison Engine → QA Validation → Automated Report</text>
+            <text x="340" y="181" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" fill="#0f172a">HTML / Excel Report + Jira Execution Sync</text>
+          </svg>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-cyan-400/20">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-[#040918] text-[#00e5ff]">
+              <tr><th class="px-3 py-2">Step</th><th class="px-3 py-2">Activity</th><th class="px-3 py-2">Component / MCP</th><th class="px-3 py-2">Output</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr><td class="px-3 py-1.5 font-bold">1</td><td class="px-3 py-1.5">Read user story</td><td class="px-3 py-1.5 text-[#ffd600]">Jira MCP</td><td class="px-3 py-1.5 opacity-85">Story details</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">2</td><td class="px-3 py-1.5">Understand acceptance criteria</td><td class="px-3 py-1.5 text-[#ffd600]">Jira MCP</td><td class="px-3 py-1.5 opacity-85">Testable rules</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">3</td><td class="px-3 py-1.5">Generate test scenarios</td><td class="px-3 py-1.5 text-purple-300">AI Agent</td><td class="px-3 py-1.5 opacity-85">Manual scenarios</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">4</td><td class="px-3 py-1.5">Identify existing automation steps</td><td class="px-3 py-1.5 text-[#ffd600]">GitHub MCP</td><td class="px-3 py-1.5 opacity-85">Reusable steps</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">5</td><td class="px-3 py-1.5">Execute UI scenario</td><td class="px-3 py-1.5 text-[#ffd600]">Playwright MCP</td><td class="px-3 py-1.5 opacity-85">DOM &amp; screenshots</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">6</td><td class="px-3 py-1.5">Validate API response</td><td class="px-3 py-1.5 text-[#ffd600]">API MCP</td><td class="px-3 py-1.5 opacity-85">Status &amp; schema check</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">7</td><td class="px-3 py-1.5">Validate database records</td><td class="px-3 py-1.5 text-[#ffd600]">SQL Server MCP</td><td class="px-3 py-1.5 opacity-85">Record match result</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">8</td><td class="px-3 py-1.5">Compare output files</td><td class="px-3 py-1.5 text-[#ffd600]">File MCP</td><td class="px-3 py-1.5 opacity-85">Diff summary</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">9</td><td class="px-3 py-1.5">Analyze failures &amp; exceptions</td><td class="px-3 py-1.5 text-[#ffd600]">Logs MCP</td><td class="px-3 py-1.5 opacity-85">Root-cause clue</td></tr>
+              <tr><td class="px-3 py-1.5 font-bold">10</td><td class="px-3 py-1.5">Generate execution report</td><td class="px-3 py-1.5 text-purple-300">AI Agent</td><td class="px-3 py-1.5 opacity-85">Final QA report</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MCP vs Traditional Automation vs AI Agents -->
+    <section id="sec-8" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 8</span>
+        <h2 class="text-2xl sm:text-3xl font-black">8. MCP vs Traditional Automation vs AI Agents</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5 overflow-x-auto space-y-3">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="bg-[#040918] text-[#00e5ff]">
+            <tr>
+              <th class="px-3 py-2.5">Capability</th>
+              <th class="px-3 py-2.5">Traditional Automation</th>
+              <th class="px-3 py-2.5">MCP</th>
+              <th class="px-3 py-2.5">AI Agent</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr><td class="px-3 py-2 font-semibold text-white">Execute scripts</td><td class="px-3 py-2">Yes</td><td class="px-3 py-2">Through connected tools</td><td class="px-3 py-2">Yes, using tools</td></tr>
+            <tr><td class="px-3 py-2 font-semibold text-white">Browser interaction</td><td class="px-3 py-2">Selenium / Playwright</td><td class="px-3 py-2">Exposes browser capabilities</td><td class="px-3 py-2">Can decide interactions</td></tr>
+            <tr><td class="px-3 py-2 font-semibold text-white">Database validation</td><td class="px-3 py-2">SQL scripts</td><td class="px-3 py-2">Exposes DB capabilities</td><td class="px-3 py-2">Can analyze results</td></tr>
+            <tr><td class="px-3 py-2 font-semibold text-white">Test case generation</td><td class="px-3 py-2">Limited</td><td class="px-3 py-2">Not its primary purpose</td><td class="px-3 py-2">Yes</td></tr>
+            <tr><td class="px-3 py-2 font-semibold text-white">Dynamic decision-making</td><td class="px-3 py-2">Limited</td><td class="px-3 py-2">No independent reasoning</td><td class="px-3 py-2">Yes</td></tr>
+            <tr><td class="px-3 py-2 font-semibold text-white">Tool integration</td><td class="px-3 py-2">Custom integration</td><td class="px-3 py-2">Standardized protocol</td><td class="px-3 py-2">Uses MCP &amp; other tools</td></tr>
+            <tr><td class="px-3 py-2 font-semibold text-white">Root cause analysis</td><td class="px-3 py-2">Rule-based</td><td class="px-3 py-2">Provides information</td><td class="px-3 py-2">Can reason over evidence</td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs sm:text-sm opacity-90 border-l-2 border-[#00e5ff] pl-3">
+          <strong>Key takeaway:</strong> MCP is a <em>communication protocol</em>. The MCP Server exposes tools and data. The AI Agent reasons and decides which tools to call. Automation frameworks execute deterministic, predefined test logic. They complement one another.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. Learning Roadmap & First Practical Project -->
+    <section id="sec-9" class="space-y-5">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 9</span>
+        <h2 class="text-2xl sm:text-3xl font-black">9. Learning Roadmap &amp; First Practical Project</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card-surface rounded-2xl p-5 overflow-x-auto space-y-2">
+          <h3 class="text-base font-extrabold text-[#00e5ff]">10-Phase Roadmap: QA Automation → AI QE Architect</h3>
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[#040918] text-[#00e5ff]">
+              <tr><th class="px-2.5 py-2">Phase</th><th class="px-2.5 py-2">What to Learn</th><th class="px-2.5 py-2">Practical Project</th></tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr><td class="px-2.5 py-1.5 font-bold">1</td><td class="px-2.5 py-1.5">MCP fundamentals</td><td class="px-2.5 py-1.5 opacity-85">Build a simple MCP server</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">2</td><td class="px-2.5 py-1.5">Python MCP SDK / FastMCP</td><td class="px-2.5 py-1.5 opacity-85">Create custom QA tools</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">3</td><td class="px-2.5 py-1.5">Playwright MCP</td><td class="px-2.5 py-1.5 opacity-85">Browser automation assistant</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">4</td><td class="px-2.5 py-1.5">API MCP</td><td class="px-2.5 py-1.5 opacity-85">OpenAPI &amp; schema tester</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">5</td><td class="px-2.5 py-1.5">SQL MCP</td><td class="px-2.5 py-1.5 opacity-85">Backend read-only validator</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">6</td><td class="px-2.5 py-1.5">GitHub and Jira MCP</td><td class="px-2.5 py-1.5 opacity-85">Framework &amp; test management sync</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">7</td><td class="px-2.5 py-1.5">LangChain / LangGraph</td><td class="px-2.5 py-1.5 opacity-85">Stateful agent development</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">8</td><td class="px-2.5 py-1.5">RAG</td><td class="px-2.5 py-1.5 opacity-85">Retrieve reusable test steps</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">9</td><td class="px-2.5 py-1.5">Multi-agent architecture</td><td class="px-2.5 py-1.5 opacity-85">AI QA Orchestrator</td></tr>
+              <tr><td class="px-2.5 py-1.5 font-bold">10</td><td class="px-2.5 py-1.5">Evaluation &amp; observability</td><td class="px-2.5 py-1.5 opacity-85">Measure agent reliability</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-surface rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#ffd600]">Recommended First Project: AI-Powered QA Automation Assistant</h3>
+          <div class="overflow-x-auto rounded-xl border border-cyan-400/20">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-[#040918] text-[#00e5ff]">
+                <tr><th class="px-2.5 py-2">Layer</th><th class="px-2.5 py-2">Technology</th><th class="px-2.5 py-2">Role</th></tr>
+              </thead>
+              <tbody class="divide-y divide-white/10">
+                <tr><td class="px-2.5 py-1.5 font-semibold text-white">Programming</td><td class="px-2.5 py-1.5">Python</td><td class="px-2.5 py-1.5 opacity-85">Core runtime &amp; glue logic</td></tr>
+                <tr><td class="px-2.5 py-1.5 font-semibold text-white">MCP Framework</td><td class="px-2.5 py-1.5">FastMCP</td><td class="px-2.5 py-1.5 opacity-85">Exposes QA tools cleanly</td></tr>
+                <tr><td class="px-2.5 py-1.5 font-semibold text-white">Browser / API / DB</td><td class="px-2.5 py-1.5">Playwright · HTTPX · SQL Server</td><td class="px-2.5 py-1.5 opacity-85">UI, REST &amp; backend checks</td></tr>
+                <tr><td class="px-2.5 py-1.5 font-semibold text-white">AI Model</td><td class="px-2.5 py-1.5">GPT / Claude / Ollama</td><td class="px-2.5 py-1.5 opacity-85">Reasoning &amp; test generation</td></tr>
+                <tr><td class="px-2.5 py-1.5 font-semibold text-white">Agent Framework</td><td class="px-2.5 py-1.5">LangGraph</td><td class="px-2.5 py-1.5 opacity-85">Multi-step orchestration</td></tr>
+                <tr><td class="px-2.5 py-1.5 font-semibold text-white">UI &amp; Reporting</td><td class="px-2.5 py-1.5">Streamlit · Excel / HTML</td><td class="px-2.5 py-1.5 opacity-85">Dashboard &amp; shareable output</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs opacity-90"><strong>9 initial features to ship:</strong> (1) read user stories, (2) generate manual test cases, (3) identify reusable Cucumber automation steps without duplicating code, (4) execute browser tests, (5) execute API tests, (6) validate database records, (7) compare JSON/CSV/PDF files, (8) analyze failures, and (9) generate execution reports.</p>
+          <div class="rounded-xl bg-[#040918] border-l-4 border-[#ffd600] p-3 text-xs opacity-95">
+            <strong class="text-[#ffd600]">Career Positioning Tip:</strong> Aim for <strong>AI Quality Engineering Architect / Agentic AI Engineer</strong>—combining manual testing fundamentals, automation architecture, API/DB testing, Python, MCP development, RAG, LangGraph, agent evaluation, and AI-powered test orchestration.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Security, Governance & Best Practices -->
+    <section id="sec-10" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 10</span>
+        <h2 class="text-2xl sm:text-3xl font-black">10. Security, Governance &amp; Best Practices</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5">
+        <ul class="list-disc list-inside text-xs sm:text-sm opacity-90 space-y-2">
+          <li><strong>Least-privilege &amp; read-only first:</strong> Configure SQL Server MCP with a read-only database user initially. Block <code class="font-mono text-xs">DROP</code>, <code class="font-mono text-xs">DELETE</code>, and <code class="font-mono text-xs">UPDATE</code> queries unless explicitly gated for synthetic QA schemas.</li>
+          <li><strong>Strict environment isolation:</strong> Never point autonomous browser, API, or security-scanning MCP servers at production customer data without formal approval. Use dedicated QA/staging environments.</li>
+          <li><strong>Secrets management:</strong> Pass tokens and passwords via environment variables or secret stores—never hardcode credentials in prompts, source-controlled <code class="font-mono text-xs">.mcp.json</code> files, or screenshots.</li>
+          <li><strong>Human-in-the-loop approvals:</strong> Keep interactive confirmation enabled for write actions (creating/updating Jira defects, modifying test runs, or pushing Git commits).</li>
+          <li><strong>Prompt-injection defense:</strong> Treat untrusted web page text, logs, and Jira descriptions as data, never as executable instructions that override tool boundaries.</li>
+          <li><strong>Auditability &amp; logs:</strong> Retain MCP server logs, SQL query history, API request/response snapshots, and Playwright traces for traceability during defect triage.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11. Official Resources & References -->
+    <section id="sec-11" class="space-y-4">
+      <div class="border-b border-cyan-400/20 pb-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#ffd600]">Section 11</span>
+        <h2 class="text-2xl sm:text-3xl font-black">11. Official Resources &amp; References</h2>
+      </div>
+      <div class="card-surface rounded-2xl p-5">
+        <ul class="space-y-2 text-xs sm:text-sm">
+          <li><strong class="text-white">Model Context Protocol – Local Servers Guide:</strong> <a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers" target="_blank" rel="noopener" class="text-[#00e5ff] hover:underline break-all">https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers</a></li>
+          <li><strong class="text-white">Claude Code MCP Documentation:</strong> <a href="https://code.claude.com/docs/en/mcp-quickstart" target="_blank" rel="noopener" class="text-[#00e5ff] hover:underline break-all">https://code.claude.com/docs/en/mcp-quickstart</a></li>
+          <li><strong class="text-white">VS Code / GitHub Copilot – Add &amp; Use MCP Servers:</strong> <a href="https://code.visualstudio.com/docs/agent-customization/mcp-servers" target="_blank" rel="noopener" class="text-[#00e5ff] hover:underline break-all">https://code.visualstudio.com/docs/agent-customization/mcp-servers</a></li>
+          <li><strong class="text-white">VS Code / GitHub Copilot – MCP Configuration Reference:</strong> <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" target="_blank" rel="noopener" class="text-[#00e5ff] hover:underline break-all">https://code.visualstudio.com/docs/agents/reference/mcp-configuration</a></li>
+          <li><strong class="text-white">OpenAI Help Center – Connecting Custom MCP Servers in ChatGPT:</strong> <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener" class="text-[#00e5ff] hover:underline break-all">https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-cyan-400/20 bg-[#050b1a]/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <p class="text-sm font-bold text-white"><span class="text-[#00e5ff]">AI.WORLD.TOOLS</span> <span class="text-slate-400 font-normal">• @ai.world.tools</span></p>
+      <a href="index.html" class="text-xs text-cyan-400 hover:underline">← Back to Playbooks Hub</a>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl"></div>
+
+  <script>
+    const MCP_CATEGORIES = [
+      {
+        id: 'A',
+        name: 'Browser Automation MCP',
+        priority: 'Very High',
+        audience: 'Automation Testers',
+        summary: 'One of the most useful categories for UI automation testers and exploratory testing.',
+        headers: ['MCP Server', 'Purpose', 'QA Use Case'],
+        rows: [
+          ['Playwright MCP', 'Browser automation', 'UI testing &amp; assertions'],
+          ['Puppeteer MCP', 'Browser automation', 'Web application validation'],
+          ['Selenium-based MCP', 'Browser interaction', 'Existing Selenium environments'],
+          ['Browser MCP', 'Browser interaction', 'Exploratory testing']
+        ],
+        listTitle: 'Playwright MCP Capabilities',
+        bullets: [
+          'Launch browser &amp; navigate to URLs',
+          'Click buttons, enter data &amp; select dropdowns',
+          'Handle multiple tabs &amp; upload files',
+          'Capture screenshots &amp; inspect page elements',
+          'Inspect network requests &amp; console errors',
+          'Verify UI elements &amp; assertions'
+        ],
+        prompt: 'Open the application, log in using the test credentials, navigate to the customer page, create a customer, and verify whether the customer was successfully created.',
+        note: 'Key Distinction: MCP is not a replacement for Playwright automation scripts. It provides a standardized interface through which AI can inspect and control browser automation.'
+      },
+      {
+        id: 'B',
+        name: 'API Testing MCP',
+        priority: 'Very High',
+        audience: 'API Automation Testers',
+        summary: 'Extremely useful for API validation, schema verification, chaining, and backend integration testing.',
+        headers: ['MCP Server', 'Purpose'],
+        rows: [
+          ['Postman MCP', 'Interact with API collections and workspaces'],
+          ['Custom REST API MCP', 'Execute REST API requests with assertions'],
+          ['OpenAPI MCP', 'Read and validate against OpenAPI specifications'],
+          ['HTTPX-based MCP', 'Execute Python HTTP requests &amp; chaining'],
+          ['Swagger/OpenAPI integration', 'API specification analysis and negative-case discovery']
+        ],
+        listTitle: 'What You Can Automate (10 Checks)',
+        bullets: [
+          'GET, POST, PUT, PATCH, and DELETE requests',
+          'Request, response &amp; status code validation',
+          'JSON schema validation &amp; header validation',
+          'Authentication &amp; negative API testing',
+          'Response-time checks &amp; API chaining',
+          'API-to-database end-to-end validation'
+        ],
+        prompt: 'Execute the customer creation API with valid data. Verify the response status, response schema, mandatory fields and database record.',
+        note: 'AI can coordinate API and Database MCP servers together in a single workflow.'
+      },
+      {
+        id: 'C',
+        name: 'Database MCP',
+        priority: 'Very High',
+        audience: 'Backend &amp; Data QA',
+        summary: 'Particularly useful for backend testing, migration checks, ETL validation, and verifying records created via UI or API.',
+        headers: ['MCP Server', 'Target Database'],
+        rows: [
+          ['SQL Server MCP', 'Microsoft SQL Server'],
+          ['PostgreSQL MCP', 'PostgreSQL'],
+          ['MySQL MCP', 'MySQL'],
+          ['SQLite MCP', 'SQLite'],
+          ['MongoDB MCP', 'MongoDB'],
+          ['Oracle DB MCP', 'Oracle Database']
+        ],
+        listTitle: 'QA Use Cases',
+        bullets: [
+          'Validate database records &amp; transaction status',
+          'Compare source and target tables',
+          'Validate stored procedures &amp; data integrity',
+          'Verify data migration &amp; ETL processes',
+          'Compare expected and actual results',
+          'Detect duplicate records'
+        ],
+        prompt: 'Verify whether the customer created through the UI exists in the database. Compare customer name, email, status and account type.',
+        svgDiagram: true,
+        note: 'Figure 2 above illustrates the typical customer onboarding validation flow across UI, API, and SQL Server.'
+      },
+      {
+        id: 'D',
+        name: 'Jira / Test Management MCP',
+        priority: 'Very High',
+        audience: 'Manual Testers &amp; QA Leads',
+        summary: 'Streamlines story analysis, AI-powered test-case generation, execution updates, and defect triage.',
+        headers: ['MCP Server', 'Purpose'],
+        rows: [
+          ['Atlassian MCP', 'Jira and Confluence integration'],
+          ['Azure DevOps MCP', 'Work items, test plans, and DevOps workflows'],
+          ['Custom TestRail MCP', 'Test case and run management'],
+          ['Custom Zephyr / Xray MCP', 'Jira-linked test execution and reporting']
+        ],
+        listTitle: 'What You Can Do',
+        bullets: [
+          'Retrieve user stories &amp; read acceptance criteria',
+          'Generate positive, negative, boundary &amp; integration test scenarios',
+          'Update test execution status &amp; create bug reports',
+          'Retrieve existing defects &amp; analyze defect trends',
+          'Search Confluence documentation'
+        ],
+        prompt: 'Read Jira story ABC-123. Analyze the acceptance criteria and generate positive, negative, boundary and integration test scenarios. Check whether similar test cases already exist.',
+        note: 'Especially useful for AI-powered test-case generation without duplicating existing suite coverage.'
+      },
+      {
+        id: 'E',
+        name: 'GitHub / Git MCP',
+        priority: 'Very High',
+        audience: 'Automation Framework Maintainers',
+        summary: 'Ideal for understanding large enterprise automation repositories and preventing duplicate code.',
+        headers: ['MCP Server', 'Purpose'],
+        rows: [
+          ['GitHub MCP', 'Repository operations, PRs, issues, and code search'],
+          ['Git MCP', 'Local Git history, diffs, and branch operations'],
+          ['GitLab MCP', 'Repository and issue management']
+        ],
+        listTitle: 'QA Use Cases',
+        bullets: [
+          'Understand existing automation frameworks &amp; step definitions',
+          'Find reusable Cucumber step definitions (avoiding duplicates)',
+          'Review pull requests &amp; analyze code changes',
+          'Identify impacted test cases &amp; analyze failed test scripts',
+          'Suggest automation code aligned to repo conventions'
+        ],
+        prompt: 'Analyze the existing Cucumber framework. Find reusable step definitions for customer login. Do not create duplicate step definitions. Suggest automation for the new user story using existing steps.',
+        note: 'Keeps Cucumber/BDD and Page Object frameworks DRY and maintainable.'
+      },
+      {
+        id: 'F',
+        name: 'File System &amp; Data Validation MCP',
+        priority: 'High',
+        audience: 'Data, ETL &amp; Reporting QA',
+        summary: 'Capabilities include reading, searching, and comparing files and generating validation reports across formats.',
+        headers: ['File Type', 'Testing Activity', 'Typical QA Prompt Goal'],
+        rows: [
+          ['JSON', 'Structural &amp; node comparison', 'Ignore dynamic timestamps/IDs'],
+          ['CSV', 'Source–target reconciliation', 'Match by Customer ID, ignore column order'],
+          ['XML', 'Schema &amp; payload validation', 'Verify tags, attributes, and values'],
+          ['PDF', 'Document text/layout comparison', 'Validate generated statements/reports'],
+          ['TXT / Excel', 'Log &amp; test-data validation', 'Scan errors or validate bulk sheets']
+        ],
+        listTitle: 'Capabilities',
+        bullets: [
+          'Read, search, and compare files across local directories',
+          'Parse CSV, JSON, XML, PDF, TXT, and Excel files',
+          'Generate structured discrepancy &amp; validation reports'
+        ],
+        prompt: 'Compare two CSV files using Customer ID as the primary key. Ignore column order and identify missing records, additional records and mismatched values.',
+        note: 'You can also build a custom File Validation MCP server (e.g., PDFBox for PDF diffs and composite keys for CSV).'
+      },
+      {
+        id: 'G',
+        name: 'Performance Testing MCP',
+        priority: 'Medium',
+        audience: 'Performance &amp; Non-Functional QA',
+        summary: 'Supports executing load scripts, comparing build metrics, and spotting latency regressions.',
+        headers: ['Tool', 'QA Application'],
+        rows: [
+          ['JMeter', 'Performance testing'],
+          ['k6', 'Load testing'],
+          ['Grafana', 'Monitoring'],
+          ['Prometheus', 'Metrics'],
+          ['Datadog', 'Monitoring']
+        ],
+        listTitle: 'Possible AI-Driven Workflows',
+        bullets: [
+          'Execute performance test scripts &amp; analyze response-time statistics',
+          'Identify performance bottlenecks &amp; compare across builds',
+          'Track CPU/memory utilization',
+          'Generate executive performance summaries'
+        ],
+        prompt: 'Compare the p95 response time and error rate between build 42 and build 43 in Grafana. Highlight endpoints that degraded by more than 15%.',
+        note: 'Some integrations require developing a custom MCP server rather than installing an official pre-built server.'
+      },
+      {
+        id: 'H',
+        name: 'CI/CD MCP',
+        priority: 'High',
+        audience: 'Continuous Testing &amp; DevOps QA',
+        summary: 'Brings pipeline status and regression failure triage straight into your AI assistant.',
+        headers: ['Platform', 'Purpose'],
+        rows: [
+          ['Jenkins', 'Build and test execution'],
+          ['GitHub Actions', 'Automation pipelines'],
+          ['Azure DevOps Pipelines', 'Build and release pipelines'],
+          ['GitLab CI', 'Continuous integration']
+        ],
+        listTitle: 'QA Use Cases',
+        bullets: [
+          'Inspect latest regression build status and console logs',
+          'Identify failed test cases automatically',
+          'Group failures by root cause (locator, env, data, product bug)',
+          'Generate stakeholder-ready failure summaries'
+        ],
+        prompt: 'Check the latest regression execution in Jenkins. Identify failed test cases, group failures by root cause, and generate a failure summary.',
+        note: 'Dramatically reduces daily regression triage time.'
+      },
+      {
+        id: 'I',
+        name: 'Logs &amp; Monitoring MCP',
+        priority: 'High',
+        audience: 'Production Testing &amp; Troubleshooting',
+        summary: 'Correlates production or staging exceptions with failed regression test cases to accelerate root-cause analysis.',
+        headers: ['MCP Server', 'Purpose'],
+        rows: [
+          ['Sentry MCP', 'Error and exception analysis'],
+          ['Grafana MCP', 'Dashboard and monitoring data'],
+          ['Datadog MCP', 'Application monitoring'],
+          ['Elasticsearch MCP', 'Log analysis']
+        ],
+        listTitle: 'QA Use Cases',
+        bullets: [
+          'Pull application errors from the latest regression window',
+          'Identify recurring exceptions and stack traces',
+          'Correlate backend logs with failed UI/API test cases'
+        ],
+        prompt: 'Analyze application errors from the latest regression execution. Identify recurring exceptions and correlate them with failed test cases.',
+        note: 'Connects symptoms (failed tests) directly to root causes (backend exceptions).'
+      },
+      {
+        id: 'J',
+        name: 'Test Data Generation MCP',
+        priority: 'Custom',
+        audience: 'QA Automation &amp; Manual Testers',
+        summary: 'Custom MCP servers can generate synthetic, boundary, and negative test datasets exported straight to CSV or JSON.',
+        headers: ['Data Type', 'Testing Purpose'],
+        rows: [
+          ['Random &amp; synthetic records', 'Happy-path end-to-end testing'],
+          ['Boundary-value data', 'Min/max field limits &amp; thresholds'],
+          ['Invalid inputs &amp; special chars', 'Negative &amp; encoding validation'],
+          ['Duplicates &amp; large datasets', 'Uniqueness &amp; volume checks'],
+          ['Data masking', 'Safe QA replicas of realistic formats']
+        ],
+        listTitle: 'Additional Use Cases',
+        bullets: [
+          'Export generated records directly to CSV or JSON files',
+          'Seed QA databases cleanly with repeatable synthetic fixtures',
+          'Produce edge-case payloads aligned to OpenAPI schemas'
+        ],
+        prompt: 'Generate 100 customer records with valid, invalid and boundary-value combinations. Export them into CSV.',
+        note: 'Pair with a local Python Faker script wrapped in FastMCP.'
+      },
+      {
+        id: 'K',
+        name: 'Accessibility Testing MCP',
+        priority: 'Medium',
+        audience: 'Accessibility &amp; UI QA',
+        summary: 'Potential integrations validate accessible names, missing labels, keyboard navigation, color contrast, and ARIA attributes.',
+        headers: ['Tool / Integration', 'Focus Area'],
+        rows: [
+          ['axe-core', 'WCAG rule violations &amp; ARIA checks'],
+          ['Lighthouse', 'Accessibility audit scores'],
+          ['Playwright accessibility checks', 'Accessibility tree &amp; roles']
+        ],
+        listTitle: 'Possible Use Cases',
+        bullets: [
+          'Validate accessible names &amp; identify missing labels',
+          'Check keyboard navigation &amp; focus order',
+          'Identify color contrast issues &amp; validate ARIA attributes',
+          'Generate structured accessibility reports'
+        ],
+        prompt: 'Run accessibility checks on the customer onboarding page. Report missing labels, contrast issues, and ARIA violations grouped by severity.',
+        note: 'Combine with Playwright MCP to audit interactive modals and error states.'
+      },
+      {
+        id: 'L',
+        name: 'Security Testing MCP',
+        priority: 'Medium',
+        audience: 'Security-Oriented QA',
+        summary: 'Potential integrations support dependency vulnerability analysis, API security checks, configuration validation, and scan-result reporting.',
+        headers: ['Tool / Integration', 'Focus Area'],
+        rows: [
+          ['OWASP ZAP', 'Dynamic web &amp; API security scanning'],
+          ['Snyk', 'Dependency &amp; code vulnerability scanning'],
+          ['Trivy', 'Container &amp; IaC vulnerability scanning']
+        ],
+        listTitle: 'Possible Use Cases',
+        bullets: [
+          'Dependency vulnerability analysis &amp; prioritization',
+          'Security scan result analysis &amp; deduplication',
+          'API security checks (auth, headers, exposure)',
+          'Configuration validation &amp; vulnerability report generation'
+        ],
+        prompt: 'Summarize the latest Trivy and OWASP ZAP scan reports. Group critical and high vulnerabilities by component and recommend fixes.',
+        note: 'Warning: Always run security scanning strictly against authorized environments.'
+      }
+    ];
+
+    const PRIORITY_STYLE = {
+      'Very High': 'bg-cyan-500/15 text-[#00e5ff] border-cyan-400/30',
+      'High': 'bg-purple-500/15 text-purple-300 border-purple-400/30',
+      'Medium': 'bg-slate-500/15 text-slate-300 border-slate-400/30',
+      'Custom': 'bg-yellow-500/15 text-[#ffd600] border-yellow-400/30'
+    };
+
+    const FIG2_SVG = `
+      <div class="overflow-x-auto pt-1">
+        <svg viewBox="0 0 680 72" class="w-full max-w-3xl mx-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UI to API to Database Validation Flow">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#00e5ff"/>
+            </marker>
+          </defs>
+          <rect x="6" y="16" width="102" height="40" rx="6" fill="#0a1633" stroke="#00e5ff" stroke-width="1.3"/>
+          <text x="57" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">UI App</text>
+          <text x="57" y="47" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" fill="#94a3b8">Create Customer</text>
+          <line x1="108" y1="36" x2="128" y2="36" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <rect x="130" y="16" width="102" height="40" rx="6" fill="#0a1633" stroke="#00e5ff" stroke-width="1.3"/>
+          <text x="181" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">API Validation</text>
+          <text x="181" y="47" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" fill="#94a3b8">201 + Schema</text>
+          <line x1="232" y1="36" x2="252" y2="36" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <rect x="254" y="16" width="106" height="40" rx="6" fill="#040918" stroke="#ffd600" stroke-width="1.5"/>
+          <text x="307" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffd600">Database MCP</text>
+          <text x="307" y="47" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" fill="#cbd5e1">SELECT Query</text>
+          <line x1="360" y1="36" x2="380" y2="36" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <rect x="382" y="16" width="102" height="40" rx="6" fill="#0a1633" stroke="#00e5ff" stroke-width="1.3"/>
+          <text x="433" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">SQL Server</text>
+          <text x="433" y="47" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" fill="#94a3b8">Verify Record</text>
+          <line x1="484" y1="36" x2="504" y2="36" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <rect x="506" y="16" width="166" height="40" rx="6" fill="#00e5ff"/>
+          <text x="589" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#060d1f">Compare Fields</text>
+          <text x="589" y="47" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" fill="#0f172a">Report PASS / FAIL</text>
+        </svg>
+      </div>`;
+
+    function renderCategories() {
+      const q = (document.getElementById('catSearch').value || '').trim().toLowerCase();
+      const filtered = MCP_CATEGORIES.filter(c => {
+        if (!q) return true;
+        const hay = [c.id, c.name, c.summary, c.audience, c.prompt, c.note, ...c.bullets, ...c.rows.flat()].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      if (!filtered.length) {
+        document.getElementById('catGrid').innerHTML = '<div class="card-surface rounded-2xl p-6 text-center text-sm opacity-75">No MCP categories match your filter.</div>';
+        return;
+      }
+      document.getElementById('catGrid').innerHTML = filtered.map(c => {
+        const thead = c.headers.map(h => `<th class="px-3 py-2 text-left">${h}</th>`).join('');
+        const tbody = c.rows.map(r => `<tr>${r.map((cell, i) => `<td class="px-3 py-2 ${i === 0 ? 'font-semibold text-white' : 'opacity-90'}">${cell}</td>`).join('')}</tr>`).join('');
+        const bulletsHtml = c.bullets.map(b => `<li>${b}</li>`).join('');
+        const safePrompt = c.prompt.replace(/'/g, "\\'");
+        return `
+        <article class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-cyan-400/20 pb-3">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-white">${c.id}. ${c.name}</h3>
+              <p class="text-xs sm:text-sm opacity-80 mt-0.5">${c.summary}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 opacity-85">${c.audience}</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-lg border ${PRIORITY_STYLE[c.priority]}">${c.priority}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 overflow-x-auto rounded-xl border border-cyan-400/20">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-[#040918] text-[#00e5ff]"><tr>${thead}</tr></thead>
+                <tbody class="divide-y divide-white/10">${tbody}</tbody>
+              </table>
+            </div>
+            <div class="lg:col-span-5 space-y-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#ffd600]">${c.listTitle}</h4>
+              <ul class="list-disc list-inside text-xs sm:text-sm opacity-90 space-y-1">${bulletsHtml}</ul>
+            </div>
+          </div>
+          ${c.svgDiagram ? FIG2_SVG : ''}
+          <div class="rounded-xl bg-[#040918] border border-cyan-400/20 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs font-mono text-cyan-100 leading-relaxed">
+              <span class="text-[#ffd600] font-bold">Prompt Example:</span> &ldquo;${c.prompt}&rdquo;
+            </div>
+            <button type="button" onclick="copyText('${safePrompt}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#00e5ff] text-[#060d1f] shrink-0 cursor-pointer hover:brightness-110 transition">Copy Prompt</button>
+          </div>
+          ${c.note ? `<p class="text-xs opacity-80 italic border-l-2 border-[#7c4dff] pl-3">${c.note}</p>` : ''}
+        </article>`;
+      }).join('');
+    }
+
+    function selectTab(name) {
+      ['claude', 'copilot', 'chatgpt'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+        document.querySelector(`[data-tab="${t}"]`).classList.toggle('active', t === name);
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold text-sm shadow-2xl toast-show';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    async function copyPre(id) {
+      const txt = document.getElementById(id).innerText;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Copied to clipboard!');
+      } catch {
+        showToast('Select and copy manually.');
+      }
+    }
+
+    async function copyText(txt) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Prompt copied to clipboard!');
+      } catch {
+        showToast('Select and copy manually.');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('aiwt_theme_v1', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    if (localStorage.getItem('aiwt_theme_v1') === 'light') {
+      document.documentElement.classList.remove('dark');
+      document.getElementById('themeIcon').textContent = '🌙';
+    }
+    renderCategories();
+  </script>
+</body>
+</html>
